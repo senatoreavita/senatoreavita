@@ -180,3 +180,35 @@ Follows the spec's architecture (`AI_TOKEN_BILLING.md` §3–§6). Key guarantee
 - **Dependencies:** none hard. Pairs with **G12 "My Downloads"** (its receipt ledger reads this wallet's `ai_usage_log` + per-document cost). BYOK is **Phase 3**, separate.
 
 > **Net:** a **de-risked Large** — roughly two focused passes (DB + RPCs + tests; then routes + Stripe pack + UI), numbers filled last from Phase-1 data. The groundwork, the rails and the design system all already exist.
+
+---
+
+## 7. Price-change monitoring (keeping COGS honest)
+
+Billing reads an **assumed** price table (`core/ai/pricing.py`), not the provider
+invoice. If OpenAI/Anthropic **raise a price on a model we already use**, `cost_usd`
+under-reports and margin erodes silently. Because billing is cost-weighted
+(`billed = cost_usd / COGS_PEG`) and the table is one source of truth, the fix is
+always a one-row edit that self-corrects everything downstream — so the job is just to
+**detect drift fast**, with layered alarms:
+
+| Layer | Detects | Mechanism |
+|---|---|---|
+| **1 · Invoice reconciliation** (primary, automated) | a **list-price rise on an existing model** — nothing else catches this | weekly job pulls actual spend from the provider billing APIs (OpenAI Costs/Usage · Anthropic Admin usage/cost report) and compares to `sum(cost_usd)` in `ai_usage_log` per provider/model over the same window (our side = Q7 of the calibration SQL); divergence > ±5% → alert |
+| **2 · Staleness reminder** | the table going stale | scheduled check: `PRICES_VERIFIED` older than 30d → nudge to re-verify the two pricing pages and bump the stamp |
+| **3 · Unpriced-model guard** *(exists)* | a **new** model (not a rate change) | unknown model ⇒ `cost 0` + logged warning + a failing pricing-coverage test |
+| **4 · Margin floor** (Phase 2) | the business impact, whatever the cause | scheduled check on realised margin % (calibration Q6); alert if effective markup < floor (e.g. 2.5×) |
+| **5 · Cost-spike alert** *(spec §6)* | sudden daily COGS jumps | the scheduled threshold email already planned (coarse, volume-driven) |
+
+**Response playbook.** (1) Update the one row in `pricing.py` + bump `PRICES_VERIFIED`;
+billing self-corrects (a dearer model debits more tokens automatically). (2) Re-run the
+calibration SQL; if blended `$/1M` moved materially, re-peg `COGS_PEG` and/or pack prices
+in config (`tiers.catalog.json`) via a **new dated `priceSchedule` phase** (EU-Omnibus-
+safe — forward increase, no struck-through). (3) **Already-sold purchased tokens are
+honored** (you booked them at the old peg); only new packs reprice. Allowances are
+unaffected (generous vs COGS). (4) The `AI_METERING_ENABLED` kill-switch is the backstop
+if margin ever inverts before you re-peg.
+
+> Reality check: provider prices change rarely and are usually **announced** (and have
+> trended **down**); new **cheaper** models are the common event, caught by layer 3. So
+> layers 1–2 are the real guard against a rise; the rest are backstops.
