@@ -77,7 +77,10 @@ One-time Stripe purchases; **purchased ST valid 12 months**, consumed **after** 
 > holds: ship Phase-1 metering (done), let **real COGS accrue**, then confirm
 > `COGS_PEG`, allowances and pack sizes in **config** (`tiers.catalog.json`), never code,
 > before flipping `AI_METERING_ENABLED`. The formula and the UI don't change when the
-> numbers do.
+> numbers do. **Read the actual numbers with the calibration report
+> `supabase/analytics/g10_pricing_calibration.sql`** (Supabase SQL editor, service role):
+> blended `$/1M` → `COGS_PEG` (Q2) · per-action percentiles → reserve caps (Q4) ·
+> per-user/project consumption → allowances (Q5) · pack & realised-margin economics (Q6).
 
 ### 1.6 Reserve cap per feature (the only non-obvious enforcement point)
 The web can't see the engine's assembled prompt, so it **reserves a conservative ST
@@ -155,7 +158,7 @@ Follows the spec's architecture (`AI_TOKEN_BILLING.md` §3–§6). Key guarantee
 3. **Metered routes** (`extract`, `assistant`, `guided`, `guided-next`, `export`) — `ref = crypto.randomUUID()`; reserve cap → 402 on `-1`; settle `actual` from `usage.total_tokens`; refund on failure; `logAiUsage(..., billed_tokens)`. All behind the kill-switch.
 4. **Allowance grant** in `writeGrant` on tier purchase.
 5. **Top-up packs** — catalog `tokenPacks`; checkout pack branch; webhook pack grant.
-6. **Config numbers** — `COGS_PEG`, `MARKUP`, `FX`, `aiTokens` per tier, `tokenPacks`, reserve caps, low-balance threshold (from Phase-1 COGS).
+6. **Config numbers** — `COGS_PEG`, `MARKUP`, `FX`, `aiTokens` per tier, `tokenPacks`, reserve caps, low-balance threshold — read from Phase-1 COGS via `supabase/analytics/g10_pricing_calibration.sql`.
 7. **UI** — `useTokenBalance`; balance by `TierBadge`; pie + "Top up" in `AssistantDrawer`; pre-submit estimate; `TokenWalletModal`; usage history; `tokens` i18n ×4.
 8. **Admin COGS page** (allowlist-gated) + cost-spike email alert.
 9. **Tests → staging → flip `AI_METERING_ENABLED`.**
