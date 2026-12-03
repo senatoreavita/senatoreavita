@@ -3,7 +3,7 @@
 StartUPlan · bankable plan × assistant × multilingual. Re-verified against live code
 **2026-12-03** (every item checked in the repos, not a prior snapshot). Engine
 `startuplan-core@main` (`6d71ad2`) · web `StartUPlan_Web@main` (`49f350e`). Legend:
-✓ DONE · ◑ PARTIAL · ⏳ AFTER DEPLOY. "Done" shows the commit that closed it.
+✓ DONE · ◻ TO DO (required, pre-launch) · ⏳ AFTER DEPLOY. "Done" shows the commit that closed it.
 
 **Deployed & verified live (Furniture plan):** engine `startuplan-engine` (`6d71ad2`)
 and web `startuplan-web` (`49f350e`) are both live. The six engine commits the
@@ -46,11 +46,11 @@ values-by-year heatmap, and the Headroom per-year fragility matrix — renders l
 | 4th "Severe stress" scenario | ⏳ AFTER DEPLOY | — | – | Base/up/down only; the harsher stress case isn't built. Needs Excel too. |
 | Two-way DSCR matrix (price × volume) | ⏳ AFTER DEPLOY | — | – | No grid of debt coverage across price and volume. Needs Excel too. |
 | LTV / DSRA computation | ⏳ AFTER DEPLOY | — | – | LTV is a founder free-text collateral field; no engine-computed LTV, DSRA absent. |
-| G4 — extra 5 charts (EBITDA bridge · spider · debt profile · heatmap · cash-trough) | ⏳ AFTER DEPLOY | — | – | Only the core charts are built; the five fancier charts aren't. |
-| G6 — Multilingual ({{LANGUAGE}}) | ⏳ AFTER DEPLOY | — | – | Partial today: language threads through export + titles; AI narration can localize the register/break-even. The whole PDF is still English by default — a one-line switch to localize document-wide remains. |
-| G8 — Inline "plain words" callouts beside charts | ⏳ AFTER DEPLOY | — | – | Partial today: the how-to-read guide PDF exists; inline callout boxes beside charts don't. |
-| G10 — AI wallet / enforcement / top-up (Phase 2) | ⏳ AFTER DEPLOY | — | – | No token balance, spending limit or way to buy more. |
-| G11 — Plan schema-version migration path | ⏳ AFTER DEPLOY | — | – | Plans are stamped but never read back / migrated; a future engine change could orphan saved plans. Pre-public. |
+| G4 — extra 5 charts (EBITDA bridge · spider · debt profile · heatmap · cash-trough) | ◻ TO DO | — | – | Only the core charts are built; the five fancier charts aren't. |
+| G6 — Multilingual ({{LANGUAGE}}) | ◻ TO DO | — | – | Partial today: language threads through export + titles; AI narration can localize the register/break-even. The whole PDF is still English by default — a one-line switch to localize document-wide remains. |
+| G8 — Inline "plain words" callouts beside charts | ◻ TO DO | — | – | Partial today: the how-to-read guide PDF exists; inline callout boxes beside charts don't. |
+| G10 — AI wallet / enforcement / top-up (Phase 2) | ◻ TO DO | — | – | No token balance, spending limit or way to buy more. |
+| G11 — Plan schema-version migration path | ◻ TO DO | — | – | Plans are stamped but never read back / migrated; a future engine change could orphan saved plans. Pre-public. |
 | G5 — Phase-3 cited market research (§4/§5) | ⏳ AFTER DEPLOY | — | – | Opt-in upper tier; founder intake (done) was the prerequisite. |
 
 **Critical path:** G1 ✓ → G2/G3: the **PDF-render half and the Credit Risk dashboard
@@ -60,7 +60,8 @@ and headroom fragility matrix ✓, all deployed and verified. On top of that thi
 the full-detail export bug was fixed, long-horizon tables were made overprint-proof,
 terminal-value rows now reconcile, and an internal-consistency check-up + export guard
 was added. **Next actionable:** the launch deploy — **G1 founder-intake activation**
-(push `founder_inputs` + the Supabase migration + wire the intake flow). **Parked until
-after deploy:** the Headroom interest-rate lever, the four Excel-backed calcs (LTV/DSRA,
-4th severe-stress, two-way DSCR matrix), G4's extra charts, multilingual, inline
-callouts, the AI wallet (Phase 2), the schema-migration path and Phase-3 market research.
+(push `founder_inputs` + the Supabase migration + wire the intake flow). **Still to do
+(required, pre-launch):** G4 extra charts · G6 multilingual · G8 inline callouts · G10
+AI wallet (Phase 2) · G11 schema-migration path. **Parked until after deploy:** the
+Headroom interest-rate lever and the Excel-backed calcs (LTV/DSRA, 4th severe-stress,
+two-way DSCR matrix) + G5 Phase-3 market research.
