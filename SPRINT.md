@@ -402,6 +402,15 @@ From the code-quality review of `core/exports/excel` (verdict **B+**; see the PD
 ---
 
 ## Later / backlog
+- [ ] **Headroom — interest-rate lever** (reverse-stress fast-follow · **postponed → after deploy**).
+      Adds a 6th driver row to the Headroom fragility matrix: how many **basis points** the
+      debt rate can rise before each covenant year breaches. No rate lever exists today —
+      the rate lives in `LoanItem.annual_interest_rate` (`core/schema.py`). Build: a new
+      **additive** `ScenarioLevers.funding_rate` (bps) applied in `apply_scenario` across every
+      loan's all-in rate; a bps sweep in `_DRIVERS` (sign +1); a `"bps"` `driver.unit` carried
+      through the DTO so `cellLabel`/`fmtTol` render `+150bps` for that row (the other five stay
+      `%`); web + phone cell formatters; tests + snapshots. All-equity plans → the row reads
+      resilient (no debt to stress). *Headroom per-year matrix itself shipped ✓ (3 Dec).*
 - [ ] Excel **Risk Assessment page** — static MC/sensitivity charts, fed by the
       UI's already-computed result (ties into #2)
 - [ ] **"Save this case"** — persist a chosen MC case's levers as a scenario
