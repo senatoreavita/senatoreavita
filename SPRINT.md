@@ -402,6 +402,19 @@ From the code-quality review of `core/exports/excel` (verdict **B+**; see the PD
 ---
 
 ## Later / backlog
+- [ ] **G12 — "My Downloads" (export history + token-cost ledger)** · **To do, pre-launch.**
+      A per-user / per-project list of every generated document (Excel model · bankable plan ·
+      investor plan · PPT · how-to-read), each row: format · scenario scope · language ·
+      timestamp · **token/€ cost** · **Re-download**. **Store the recipe, not the file:** a
+      compact manifest (doc type, format, options, locale, **pinned plan-snapshot ref**, tokens
+      spent, size) + the **cached AI narrative text** (few KB). Re-download re-runs the exporter
+      against the pinned snapshot and reuses the cached narrative → byte-faithful and **0 new
+      tokens**; a re-export with *changed* data charges normally. Optional: short-TTL blob cache
+      in object storage for instant re-download, regenerate on expiry. Surfaces the per-export
+      cost from AI metering Phase 1 (done) → the **receipt ledger for the AI wallet (G10)**.
+      Relies on **snapshot pinning (G11 / Model Versioning)** for faithful regeneration. Decide:
+      retention/quota per tier · delete + GDPR purge · "re-download original (free)" vs
+      "re-export with current data (may cost)". Name chosen: **My Downloads**.
 - [ ] **Headroom — interest-rate lever** (reverse-stress fast-follow · **postponed → after deploy**).
       Adds a 6th driver row to the Headroom fragility matrix: how many **basis points** the
       debt rate can rise before each covenant year breaches. No rate lever exists today —

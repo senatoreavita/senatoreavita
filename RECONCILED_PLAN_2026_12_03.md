@@ -51,6 +51,7 @@ values-by-year heatmap, and the Headroom per-year fragility matrix — renders l
 | G8 — Inline "plain words" callouts beside charts | ◻ TO DO | — | – | Partial today: the how-to-read guide PDF exists; inline callout boxes beside charts don't. |
 | G10 — AI wallet / enforcement / top-up (Phase 2) | ◻ TO DO | — | – | No token balance, spending limit or way to buy more. |
 | G11 — Plan schema-version migration path | ◻ TO DO | — | – | Plans are stamped but never read back / migrated; a future engine change could orphan saved plans. Pre-public. |
+| G12 — My Downloads (export history + token-cost ledger) | ◻ TO DO | — | – | A per-user / per-project list of every generated document (Excel model · bankable plan · investor plan · PPT · how-to-read), each with format, scenario scope, language, timestamp and **token/€ cost**, plus **Re-download**. Stored compactly as a manifest (pinned plan snapshot + cached AI narrative), regenerated on demand — a faithful re-download costs **no new tokens**; a re-export with changed data may. Receipt ledger for the AI wallet (G10); relies on snapshot pinning (G11). |
 | G5 — Phase-3 cited market research (§4/§5) | ⏳ AFTER DEPLOY | — | – | Opt-in upper tier; founder intake (done) was the prerequisite. |
 
 **Critical path:** G1 ✓ → G2/G3: the **PDF-render half and the Credit Risk dashboard
@@ -62,6 +63,7 @@ terminal-value rows now reconcile, and an internal-consistency check-up + export
 was added. **Next actionable:** the launch deploy — **G1 founder-intake activation**
 (push `founder_inputs` + the Supabase migration + wire the intake flow). **Still to do
 (required, pre-launch):** G4 extra charts · G6 multilingual · G8 inline callouts · G10
-AI wallet (Phase 2) · G11 schema-migration path. **Parked until after deploy:** the
+AI wallet (Phase 2) · G11 schema-migration path · G12 My Downloads (export history +
+token-cost ledger). **Parked until after deploy:** the
 Headroom interest-rate lever and the Excel-backed calcs (LTV/DSRA, 4th severe-stress,
 two-way DSCR matrix) + G5 Phase-3 market research.
