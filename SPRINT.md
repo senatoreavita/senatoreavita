@@ -402,6 +402,17 @@ From the code-quality review of `core/exports/excel` (verdict **B+**; see the PD
 ---
 
 ## Later / backlog
+- [ ] **Excel — "Credit Stress Test" worksheet** · **After deploy** (Excel credit-depth batch).
+      The web Credit Risk Stress Test has no Excel counterpart today (no covenant evaluation
+      anywhere in `core/exports/excel/`; DSCR exists only as a KPIs "Coverage" ratio row).
+      Add a new `sheet_writers/credit_stress_sheet.py` that mirrors the web tab in the `.xlsx`:
+      covenant thresholds + **per-year covenant-values heatmap** (conditional-formatted vs each
+      threshold) · **DSCR (bank) vs floor** · **break-even per driver** · the **Headroom**
+      driver×year reverse-stress matrix. Reads the engine's existing `credit_risk` / `break_even`
+      / `headroom` DTO blocks — **no engine change**. Register it in `worksheet_composers.py` /
+      `worksheet_groups.py`; add it to the sheet index + nav. Build together with the other
+      Excel-backed calcs (4th severe-stress · two-way DSCR matrix · LTV/DSRA) since they share
+      the builder. Gated like the web view (`dscr_covenant`, tier_2).
 - [ ] **G12 — "My Downloads" (export history + token-cost ledger)** · **To do, pre-launch.**
       A per-user / per-project list of every generated document (Excel model · bankable plan ·
       investor plan · PPT · how-to-read), each row: format · scenario scope · language ·

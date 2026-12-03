@@ -46,6 +46,7 @@ values-by-year heatmap, and the Headroom per-year fragility matrix — renders l
 | 4th "Severe stress" scenario | ⏳ AFTER DEPLOY | — | – | Base/up/down only; the harsher stress case isn't built. Needs Excel too. |
 | Two-way DSCR matrix (price × volume) | ⏳ AFTER DEPLOY | — | – | No grid of debt coverage across price and volume. Needs Excel too. |
 | LTV / DSRA computation | ⏳ AFTER DEPLOY | — | – | LTV is a founder free-text collateral field; no engine-computed LTV, DSRA absent. |
+| Excel — Credit Stress Test worksheet | ⏳ AFTER DEPLOY | — | – | The web Credit Risk Stress Test has **no Excel counterpart** (grep "covenant" across the Excel builder = nothing). Add a new sheet writer that mirrors it in the `.xlsx`: covenant thresholds + per-year values heatmap · DSCR (bank) vs floor · break-even-per-driver · the **Headroom** reverse-stress matrix. Consumes the engine's existing `credit_risk` / `break_even` / `headroom` blocks (**no engine change**). Build with the Excel-backed calcs above (4th severe-stress · two-way DSCR matrix · LTV/DSRA) — same builder. |
 | G4 — extra 5 charts (EBITDA bridge · spider · debt profile · heatmap · cash-trough) | ◻ TO DO | — | – | Only the core charts are built; the five fancier charts aren't. |
 | G6 — Multilingual ({{LANGUAGE}}) | ◻ TO DO | — | – | Partial today: language threads through export + titles; AI narration can localize the register/break-even. The whole PDF is still English by default — a one-line switch to localize document-wide remains. |
 | G8 — Inline "plain words" callouts beside charts | ◻ TO DO | — | – | Partial today: the how-to-read guide PDF exists; inline callout boxes beside charts don't. |
@@ -65,5 +66,6 @@ was added. **Next actionable:** the launch deploy — **G1 founder-intake activa
 (required, pre-launch):** G4 extra charts · G6 multilingual · G8 inline callouts · G10
 AI wallet (Phase 2) · G11 schema-migration path · G12 My Downloads (export history +
 token-cost ledger). **Parked until after deploy:** the
-Headroom interest-rate lever and the Excel-backed calcs (LTV/DSRA, 4th severe-stress,
-two-way DSCR matrix) + G5 Phase-3 market research.
+Headroom interest-rate lever · the Excel credit-depth batch (the **Credit Stress Test
+worksheet** + LTV/DSRA · 4th severe-stress · two-way DSCR matrix, same builder) · G5
+Phase-3 market research.
