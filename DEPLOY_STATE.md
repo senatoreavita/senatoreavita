@@ -7,7 +7,7 @@ file only names them. The Supabase URL + *publishable* (anon) key and the
 Turnstile *site* key are public by design (baked into the browser bundle), so
 they are safe to record.
 
-_Last updated: 2026-12-04 (G10 AI token wallet Phase 2 + admin COGS deployed **inert**; Stripe packs provisioned in test mode; go-live runbook adds the DB hardening patch (step 0) + required reservation-sweep cron (step 5))._
+_Last updated: 2026-12-04 (G10 AI token wallet Phase 2 + admin COGS deployed **inert**; Stripe packs provisioned in test mode; wallet go-live runbook adds the DB hardening patch (step 0) + required reservation-sweep cron (step 5); **G12 "My Downloads" built + deployed inert** behind `DOWNLOADS_ENABLED`/`NEXT_PUBLIC_DOWNLOADS_UI`, with its own go-live steps)._
 
 ## Project / registry
 | Key | Value |
@@ -216,6 +216,50 @@ Everything above is live but inert. To actually charge for AI tokens:
 > are granted **always** on plan purchase, so there is no go-live backfill. The two
 > switches are independent — you can reveal the UI (display-only) without metering,
 > or meter without the UI, but normal go-live is 1→2→3→4.
+
+## G12 — "My Downloads" (export history + re-download) — DEPLOYED INERT (2026-12-04)
+Per-user / per-project history of every generated document, each with its token/€
+receipt and a **re-download of the exact stored bytes** (no engine re-run →
+decoupled from G11). Code is on `dashboard_2026_12_04`; ships **inert** behind two
+switches, exactly like the wallet.
+- **Design:** store the FILE, not a recipe. On a successful export, the route
+  captures the bytes into the existing private `exports` bucket + one
+  `export_history` manifest row. Capture is **fail-open** — a storage/DB error logs
+  and the download still succeeds; it never runs unless `DOWNLOADS_ENABLED=true`.
+- **New migration:** `StartUPlan_Web/supabase/migrations/20261204150000_export_history.sql`
+  (manifest table, read-own RLS, service-role writes, dedup on (user, content_hash)).
+  The `exports` bucket + its storage RLS already exist in `baseline_schema.sql`.
+- **Switches:** `DOWNLOADS_ENABLED` (runtime → capture + the `/api/downloads` routes)
+  and `NEXT_PUBLIC_DOWNLOADS_UI` (build-time → the `/account/downloads` UI). Both
+  default off; independent (capture can run without the UI, or vice-versa).
+- **Retention:** per-tier cap (config `src/config/downloads.ts`); beyond it the
+  oldest blob is pruned and its row flips to `pruned` (row kept → a clean "re-export"
+  CTA, never a dead link). Dedup means identical re-exports don't consume a slot.
+- **Safety:** inert while the switch is off, fail-open capture, fail-soft list
+  (`available:false` if the migration isn't applied) — so code-before-migration or
+  an unset env can't break prod or an export.
+
+### Go-live — enabling My Downloads (do in order)
+1. **Apply the migration** — Supabase (prod) → SQL Editor → New query → paste
+   `StartUPlan_Web/supabase/migrations/20261204150000_export_history.sql` and run.
+   Additive (one new table + indexes + RLS); no data touched. (The `exports` bucket
+   is already provisioned.)
+2. **Turn on capture + API** — set `DOWNLOADS_ENABLED=true` on `startuplan-web`
+   (runtime env, rolls a revision). Exports now record history; `/api/downloads`
+   serves it. Safe to do before the UI is revealed (records history silently).
+3. **Reveal the UI** — rebuild the web image with the extra substitution
+   `_NEXT_PUBLIC_DOWNLOADS_UI=true` (build-time; a plain env update won't do it),
+   then deploy that image. *(Requires adding `NEXT_PUBLIC_DOWNLOADS_UI` to
+   `cloudbuild.yaml`'s substitutions/Dockerfile build-args first — same wiring the
+   wallet UI flag needs; not yet wired, since the flag defaults off.)*
+4. **(Tail, not blocking)** GDPR purge job for orphaned blobs on account deletion
+   (rows already `on delete cascade`); thread `project_id` through `McCasesSection`
+   so single-case exports group under their project (today they capture with
+   `project_id=null`).
+
+> Pairs with G10: the receipt column shows the ST·€ a user paid, or "Included"
+> until the wallet is metering (billed_tokens = 0). The two features are
+> independent — My Downloads works with the wallet off.
 
 ## Redeploy cheatsheet
 Full walkthrough: `DEPLOY_QUICKSTART.md`. Reference: `DEPLOY_CLOUD_RUN.md`.

@@ -413,19 +413,21 @@ From the code-quality review of `core/exports/excel` (verdict **B+**; see the PD
       `worksheet_groups.py`; add it to the sheet index + nav. Build together with the other
       Excel-backed calcs (4th severe-stress · two-way DSCR matrix · LTV/DSRA) since they share
       the builder. Gated like the web view (`dscr_covenant`, tier_2).
-- [ ] **G12 — "My Downloads" (export history + token-cost ledger)** · **To do, pre-launch.**
+- [x] **G12 — "My Downloads" (export history + re-download)** · **BUILT — ships INERT behind
+      `DOWNLOADS_ENABLED` (capture + API) + `NEXT_PUBLIC_DOWNLOADS_UI` (UI); web `dashboard_2026_12_04`.**
       A per-user / per-project list of every generated document (Excel model · bankable plan ·
-      investor plan · PPT · how-to-read), each row: format · scenario scope · language ·
-      timestamp · **token/€ cost** · **Re-download**. **Store the recipe, not the file:** a
-      compact manifest (doc type, format, options, locale, **pinned plan-snapshot ref**, tokens
-      spent, size) + the **cached AI narrative text** (few KB). Re-download re-runs the exporter
-      against the pinned snapshot and reuses the cached narrative → byte-faithful and **0 new
-      tokens**; a re-export with *changed* data charges normally. Optional: short-TTL blob cache
-      in object storage for instant re-download, regenerate on expiry. Surfaces the per-export
-      cost from AI metering Phase 1 (done) → the **receipt ledger for the AI wallet (G10)**.
-      Relies on **snapshot pinning (G11 / Model Versioning)** for faithful regeneration. Decide:
-      retention/quota per tier · delete + GDPR purge · "re-download original (free)" vs
-      "re-export with current data (may cost)". Name chosen: **My Downloads**.
+      pitch deck · how-to guide), each row: format · scenario scope · language · timestamp ·
+      **token/€ cost** · **Re-download**. **Decision reversed → store the FILE, not the recipe:**
+      capture the produced bytes into the private `exports` bucket + one `export_history` manifest
+      row; re-download mints a 60s signed URL to the exact bytes — **no engine re-run, decoupled
+      from G11** (recipe+regenerate becomes a future optimisation once the schema freezes). Dedup
+      on (user, content_hash); per-tier retention prunes the oldest blob (row kept → pruned = a
+      clean "re-export" CTA, never a dead link). Capture is **fail-open** (never breaks a download).
+      Surfaces the per-export cost → the **receipt ledger for the AI wallet (G10)** (ST·€, or
+      "Included" until metering is live). Tests: capture / dedup / prune + both API routes + RLS;
+      full suite green. **Go-live:** apply the `export_history` migration + flip the two switches
+      (UI flag is build-time → add to `cloudbuild.yaml`) — see DEPLOY_STATE.md. Tail: GDPR blob
+      purge + single-case (`McCasesSection`) project_id threading. Name chosen: **My Downloads**.
 - [ ] **Headroom — interest-rate lever** (reverse-stress fast-follow · **postponed → after deploy**).
       Adds a 6th driver row to the Headroom fragility matrix: how many **basis points** the
       debt rate can rise before each covenant year breaches. No rate lever exists today —
