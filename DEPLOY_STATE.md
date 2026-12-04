@@ -219,9 +219,11 @@ Everything above is live but inert. To actually charge for AI tokens:
 
 ## G12 — "My Downloads" (export history + re-download) — DEPLOYED INERT (2026-12-04)
 Per-user / per-project history of every generated document, each with its token/€
-receipt and a **re-download of the exact stored bytes** (no engine re-run →
-decoupled from G11). Code is on `dashboard_2026_12_04`; ships **inert** behind two
-switches, exactly like the wallet.
+receipt (shown in **ST tokens**, not €) and a **re-download of the exact stored
+bytes** (no engine re-run → decoupled from G11). Code is on `dashboard_2026_12_04`;
+ships **inert** behind two switches, exactly like the wallet. A gated **"My
+Downloads" link** sits in the account menu (bottom-of-sidebar avatar popover),
+shown only when the UI switch is on.
 - **Design:** store the FILE, not a recipe. On a successful export, the route
   captures the bytes into the existing private `exports` bucket + one
   `export_history` manifest row. Capture is **fail-open** — a storage/DB error logs
@@ -248,10 +250,10 @@ switches, exactly like the wallet.
    (runtime env, rolls a revision). Exports now record history; `/api/downloads`
    serves it. Safe to do before the UI is revealed (records history silently).
 3. **Reveal the UI** — rebuild the web image with the extra substitution
-   `_NEXT_PUBLIC_DOWNLOADS_UI=true` (build-time; a plain env update won't do it),
-   then deploy that image. *(Requires adding `NEXT_PUBLIC_DOWNLOADS_UI` to
-   `cloudbuild.yaml`'s substitutions/Dockerfile build-args first — same wiring the
-   wallet UI flag needs; not yet wired, since the flag defaults off.)*
+   `_DOWNLOADS_UI=true` (build-time; a plain env update won't do it), then deploy
+   that image. The `NEXT_PUBLIC_DOWNLOADS_UI` build-arg is **now wired** in
+   `cloudbuild.yaml` (`_DOWNLOADS_UI`, default `'false'`) + the Dockerfile, so this
+   is just a flag on the build. Revealing the UI also shows the account-menu link.
 4. **(Tail, not blocking)** GDPR purge job for orphaned blobs on account deletion
    (rows already `on delete cascade`); thread `project_id` through `McCasesSection`
    so single-case exports group under their project (today they capture with
