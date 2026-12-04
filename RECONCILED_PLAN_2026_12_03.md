@@ -9,12 +9,15 @@ StartUPlan · bankable plan × assistant × multilingual. Re-verified against li
 and web `startuplan-web` (`49f350e`) are both live. The six engine commits the
 2026-12-02 snapshot listed as "pending the next deploy" are now deployed, plus
 break-even and headroom. The full Credit Risk Stress Test — Break-even, Covenants
-values-by-year heatmap, and the Headroom per-year fragility matrix — renders live.
+values-by-year heatmap, and the Headroom per-year fragility matrix — renders live. The
+**founder-intake (G1)** chain is live too: UI + engine deployed and the prod
+`project_inputs.founder_inputs` column verified present (2026-12-04).
 
 ## A. Newly fulfilled since the 2026-11-27 snapshot
 
 | Item | Status | Done | Commit | What it changed |
 |---|:--:|---|---|---|
+| **Founder intake (G1) — live end-to-end** | ✓ DONE | 2026-12-04 | `8d1bdd6` / `34ff28b`,`744a6cd` | The bankable PDF's founder-written sections (Company · Project · Operations · Management · Security · ESG [+ Market · Competition on Bankable]) are now collected, stored and rendered. Web intake UI + persistence and the engine's founder-section rendering are deployed; the `project_inputs.founder_inputs` prod column was **verified present (2026-12-04)**. Un-drops the narrative sections → the PDF is a real lender document. (Remaining: a go-live smoke test.) |
 | **Headroom — reverse-stress fragility matrix** | ✓ DONE | 2026-12-03 | `6d71ad2` / `49f350e` | The Credit Risk → Headroom sub-tab is a **driver × year** heatmap: for each driver (revenue ↓, costs/capex ↑) and each covenant year, the adverse move before that year breaches, banded red→amber→green (`0%` = already breached, `✓` = beyond range), with a "Binds" column. Engine solves it with one shock sweep per driver (~45 computes). Web + tablet + phone, one design source. |
 | **Web break-even — interactive dashboard sub-tab** | ✓ DONE | 2026-12-03 | `3497b7e`,`b69dd75` / web | The 2026-12-02 "next actionable" gap, now live: headline tiles, a chart on the shared chart chrome (proper year axis), a per-year margin panel with year chips, the per-product contribution table drilled by year, and click-the-chart → amounts pop-up (with Done). Web + tablet + phone. |
 | **Covenants — values-by-year heatmap** | ✓ DONE | 2026-12-03 | `0db3d47` → `01b8de7` | The covenant scorecard is a per-year heatmap: every covenant across the horizon, each cell coloured vs its own threshold (pass/tight/breach), selectable rows drive the coverage chart. Layout: chart → table → threshold cards at the bottom. Web + phone. |
@@ -61,11 +64,11 @@ per-driver break-even ✓, and on the web the break-even sub-tab ✓, covenants 
 and headroom fragility matrix ✓, all deployed and verified. On top of that this cycle:
 the full-detail export bug was fixed, long-horizon tables were made overprint-proof,
 terminal-value rows now reconcile, and an internal-consistency check-up + export guard
-was added. **Next actionable:** the launch deploy — **G1 founder-intake activation**
-(push `founder_inputs` + the Supabase migration + wire the intake flow). **Still to do
-(required, pre-launch):** G4 extra charts · G6 multilingual · G8 inline callouts · G10
-AI wallet (Phase 2) · G11 schema-migration path · G12 My Downloads (export history +
-token-cost ledger). **Parked until after deploy:** the
+was added. **G1 founder-intake is live end-to-end** (UI + engine deployed; the `founder_inputs` prod
+column verified 2026-12-04) — the keystone is behind us; only a go-live smoke test remains.
+**Still to do (required, pre-launch):** G4 extra charts · G6 multilingual · G8 inline
+callouts · G10 AI wallet (Phase 2) · G11 schema-migration path · G12 My Downloads (export
+history + token-cost ledger). **Parked until after deploy:** the
 Headroom interest-rate lever · the Excel credit-depth batch (the **Credit Stress Test
 worksheet** + LTV/DSRA · 4th severe-stress · two-way DSCR matrix, same builder) · G5
 Phase-3 market research.

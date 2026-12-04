@@ -106,5 +106,21 @@ Spec: `AI_TOKEN_BILLING.md`. **Measurement only — no wallet, no balance, no bl
 - **DEPLOYED & VERIFIED LIVE (2026-11-24):** engine redeployed from `4e7d516` → revision `startuplan-engine-00005-tj2`; web redeployed from `5d46d5c` → revision `startuplan-web-00005-f7g`. First real COGS row captured end-to-end: `extract · openai · gpt-4o-mini · in 683 / out 316 · $0.000292` (price math verified: `683×$0.15/1M + 316×$0.60/1M`). Watch COGS with `select * from public.ai_cogs_by_feature;`.
   - **Deploy-day ops notes:** (1) **Provider API keys had expired** — refreshed `OPENAI_API_KEY` + `ANTHROPIC_API_KEY` in Secret Manager and rolled the engine (`gcloud run services update ... --update-secrets`); extract failed with "The AI couldn't read that" until this was done. (2) **Turnstile login** was blocked on fresh sessions until the widget's **Hostname Management** allowed the Cloud Run URL(s); email-link/session logins had masked this. Note Cloud Run now also serves the newer alias `startuplan-web-861173221940.europe-west1.run.app` alongside `...fibbvtlv6a-ew.a.run.app`.
 
+## G1 — Founder intake (narrative sections) — LIVE
+The bankable PDF's founder-written sections (Company · Project · Operations · Management ·
+Security · ESG [+ Market · Competition on Bankable]) are collected, stored and rendered.
+- **Engine** (`startuplan-core@main`): `core/report/founder_sections.py` + `export_service.py`
+  passes `founder=founder_inputs` into the bankable PDF (`8d1bdd6` "G1 Phase 1"). Deployed
+  (in `6d71ad2`).
+- **Web** (`StartUPlan_Web@main`): intake UI `FounderSection.tsx` (`34ff28b`), persistence
+  `founderInputs.ts` (`744a6cd`), `/api/export` forwards `founder`. Deployed (in `49f350e`).
+- **Supabase migration applied to prod:** `20261126120000_founder_inputs.sql` — adds the
+  nullable `public.project_inputs.founder_inputs jsonb` column (sibling to scenario_config /
+  mc_config; RLS unchanged). **Verified present in prod via SQL editor on 2026-12-04**
+  (`information_schema.columns` → 1 row `founder_inputs`). (This record was previously missing
+  from the deploy log though the migration had been applied.)
+- **Remaining:** end-to-end smoke test (fill Business Profile → export PDF → narrative sections
+  render). Schema + code confirmed live.
+
 ## Redeploy cheatsheet
 Full walkthrough: `DEPLOY_QUICKSTART.md`. Reference: `DEPLOY_CLOUD_RUN.md`.
