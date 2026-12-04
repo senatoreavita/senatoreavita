@@ -7,7 +7,7 @@ file only names them. The Supabase URL + *publishable* (anon) key and the
 Turnstile *site* key are public by design (baked into the browser bundle), so
 they are safe to record.
 
-_Last updated: 2026-11-23 (B3 deploy — validated end-to-end: login + compute incl. Monte Carlo)._
+_Last updated: 2026-12-04 (G10 AI token wallet Phase 2 + admin COGS deployed **inert**; Stripe packs provisioned in test mode)._
 
 ## Project / registry
 | Key | Value |
@@ -43,7 +43,8 @@ _Last updated: 2026-11-23 (B3 deploy — validated end-to-end: login + compute i
 | Scaling | min 0 / max 2, cpu 1, mem 512Mi |
 | Build config | `cloudbuild.yaml` (bakes `NEXT_PUBLIC_*` at build time) |
 | Baked `NEXT_PUBLIC_*` | `SUPABASE_URL`, `SUPABASE_ANON_KEY` (publishable), `SITE_URL`=web URL, `TURNSTILE_SITE_KEY`=`0x4AAAAAAEL9xyuSP3Vlm2h5` (Cloudflare widget "StartUPlan Dev"), `API_URL`=engine URL, `OAUTH_GOOGLE=true`, `OAUTH_APPLE=false`, `TRIAL_UPGRADES=false` |
-| Env vars | `ENGINE_EXTRACT_URL`=engine URL, `STRIPE_TAX_ENABLED=false`, `ALLOW_TRIAL_UPGRADES=false`, `STRIPE_PRICE_PLAN`/`STRIPE_PRICE_BANKABLE`/`STRIPE_PRICE_ADVISOR` (**placeholders** — see TODO) |
+| Env vars | `ENGINE_EXTRACT_URL`=engine URL, `STRIPE_TAX_ENABLED=false`, `ALLOW_TRIAL_UPGRADES=false`, `STRIPE_PRICE_PLAN`/`STRIPE_PRICE_BANKABLE`/`STRIPE_PRICE_ADVISOR`, `STRIPE_PRICE_PACK_STARTER`/`_STANDARD`/`_PRO` (test-mode pack prices, G10), `AI_METERING_ENABLED` (unset→off), `ADMIN_USER_IDS` (unset→nobody), `COGS_ALERT_TOKEN` (optional) |
+| Latest image | `…/startuplan/web:fbc36e8` (G10 wallet + admin COGS, 2026-12-04) over the B3 `4aed4d2` base; source `StartUPlan_Web@main` (fast-forwarded from `dashboard_2026_12_04`) commit `2b42a0a` |
 | Secrets | `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `TURNSTILE_SECRET_KEY`, `EXTRACT_SERVICE_TOKEN` |
 
 ## Supabase (public identifiers)
@@ -121,6 +122,81 @@ Security · ESG [+ Market · Competition on Bankable]) are collected, stored and
   from the deploy log though the migration had been applied.)
 - **Remaining:** end-to-end smoke test (fill Business Profile → export PDF → narrative sections
   render). Schema + code confirmed live.
+
+## G10 — AI token wallet (Phase 2) + admin COGS — DEPLOYED INERT (2026-12-04)
+Spec: `G10_BUILD_PLAN.md`. The whole wallet (ledger, reserve→settle, Stripe packs,
+admin grant, wallet UI) and the admin COGS dashboard shipped to prod but are
+**dormant behind two kill-switches** — nothing user-facing changed. Flipping them
+on is the go-live step below; it needs calibrated pricing first.
+- **Source:** `StartUPlan_Web` branch `dashboard_2026_12_04` → fast-forwarded into
+  `main`. Deployed web image `web:fbc36e8` (G10 steps 1–5b + 8). Commit `2b42a0a`
+  (= `fbc36e8` + the Stripe-pack provisioning script) is `main`'s head; the script
+  is a dev tool, not in the image.
+- **Supabase migrations applied to prod via SQL editor (2026-12-04, both success):**
+  - `20261204120000_token_wallet.sql` — `token_grants` / `token_ledger` /
+    `token_reservations` + the six SECURITY DEFINER RPCs (`grant_tokens`,
+    `token_balance`, `reserve_tokens`, `settle_reservation`, `refund_reservation`,
+    `sweep_stale_reservations`). Grants idempotent on `source_ref`; reserve is
+    all-or-nothing; reservations table is server-only (RLS on, no policy).
+  - `20261204130000_ai_cogs_grain.sql` — windowed `ai_cogs_grain` view
+    (day × feature × provider × model, with `billed_tokens`) powering `/admin/cogs`.
+    `security_invoker=true` → no new RLS surface.
+- **Kill-switches (both OFF — this is why nothing shows):**
+  - `AI_METERING_ENABLED` (runtime env, unset ⇒ **measure-only**: no reserve/settle,
+    no debits — Phase-1 behaviour continues).
+  - `NEXT_PUBLIC_WALLET_UI` (build-time, **not** baked ⇒ wallet pill / meter /
+    top-up / usage section all render **null**). Changing it needs a web **rebuild**.
+- **Admin surfaces:** `/admin/cogs` COGS dashboard + `/api/admin/grant-tokens`
+  voucher/comp grant, both gated to `ADMIN_USER_IDS` (unset ⇒ 403 for everyone →
+  set an operator UUID to use them). `GET /api/admin/cogs/alerts` serves the
+  cost-spike / margin-floor / staleness alerts to an admin JWT **or** a scheduler
+  presenting header `x-cogs-token = COGS_ALERT_TOKEN` (unset ⇒ that path closed).
+- **Stripe top-up packs (TEST mode — prod runs Stripe in test/beta):** the checkout
+  pack branch + webhook credit (`purchased`, 12-mo) were already in the image;
+  `scripts/stripe-setup.mjs` was extended (commit `2b42a0a`) to also mint the three
+  one-time pack Prices from `catalog.tokenPacks`. Ran it (`--live` flag, **test**
+  key ⇒ test prices): `pack_starter` €10 / `pack_standard` €25 / `pack_pro` €75
+  created; plan prices reused unchanged. Set on the service:
+  `STRIPE_PRICE_PACK_STARTER` / `_STANDARD` / `_PRO` (test `price_…` ids). No new
+  webhook — packs reuse `/api/stripe-webhook` (distinguished by `pack_id` metadata).
+- **Safe-by-design:** every new path is fail-soft — the COGS route returns
+  `{ ready:false }` if a view is missing, token grants in the webhook are fail-soft,
+  and the metered routes don't touch a wallet while `AI_METERING_ENABLED` is off.
+  So code-before-migration or an unset env can't break prod.
+
+## Go-live runbook — flipping the wallet ON (do in order)
+Everything above is live but inert. To actually charge for AI tokens:
+
+1. **Calibrate the pricing dials from real beta COGS.** Let Phase-1 usage accrue,
+   then run `StartUPlan_Web/supabase/analytics/g10_pricing_calibration.sql` (or read
+   `/admin/cogs`): Q2 → `COGS_PEG`, Q4 → reserve caps, Q5 → tier allowances, Q6 →
+   pack prices + margin. Update the numbers in **config** only
+   (`src/config/aiTokens.ts` dials: `COGS_PEG_USD`, `MARKUP`, `FX_USD_EUR`;
+   `src/config/tiers.catalog.json` `aiTokens` + `tokenPacks.priceEur`), never code.
+2. **Go live on Stripe** (only when the account is live-activated): re-run
+   `STRIPE_SECRET_KEY=sk_live_… node scripts/stripe-setup.mjs --live` to mint **live**
+   Prices for **all** plans *and* packs, then set every `STRIPE_PRICE_*` (plans +
+   the three `_PACK_*`) on `startuplan-web` to the live ids, swap `STRIPE_SECRET_KEY`
+   + `STRIPE_WEBHOOK_SECRET` to live, and register the live webhook
+   (`checkout.session.completed` at minimum).
+3. **Reveal the wallet UI** — rebuild the web image with the extra substitution
+   `_NEXT_PUBLIC_WALLET_UI=true` (it's build-time; a plain env update won't do it),
+   then deploy that image. *(Requires adding `NEXT_PUBLIC_WALLET_UI` to
+   `cloudbuild.yaml`'s substitutions/Dockerfile build-args first — not yet wired,
+   since the flag defaults off.)*
+4. **Turn on metering** — set `AI_METERING_ENABLED=true` on `startuplan-web`
+   (runtime env, rolls a revision). From here calls reserve→settle against the
+   wallet and a balance of 0 returns 402.
+5. **(Optional) alerts delivery** — set `COGS_ALERT_TOKEN` and point a Cloud
+   Scheduler cron at `/api/admin/cogs/alerts` to forward cost-spike/margin alerts.
+6. **Admin access** — set `ADMIN_USER_IDS` to the operator UUID(s) to open
+   `/admin/cogs` and grant comp/voucher tokens.
+
+> Order matters: calibrate (1) before reveal (3)/meter (4) so users never see
+> provisional prices; packs (2) exist before the buy button appears (3). Allowances
+> are granted **always** on plan purchase, so there is no go-live backfill. The two
+> switches are independent — you can reveal the UI (display-only) without metering,
+> or meter without the UI, but normal go-live is 1→2→3→4.
 
 ## Redeploy cheatsheet
 Full walkthrough: `DEPLOY_QUICKSTART.md`. Reference: `DEPLOY_CLOUD_RUN.md`.
