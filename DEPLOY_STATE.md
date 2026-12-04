@@ -7,7 +7,7 @@ file only names them. The Supabase URL + *publishable* (anon) key and the
 Turnstile *site* key are public by design (baked into the browser bundle), so
 they are safe to record.
 
-_Last updated: 2026-12-04 (G10 AI token wallet Phase 2 + admin COGS deployed **inert**; Stripe packs provisioned in test mode)._
+_Last updated: 2026-12-04 (G10 AI token wallet Phase 2 + admin COGS deployed **inert**; Stripe packs provisioned in test mode; go-live runbook adds the DB hardening patch (step 0) + required reservation-sweep cron (step 5))._
 
 ## Project / registry
 | Key | Value |
@@ -167,6 +167,15 @@ on is the go-live step below; it needs calibrated pricing first.
 ## Go-live runbook — flipping the wallet ON (do in order)
 Everything above is live but inert. To actually charge for AI tokens:
 
+0. **Apply the outstanding wallet DB patch** (do before metering — step 4).
+   The G10 review hardened two RPCs; the code is deployed but the **DB functions
+   are not updated until this runs**. In Supabase (prod) → SQL Editor → New query,
+   paste `StartUPlan_Web/supabase/migrations/20261204140000_token_wallet_hardening.sql`
+   and run it. It's two `create or replace function` statements — no data touched,
+   idempotent, safe to re-run. Fixes: `reserve_tokens` propagates infra errors
+   (503) instead of masking them as a false "insufficient" 402; `settle_reservation`
+   logs the *actually-restored* sum so the audit ledger reconciles with grants.
+   (The base migration `20261204120000_token_wallet.sql` must already be applied.)
 1. **Calibrate the pricing dials from real beta COGS.** Let Phase-1 usage accrue,
    then run `StartUPlan_Web/supabase/analytics/g10_pricing_calibration.sql` (or read
    `/admin/cogs`): Q2 → `COGS_PEG`, Q4 → reserve caps, Q5 → tier allowances, Q6 →
@@ -187,8 +196,18 @@ Everything above is live but inert. To actually charge for AI tokens:
 4. **Turn on metering** — set `AI_METERING_ENABLED=true` on `startuplan-web`
    (runtime env, rolls a revision). From here calls reserve→settle against the
    wallet and a balance of 0 returns 402.
-5. **(Optional) alerts delivery** — set `COGS_ALERT_TOKEN` and point a Cloud
-   Scheduler cron at `/api/admin/cogs/alerts` to forward cost-spike/margin alerts.
+5. **Scheduled jobs (reservation sweep + alerts).**
+   - **Reservation sweep — REQUIRED once metering is on.** `sweep_stale_reservations`
+     (auto-refunds reservations orphaned by a crash between reserve and settle) is
+     the backstop that stops tokens being stranded, but **nothing runs it yet** — the
+     RPC + `sweepStaleReservations()` wrapper exist, there is **no HTTP endpoint or
+     job** calling them. Before/at flip, wire one: add a tiny secret-gated cron route
+     (e.g. `/api/admin/tokens/sweep`, mirror the `cogs/alerts` shared-secret pattern)
+     **or** a Cloud Run job that calls the RPC, then a Cloud Scheduler cron every few
+     minutes. Without it a stuck reservation only clears on the next matching
+     reserve, not automatically.
+   - **(Optional) alerts delivery** — set `COGS_ALERT_TOKEN` and point a Cloud
+     Scheduler cron at `/api/admin/cogs/alerts` to forward cost-spike/margin alerts.
 6. **Admin access** — set `ADMIN_USER_IDS` to the operator UUID(s) to open
    `/admin/cogs` and grant comp/voucher tokens.
 
