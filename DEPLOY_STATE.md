@@ -23,8 +23,9 @@ _Last updated: 2026-12-04 (G10 AI token wallet Phase 2 + admin COGS deployed **i
 | Key | Value |
 |---|---|
 | URL | `https://startuplan-engine-861173221940.europe-west1.run.app` |
-| Image | `…/startuplan/engine:36bef50` |
-| Source | `startuplan-core` @ commit `36bef50` |
+| Deploy method | **`gcloud run deploy startuplan-engine --source . --region europe-west1`** (builds the repo `Dockerfile` → `cloud-run-source-deploy` registry, digest-pinned). NOT the Artifact-Registry/cloudbuild flow. |
+| Image | `cloud-run-source-deploy/startuplan-engine@sha256:…` (no git tag — the deployed commit is not readable from the image; gauge currency by revision timestamp vs `startuplan-core` `main`) |
+| Live as of | revision `startuplan-engine-00038-qkp`, deployed **2026-12-03 18:30 UTC** — current with `main` @ `6d71ad2` (Dec 3 17:57). The old `engine:36bef50` record was stale. |
 | Access | `--ingress all --no-allow-unauthenticated` (IAM-locked) |
 | Scaling | min 0 / max 1, cpu 1, mem 1Gi, concurrency 8, timeout 120 |
 | Env vars | `ENVIRONMENT=staging`, `AI_PROVIDER=openai`, `STARTUPLAN_DEBUG=false`, `SUPABASE_URL`, `SUPABASE_ANON_KEY` (publishable), `APP_URL`=web URL, `LANDING_PAGE_URL`=web URL |
