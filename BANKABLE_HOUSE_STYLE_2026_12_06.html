@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bankable House Style</title>
+<style>
+  @page { size:A4; margin:16mm 15mm 14mm 15mm; }
+  :root{
+    /* Proposed refined palette (Big-4 calibration) */
+    --navy:#102A43;      /* primary — titles, cover band, totals */
+    --accent:#2C6EAF;    /* single data accent — lines, rules, links */
+    --teal:#2C6E74;      /* section headers (H2) */
+    --ink:#1A2433;       /* body text */
+    --body:#2A3443;
+    --muted:#6A7684;     /* captions, meta, axis labels */
+    --hairline:#D7DEE6;  /* rules, table lines */
+    --fill:#F3F6F9;      /* zebra, chart grid, quiet fills */
+    --fill2:#E6EDF4;     /* table header band, KPI tile */
+    --paper:#FFFFFF;
+    --good:#1E7D46;      /* semantic only */
+    --warn:#B7791F;
+    --bad:#B42318;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+        color:var(--body); font-size:10px; line-height:1.5; background:var(--paper);
+        -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; }
+  h1{ font-size:25px; font-weight:800; letter-spacing:-.4px; color:var(--navy); margin:0 0 4px; }
+  .sub{ color:var(--muted); font-size:10.5px; margin:0; }
+  h2{ font-size:13px; font-weight:800; color:var(--teal); margin:22px 0 6px;
+      border-bottom:1.5px solid var(--hairline); padding-bottom:4px; letter-spacing:.2px;
+      text-transform:uppercase; }
+  h2 .n{ color:var(--accent); margin-right:7px; }
+  h3{ font-size:11px; font-weight:800; color:var(--ink); margin:12px 0 4px; }
+  p{ margin:4px 0; }
+  code{ background:var(--fill); color:var(--navy); padding:1px 4px; border-radius:3px;
+        font-family:"SF Mono",Menlo,Consolas,monospace; font-size:8.5px; }
+  ul{ margin:4px 0; padding-left:16px; } li{ margin:2.5px 0; }
+  .lede{ background:var(--fill); border-left:3px solid var(--navy); border-radius:0 7px 7px 0;
+         padding:10px 13px; margin:10px 0; font-size:10px; }
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+  .small{ font-size:8.5px; color:var(--muted); }
+  /* swatches */
+  .sw{ display:flex; flex-wrap:wrap; gap:7px; margin:6px 0; }
+  .chip{ width:104px; border:1px solid var(--hairline); border-radius:6px; overflow:hidden; }
+  .chip .block{ height:34px; }
+  .chip .meta{ padding:4px 6px; font-size:8px; line-height:1.35; }
+  .chip .name{ font-weight:700; color:var(--ink); }
+  .chip .hex{ color:var(--muted); font-family:"SF Mono",Menlo,monospace; }
+  table{ width:100%; border-collapse:collapse; margin:6px 0; }
+  th{ text-align:left; font-size:8px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted);
+      background:var(--fill2); padding:5px 7px; border-bottom:1px solid var(--hairline); font-weight:700; }
+  td{ padding:5px 7px; border-bottom:1px solid var(--hairline); vertical-align:top; font-size:9px; }
+  tr{ break-inside:avoid; }
+  .specimen{ color:var(--ink); }
+  .page-break{ break-before:page; }
+  .delta td:first-child{ color:var(--muted); width:30%; }
+  .pill{ font-weight:800; font-size:8px; padding:1px 6px; border-radius:20px; }
+  .pnew{ background:#fcefda; color:#9a6512; }
+  .pkeep{ background:#e4f3ea; color:#1f7a44; }
+  .card{ border:1px solid var(--hairline); border-radius:8px; padding:9px 12px; margin:7px 0; break-inside:avoid; }
+  .rule{ height:2px; background:var(--accent); width:46px; border-radius:2px; margin:2px 0 6px; }
+</style>
+</head>
+<body>
+
+<h1>StartUPlan — Bankable House Style</h1>
+<p class="sub"><b>One visual system for all three outputs</b> — the bankable PDF, the pitch deck (PPT) and the plain-language guide · draft 2026-12-06</p>
+
+<div class="lede">
+<b>The goal in one line:</b> a document a credit committee or a Big-4 partner would recognise as theirs — <b>restrained, consistent, data-forward</b>. Polish here is not decoration; it is discipline: one palette, one type system, one grid, applied the same way on every page and in every output. This spec is the single source of truth the PDF sets today and the deck + guide inherit next. Values below refine the existing <code>core/exports/pdf/styles.py</code>; the <b>Current → Elevated</b> table at the end is the actionable delta.
+</div>
+
+<h2><span class="n">01</span>Design principles</h2>
+<ul>
+  <li><b>Say the finding, not the topic.</b> Every chart and section title states the conclusion with its number — "DSCR never falls below 1.4×", not "Coverage chart".</li>
+  <li><b>One accent, earned.</b> A single data-blue carries emphasis. Red / amber / green mean <i>only</i> good / caution / bad — never decoration. If everything is coloured, nothing reads.</li>
+  <li><b>Rules, not boxes.</b> Separate with thin hairlines and whitespace, not borders and fills. Spend a shadow or a fill only where one thing must lift.</li>
+  <li><b>Numbers are the design.</b> Tabular figures, aligned decimals, a stated unit and currency once per table, a source line under every exhibit.</li>
+  <li><b>Whitespace is confidence.</b> Generous margins, a measured text column, a steady vertical rhythm. Crowding reads as amateur.</li>
+  <li><b>Consistency over cleverness.</b> The same chart type, colour and label treatment everywhere. The reader should never notice the design — only the argument.</li>
+</ul>
+
+<h2><span class="n">02</span>Colour system</h2>
+<p class="small">Brand + neutrals carry the page; semantic colours carry meaning; the chart palette is drawn only from these. <span class="pill pnew">NEW</span> = change vs today · <span class="pill pkeep">KEEP</span> = already in <code>styles.py</code>.</p>
+
+<h3>Brand &amp; neutrals</h3>
+<div class="sw">
+  <div class="chip"><div class="block" style="background:#102A43"></div><div class="meta"><div class="name">Navy / primary</div><div class="hex">#102A43</div></div></div>
+  <div class="chip"><div class="block" style="background:#2C6EAF"></div><div class="meta"><div class="name">Accent (data)</div><div class="hex">#2C6EAF</div></div></div>
+  <div class="chip"><div class="block" style="background:#2C6E74"></div><div class="meta"><div class="name">Teal / headers</div><div class="hex">#2C6E74</div></div></div>
+  <div class="chip"><div class="block" style="background:#1A2433"></div><div class="meta"><div class="name">Ink / body</div><div class="hex">#1A2433</div></div></div>
+  <div class="chip"><div class="block" style="background:#6A7684"></div><div class="meta"><div class="name">Muted / meta</div><div class="hex">#6A7684</div></div></div>
+  <div class="chip"><div class="block" style="background:#D7DEE6"></div><div class="meta"><div class="name">Hairline</div><div class="hex">#D7DEE6</div></div></div>
+  <div class="chip"><div class="block" style="background:#E6EDF4"></div><div class="meta"><div class="name">Header fill</div><div class="hex">#E6EDF4</div></div></div>
+  <div class="chip"><div class="block" style="background:#F3F6F9"></div><div class="meta"><div class="name">Zebra / grid</div><div class="hex">#F3F6F9</div></div></div>
+</div>
+
+<h3>Semantic (meaning only)</h3>
+<div class="sw">
+  <div class="chip"><div class="block" style="background:#1E7D46"></div><div class="meta"><div class="name">Good / pass</div><div class="hex">#1E7D46</div></div></div>
+  <div class="chip"><div class="block" style="background:#B7791F"></div><div class="meta"><div class="name">Caution / tight</div><div class="hex">#B7791F &nbsp;NEW</div></div></div>
+  <div class="chip"><div class="block" style="background:#B42318"></div><div class="meta"><div class="name">Bad / breach</div><div class="hex">#B42318</div></div></div>
+</div>
+<p class="small"><b>Key change:</b> introduce an <b>amber caution</b> for the "medium / tight" state. Today medium borrows the accent blue (risk map, register) — but blue reads as <i>information</i>, not warning. Amber makes a three-step severity ramp (green → amber → red) that a lender reads instantly, and frees blue to be the data accent only.</p>
+
+<h3>Chart palette</h3>
+<div class="sw">
+  <div class="chip"><div class="block" style="background:#102A43"></div><div class="meta"><div class="name">Series 1</div><div class="hex">navy</div></div></div>
+  <div class="chip"><div class="block" style="background:#2C6EAF"></div><div class="meta"><div class="name">Series 2</div><div class="hex">accent</div></div></div>
+  <div class="chip"><div class="block" style="background:#2C6E74"></div><div class="meta"><div class="name">Series 3</div><div class="hex">teal</div></div></div>
+  <div class="chip"><div class="block" style="background:#7A8898"></div><div class="meta"><div class="name">Series 4 / base</div><div class="hex">#7A8898</div></div></div>
+</div>
+<p class="small">Categorical series use the four above in order (scenarios: base = slate grey, upside = teal, downside = red only when it <i>is</i> the downside). Sequential/heatmap uses one hue stepped light→dark (<code>#E6EDF4 → #2C6EAF → #102A43</code>). Never rainbow.</p>
+
+<div class="page-break"></div>
+<h2><span class="n">03</span>Typography</h2>
+<div class="cols">
+  <div>
+    <p class="small">One sans family does the whole document (DejaVu/Arial-class, Unicode so Cyrillic renders). Weight and size carry hierarchy — not colour, not italics. Headings may move to a serif display face only if a deliberate "report" feel is wanted; decide once, globally.</p>
+    <div class="card">
+      <div class="specimen" style="font-size:22px;font-weight:800;color:var(--navy);line-height:1.1;">Aa Bg 0123</div>
+      <div class="rule"></div>
+      <div class="specimen" style="font-size:13px;font-weight:800;color:var(--teal);">Section heading</div>
+      <div class="specimen" style="font-size:10px;color:var(--ink);margin-top:3px;">Body copy sits at a comfortable measure — around 70 characters — so the eye never loses the line across the page.</div>
+      <div class="specimen small" style="margin-top:3px;">Caption · source line · units</div>
+    </div>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th>Role</th><th>Size / lead</th><th>Weight</th></tr></thead>
+      <tbody>
+        <tr><td>Cover title</td><td>30–32 / 36</td><td>800</td></tr>
+        <tr><td>H1 · section</td><td>17 / 21</td><td>800 navy</td></tr>
+        <tr><td>H2 · sub-head</td><td>12.5 / 16</td><td>800 teal</td></tr>
+        <tr><td>Lead / exec</td><td>11 / 17</td><td>400</td></tr>
+        <tr><td>Body</td><td>10 / 15.5</td><td>400 ink</td></tr>
+        <tr><td>Table</td><td>8.5 / 11</td><td>400 / 700 totals</td></tr>
+        <tr><td>Caption</td><td>8.5 / 12</td><td>400 muted</td></tr>
+        <tr><td>Footer / legal</td><td>7.5–8</td><td>400 muted</td></tr>
+      </tbody>
+    </table>
+    <p class="small"><b>Rules:</b> tabular numerals everywhere figures align · body capped to ~70ch (done) · headings never orphaned (done) · one space-after rhythm on a 4 pt base.</p>
+  </div>
+</div>
+
+<h2><span class="n">04</span>Grid &amp; spacing</h2>
+<ul>
+  <li><b>Page:</b> A4, side margins ~19 mm, top 22 mm, bottom 19 mm. Running header (plan · section) and footer (name · page x of n) on every page but the cover.</li>
+  <li><b>Measure:</b> running prose in a capped column (~70 ch); tables, charts and KPI tiles use the full content width. The narrow-text / full-width-data contrast is the signature.</li>
+  <li><b>Spacing unit:</b> 4 pt base (4 / 8 / 12 / 16). One consistent gap between a heading and its block, a larger one between blocks — set by the grid, never ad-hoc.</li>
+  <li><b>Exhibits:</b> every chart/table is one unit with its title above and source line below, kept together across page breaks.</li>
+</ul>
+
+<h2><span class="n">05</span>Components</h2>
+<table>
+  <thead><tr><th>Component</th><th>Treatment</th></tr></thead>
+  <tbody>
+    <tr><td><b>Cover</b></td><td>Navy band, eyebrow + plan name grouped as a masthead; three headline metrics in a framed band; meta (industry · legal form · location · currency) + date + disclaimer at the foot. Three clean zones, no dead space. <span class="small">(done in pass 2)</span></td></tr>
+    <tr><td><b>Executive one-pager</b></td><td>The single most important page: the ask, the KPI tiles, one chart (revenue/EBITDA), and the three findings a committee needs — readable in 30 seconds.</td></tr>
+    <tr><td><b>Section opener</b></td><td>Accent number + H1 + a hairline rule + a one-line finding lead. Identical on every section. <span class="small">(done in pass 1)</span></td></tr>
+    <tr><td><b>Tables</b></td><td>Pale header band, hairline rows, zebra on dense tables, navy total row with a rule above/below, teal sub-totals. Right-aligned tabular figures, unit stated once in the corner.</td></tr>
+    <tr><td><b>KPI tiles</b></td><td>A quiet fill, a thin accent cap, a big navy value, a muted label. Used only for the 6 headline numbers, never as decoration.</td></tr>
+    <tr><td><b>Charts</b></td><td>See §06 — one accent, finding-as-title, source + units, theme colours only.</td></tr>
+    <tr><td><b>Callouts (G8)</b></td><td>A slim left-accent note beside a chart, one plain sentence — "what this means". Reserved style so it reads as guidance, not body.</td></tr>
+    <tr><td><b>Furniture</b></td><td>Header: <code>Plan · Section</code> left, plan name right. Footer: plan name left, <code>Page x of n</code> right, thin rule. Confidential line where required.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">06</span>Chart rules (all five + the core set)</h2>
+<ul>
+  <li><b>Title = finding with a number.</b> Caption carries the method; a source line names the engine block.</li>
+  <li><b>One accent, semantic reserved.</b> Navy/accent for data; red/amber/green only for pass/tight/breach. Area fills are the accent at ~15% alpha.</li>
+  <li><b>Axes:</b> muted labels, hairline gridlines, zero baseline emphasised, units compact (k / M). Same type sizes across every chart.</li>
+  <li><b>Consistency:</b> scenarios always base = slate, upside = teal, downside = red; the same marker, the same legend position, the same bar width logic everywhere.</li>
+</ul>
+
+<h2><span class="n">07</span>How it propagates</h2>
+<div class="cols">
+  <div class="card"><b>PDF (now)</b><div class="rule"></div><p class="small">The reference implementation. This spec is applied in <code>styles.py</code> + <code>bankable.py</code>. Elevation = adopt the refined palette, add amber, build the exec one-pager, headers/footers x-of-n.</p></div>
+  <div class="card"><b>PPT deck</b><div class="rule"></div><p class="small">Slide masters carry the same palette, type and chart treatments. A deck slide = one finding, one exhibit, a short title. Charts re-rendered to slide scale from the same data + rules.</p></div>
+</div>
+<div class="card"><b>Plain-language guide</b><div class="rule"></div><p class="small">Same sections, the same charts, lighter treatment (more whitespace, larger lead text). Every term in plain words — "DSCR 3.6×" → "earns 3.6× what it needs to pay its loans". The design system is identical; only the voice and the density change.</p></div>
+
+<h2><span class="n">08</span>Current → Elevated (actionable delta vs <code>styles.py</code> today)</h2>
+<table class="delta">
+  <thead><tr><th>Area</th><th>Today</th><th>Elevated</th></tr></thead>
+  <tbody>
+    <tr><td>Primary navy</td><td><code>#002060</code> (slightly purple)</td><td><code>#102A43</code> — cleaner deep slate-navy</td></tr>
+    <tr><td>Medium severity</td><td>blue (reads as info)</td><td><b>amber <code>#B7791F</code></b> → true green/amber/red ramp</td></tr>
+    <tr><td>Neutrals</td><td>ad-hoc greys</td><td>one defined ramp (ink→muted→hairline→fill→paper)</td></tr>
+    <tr><td>Exec summary</td><td>prose + KPI cards</td><td>a deliberate one-page summary (ask · KPIs · 1 chart · 3 findings)</td></tr>
+    <tr><td>Footer</td><td><code>Page x</code></td><td><code>Page x of n</code> + optional confidential line</td></tr>
+    <tr><td>Chart palette</td><td>per-chart choices</td><td>one documented categorical + sequential set</td></tr>
+    <tr><td>Callouts (G8)</td><td>none inline</td><td>reserved "what this means" note style</td></tr>
+  </tbody>
+</table>
+<p class="small" style="margin-top:8px;">Measure cap, section openers, keep-with-next and the cover rework are <b>already shipped</b> (design passes 1–2). The deltas above are the Big-4 elevation pass on the PDF; once settled they become the contract the PPT and the plain-language guide are built to.</p>
+
+</body>
+</html>
