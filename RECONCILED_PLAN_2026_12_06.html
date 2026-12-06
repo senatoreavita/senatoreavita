@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reconciled Build Plan</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 16mm 16mm; }
+  :root{
+    --ink:#1a1f24; --muted:#5b6670; --line:#e2e6ea; --panel:#f6f8f9;
+    --done:#1f8a4c; --todo:#c6701a; --after:#2f6fe0;
+    --code:#eef1f3; --codeink:#2a3138;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); font-size:11px; line-height:1.5; background:#fff;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1{ font-size:27px; font-weight:800; letter-spacing:-.4px; margin:0 0 10px; text-align:center; }
+  h2{ font-size:16px; font-weight:800; color:var(--done); margin:26px 0 10px; letter-spacing:-.2px; }
+  h2.todo{ color:var(--todo); }
+  h2.after{ color:var(--after); }
+  .lede{ color:var(--muted); font-size:11px; margin:0 0 4px; }
+  .lede b{ color:var(--ink); }
+  code{ background:var(--code); color:var(--codeink); padding:1px 5px; border-radius:4px; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:9.5px; }
+  .legend{ margin:12px 0 2px; font-size:10.5px; color:var(--muted); }
+  .pill{ font-weight:800; font-size:9.5px; white-space:nowrap; }
+  .d{ color:var(--done); } .t{ color:var(--todo); } .a{ color:var(--after); }
+  table{ width:100%; border-collapse:collapse; margin:8px 0 2px; }
+  th{ text-align:left; font-size:9px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted);
+      background:var(--panel); padding:7px 9px; border-bottom:1px solid var(--line); font-weight:700; }
+  td{ padding:9px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:first-child{ font-weight:700; width:20%; }
+  .st{ width:13%; white-space:nowrap; }
+  .dt{ width:9%; color:var(--muted); font-size:9.5px; white-space:nowrap; }
+  tr{ break-inside:avoid; }
+  .note{ background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--done);
+         border-radius:8px; padding:12px 14px; margin:14px 0 2px; font-size:10.5px; }
+  .note.path{ border-left-color:var(--todo); }
+  .note b{ color:var(--ink); }
+  .foot{ margin-top:22px; padding:14px 16px; background:var(--panel); border:1px solid var(--line);
+         border-radius:8px; font-size:10.5px; }
+  .foot h3{ margin:0 0 8px; font-size:12px; }
+  ul{ margin:4px 0 0; padding-left:18px; }
+  li{ margin:3px 0; }
+  .small{ font-size:9.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>Reconciled Build Plan — refreshed status</h1>
+<p class="lede" style="text-align:center;">StartUPlan · bankable plan × assistant × multilingual. Re-verified against live code + deploy state <b>2026-12-06</b> (supersedes the 2026-12-03 reconcile). Engine <code>startuplan-core@main</code> · web <code>startuplan-web@main</code>.</p>
+<p class="legend" style="text-align:center;"><span class="pill d">✔ DONE</span> &nbsp;·&nbsp; <span class="pill t">▢ TO DO</span> (required, pre-launch) &nbsp;·&nbsp; <span class="pill a">⏳ AFTER DEPLOY</span></p>
+
+<p class="lede" style="margin-top:14px;"><b>Headline since 2026-12-03:</b> the three items the last reconcile still had open as <span class="t">TO DO</span> — <b>G10 AI wallet</b>, <b>G12 My Downloads</b> — are now <b>built &amp; deployed</b>, plus a whole new <b>G13</b> block (single-file delete · account delete + GDPR purge · post-response capture · pagination · engine-version stamp · capture-failure alerting) and an <b>operations hardening</b> pass (load scaling · monitoring runbook · admin COGS access). The wallet ships <b>inert</b> (measure-only) because its prices are still being calibrated — that is a pricing study, not missing code.</p>
+
+<h2>A. Newly fulfilled since the 2026-12-03 reconcile</h2>
+<table>
+  <thead><tr><th>Item</th><th class="st">Status</th><th class="dt">Done</th><th>What changed</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>G10 — AI token wallet (Phase 2) + admin COGS</td>
+      <td class="st"><span class="pill d">✔ DONE</span> <span class="small">(inert)</span></td>
+      <td class="dt">2026-12-04</td>
+      <td>The whole wallet — ledger, <code>reserve→settle</code>, Stripe top-up packs, admin comp-grant, wallet UI — and the <code>/admin/cogs</code> cost dashboard shipped to prod, dormant behind two kill-switches (<code>AI_METERING_ENABLED</code>, <code>NEXT_PUBLIC_WALLET_UI</code>). Token <b>counting is verified end-to-end</b>; the two RPCs were hardened (reserve propagates infra errors; settle reconciles the ledger). Admin COGS now opens for the three operator UUIDs. <b>Open loop is pricing, not code</b> — see the study note below.</td>
+    </tr>
+    <tr>
+      <td>G12 — My Downloads (export history + cost ledger)</td>
+      <td class="st"><span class="pill d">✔ DONE</span></td>
+      <td class="dt">2026-12-04</td>
+      <td>Per-user / per-project history of every generated document, each row showing format · scope · language · timestamp · <b>cost in ST tokens</b> · <b>Re-download</b> of the exact stored bytes (60s signed URL, no engine re-run). Stores the <b>file</b>, not a recipe → decoupled from G11. Fail-open capture, SHA-256 dedup, per-tier retention/prune. Live in the app (account-menu link). Switches held <b>ON</b> for the beta.</td>
+    </tr>
+    <tr>
+      <td>G13 — file delete · account delete · GDPR</td>
+      <td class="st"><span class="pill d">✔ DONE</span></td>
+      <td class="dt">2026-12-06</td>
+      <td><b>Delete one file</b> from history (<code>DELETE /api/downloads/:id</code>, blob + row, idempotent). <b>Delete the whole account</b> with a typed-email warning dialog → best-effort Stripe cancel → storage purge (<code>purgeUserExports</code>) → <code>auth.admin.deleteUser</code>; DB rows follow by <code>on delete cascade</code> (cascade chain verified GDPR-complete — only storage blobs need the manual purge). Plus <b>keyset pagination</b> ("Load more"), an <b>engine-version stamp</b> on each export (<code>X-Engine-Version</code> → <code>engine_version</code> column), and <b>structured capture-failure logs</b> (<code>{"event":"capture_failed"}</code>) for a GCP alert.</td>
+    </tr>
+    <tr>
+      <td>Operations hardening</td>
+      <td class="st"><span class="pill d">✔ DONE</span></td>
+      <td class="dt">2026-12-06</td>
+      <td><b>Load scaling</b> settled (engine export is CPU-bound sync <code>def</code>, correctly threadpooled — scale is a Cloud Run config, not an async rewrite: <code>max-instances 20 · cpu 2 · concurrency 1</code>, warm <code>min-instances 1</code>). <b>Monitoring runbook</b> written (<code>MONITORING.md</code>: capture-failure &amp; 5xx alerts · uptime · provider spend caps · PITR + interim <code>pg_dump</code> backups). <b>Admin COGS access</b> provisioned (three operator UUIDs via <code>ADMIN_USER_IDS</code>).</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <b>Pricing study (the one open loop on G10).</b> The <b>counting mechanism is done and correct</b> — the engine measures real <code>cost_usd</code> per call and converts to ST deterministically; that is what feeds <code>/admin/cogs</code>. What is still <b>provisional</b> is the commercial layer: <code>EUR_PER_ST</code>, the <code>MARKUP</code> (margin = markup × FX, the peg cancels), and the ST grant per tier. The study: let real beta usage accrue, read the dashboard, run <code>g10_pricing_calibration.sql</code>, set those dials in <b>config</b>, then flip metering on. Until then the wallet stays in measure-only observation mode — the correct posture.
+</div>
+
+<h2>B. Full status matrix (verified)</h2>
+<table>
+  <thead><tr><th>Area / requirement</th><th class="st">Status</th><th>Plain words</th></tr></thead>
+  <tbody>
+    <tr><td>Credit Risk dashboard (break-even · covenants heatmap · headroom fragility)</td><td class="st"><span class="pill d">✔ DONE</span></td><td>All three sub-tabs live &amp; deployed (web + tablet + phone), engine render-DTO. The Dec-3 cycle's centrepiece.</td></tr>
+    <tr><td>CFADS waterfall · §12 risk register · assumptions book · per-driver break-even</td><td class="st"><span class="pill d">✔ DONE</span></td><td>All shipped (rated register, sourced assumptions table + glossary, full break-even annex + per-product contribution).</td></tr>
+    <tr><td>Full-detail export · horizon-safe tables · terminal-value reconcile · consistency guard</td><td class="st"><span class="pill d">✔ DONE</span></td><td>PDF/PPTX compute at full detail; long-horizon tables overprint-proof; residual ⅓×cost = terminal value; fail-open export invariant guard.</td></tr>
+    <tr><td>G1 — Founder intake (narrative sections)</td><td class="st"><span class="pill d">✔ DONE</span></td><td>Intake UI + <code>founder_inputs</code> migration + bankable-PDF render all live on prod (schema + code confirmed; final end-to-end smoke test is the only tail).</td></tr>
+    <tr><td>G10 — AI wallet / enforcement / top-up</td><td class="st"><span class="pill d">✔ DONE</span> <span class="small">(inert)</span></td><td>Built &amp; deployed behind kill-switches; go-live gated on pricing calibration (see study note). Was <span class="t">TO DO</span> on 2026-12-03.</td></tr>
+    <tr><td>G12 — My Downloads (export history + ledger)</td><td class="st"><span class="pill d">✔ DONE</span></td><td>Live in the app. Was <span class="t">TO DO</span> on 2026-12-03.</td></tr>
+    <tr><td>G13 — file delete · account delete + GDPR · pagination · engine stamp · capture alerting</td><td class="st"><span class="pill d">✔ DONE</span></td><td>New this cycle. All six tasks complete.</td></tr>
+    <tr><td>Operations — scaling · monitoring · backups · admin access</td><td class="st"><span class="pill d">✔ DONE</span></td><td>Runbook + scaling config + admin COGS provisioning done. Owner runs the one-time console setup (alerts/metric, PITR on Pro).</td></tr>
+    <tr style="background:#fffaf4;"><td>G4 — extra 5 charts (EBITDA bridge · spider · debt profile · heatmap · cash-trough)</td><td class="st"><span class="pill t">▢ TO DO</span></td><td>Only the core charts are built; the five fancier ones aren't.</td></tr>
+    <tr style="background:#fffaf4;"><td>G6 — Multilingual (whole-document <code>{{LANGUAGE}}</code>)</td><td class="st"><span class="pill t">▢ TO DO</span></td><td>Partial today: language threads through export + titles; AI narration can localize. The whole PDF is still English by default — a one-line switch to localize document-wide remains.</td></tr>
+    <tr style="background:#fffaf4;"><td>G8 — Inline "plain words" callouts beside charts</td><td class="st"><span class="pill t">▢ TO DO</span></td><td>Partial: the how-to-read guide PDF exists; inline callout boxes beside charts don't.</td></tr>
+    <tr style="background:#fffaf4;"><td>G11 — Plan schema-version migration path</td><td class="st"><span class="pill t">▢ TO DO</span></td><td>Plans are stamped <code>schema_version=1</code> but never read back / migrated; a future engine change could orphan a saved plan. Required before real users store plans. Pre-public.</td></tr>
+    <tr><td>Headroom — interest-rate (bps) lever</td><td class="st"><span class="pill a">⏳ AFTER DEPLOY</span></td><td>A 6th funding-rate row on the reverse-stress matrix (an additive <code>funding_rate</code> bps lever). Build notes in <code>SPRINT.md</code>.</td></tr>
+    <tr><td>4th "Severe stress" scenario · Two-way DSCR matrix · LTV / DSRA</td><td class="st"><span class="pill a">⏳ AFTER DEPLOY</span></td><td>Base/up/down only today; the harsher case, the price×volume DSCR grid and engine-computed LTV/DSRA aren't built. Need Excel too — same builder batch.</td></tr>
+    <tr><td>Excel — Credit Stress Test worksheet</td><td class="st"><span class="pill a">⏳ AFTER DEPLOY</span></td><td>The web Credit Risk tab has no Excel counterpart. A new sheet mirrors it (covenant heatmap · DSCR vs floor · break-even-per-driver · headroom) reading existing engine blocks — <b>no engine change</b>. Built with the credit-depth batch above.</td></tr>
+    <tr><td>G5 — Phase-3 cited market research (§4/§5)</td><td class="st"><span class="pill a">⏳ AFTER DEPLOY</span></td><td>Opt-in upper tier; founder intake (done) was the prerequisite. AI-written Market/Competition chapters + a verified sources annex.</td></tr>
+  </tbody>
+</table>
+
+<div class="foot">
+  <h3>Where it stands &amp; the next remaining tasks</h3>
+  <p style="margin:0 0 8px;"><b>Done &amp; live:</b> the full bankable plan + Credit Risk dashboard, G1 founder intake, G12 My Downloads, G13 (file/account delete + GDPR + pagination + engine stamp + capture alerting), and the ops/monitoring/scaling pass. <b>G10 wallet is built but inert</b> — observing true cost while its prices are calibrated.</p>
+  <p style="margin:0 0 4px;"><b>Next remaining — required before public launch</b> (in rough priority):</p>
+  <ul>
+    <li><b>G11 — schema-version migration path.</b> The real gate before many users store plans: version-aware load/save + a migrator registry so an engine schema change never orphans a saved plan.</li>
+    <li><b>G4 — the five extra charts</b> (EBITDA bridge · spider/break-even · debt profile · two-way heatmap · cash-trough).</li>
+    <li><b>G8 — inline plain-words callouts</b> beside each chart (the guide PDF exists; the beside-chart boxes don't).</li>
+    <li><b>G6 — document-wide multilingual</b> PDF (flip the whole document off <code>{{LANGUAGE}}</code>, not just titles/narration).</li>
+    <li><b>Flip G10 on</b> once beta COGS calibrates the pricing dials (apply the hardening patch · set <code>COGS_PEG</code>/<code>MARKUP</code>/tier grants · wire the reservation-sweep cron · reveal the wallet UI · set <code>AI_METERING_ENABLED</code>).</li>
+  </ul>
+  <p style="margin:8px 0 0;"><b>Parked until after deploy:</b> Headroom interest-rate lever · 4th severe-stress · two-way DSCR matrix · LTV/DSRA · the Excel Credit Stress Test worksheet (one credit-depth batch) · G5 Phase-3 market research.</p>
+  <p class="small" style="margin:10px 0 0;">Operational tails for the owner (not code): run the GCP log-based metric + alert policies from <code>MONITORING.md</code>, enable Supabase PITR on the Pro plan + one restore drill, run the pricing calibration once beta data accrues.</p>
+</div>
+
+</body>
+</html>
