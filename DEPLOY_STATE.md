@@ -251,6 +251,18 @@ shown only when the UI switch is on.
   try/caught, so a context without `after()` just skips capture.)
 - **G13 user actions (live with the downloads UI):** delete a single file
   (`DELETE /api/downloads/:id`) and keyset pagination (`?before=&limit=`, "Load more").
+- **G13 Task 5 (engine-version stamp):** the engine now returns an `X-Engine-Version`
+  header (Cloud Run `K_REVISION`; `startuplan-core` `9e09373`+), stored on each new
+  export in a new `engine_version` column. To activate: **apply migration**
+  `StartUPlan_Web/supabase/migrations/20261206120000_export_engine_version.sql`
+  (additive, nullable) AND **redeploy the engine** (`gcloud run deploy
+  startuplan-engine --source . …`). Null for older rows / pre-header engine — harmless.
+- **G13 Task 6 (capture-failure alerting):** capture failures emit a structured log
+  `{"event":"capture_failed", feature, reason}`. To alert: in GCP → Logging → create a
+  **log-based metric** `downloads_capture_failed` matching
+  `jsonPayload.event="capture_failed"` on the `startuplan-web` service, then an
+  **alert policy** (e.g. > 5 in 5 min). Code-side done; the metric + policy are a
+  one-time console setup (no deploy).
 
 ### Go-live — enabling My Downloads (do in order)
 1. **Apply the migration** — Supabase (prod) → SQL Editor → New query → paste
