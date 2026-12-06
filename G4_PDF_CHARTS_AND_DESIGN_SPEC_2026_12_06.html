@@ -50,8 +50,28 @@
 <body>
 
 <h1>G4 — Bankable PDF charts &amp; document-design pass</h1>
-<p class="sub"><b>Build specification</b> · StartUPlan engine (<code>startuplan-core</code>) · 2026-12-06 · rev. lender-only</p>
+<p class="sub"><b>Build specification &amp; delivery record</b> · StartUPlan engine (<code>startuplan-core</code>) · 2026-12-06 · rev. delivered</p>
 <p class="sub">Scope: the <b>exported bankable business-plan PDF</b> from the Export Center — <b>not</b> the interactive web dashboard. All work is engine-side; go-live is a plain engine redeploy (no migration, no web change, no API change).</p>
+
+<div class="lede" style="border-left-color:#1f8a4c;background:#eef8f1;">
+<b>Status — DELIVERED (2026-12-06).</b> All five G4 charts and design passes 1–2 are <b>built, unit-tested, visually verified and merged to <code>main</code></b> (<code>startuplan-core@0c47a80</code>). Engine-only; no migration, no web/API change. <b>Live on the next engine redeploy from <code>main</code></b> (<code>gcloud run deploy startuplan-engine --source . --region europe-west1</code>). The sections below are the as-built record; both open decisions were taken (see each).
+</div>
+
+<h2 style="color:#1f8a4c;border-color:#1f8a4c;">Delivered — at a glance</h2>
+<table>
+  <thead><tr><th>Item</th><th class="st">Status</th><th>As built · commit</th></tr></thead>
+  <tbody>
+    <tr><td>Chart 3 — Debt profile</td><td class="st"><span class="pill" style="color:#1f8a4c;">✔ SHIPPED</span></td><td>Balance area + principal bars, §10 Financing Structure · <code>b824f65</code></td></tr>
+    <tr><td>Chart 5 — Cumulative cash (trough)</td><td class="st"><span class="pill" style="color:#1f8a4c;">✔ SHIPPED</span></td><td>Pre-financing J-curve, trough + payback marked, cash-flow section · <code>0057036</code></td></tr>
+    <tr><td>Chart 2 — Spider / break-even</td><td class="st"><span class="pill" style="color:#1f8a4c;">✔ SHIPPED</span></td><td>Reverse-stress radar off <code>build_headroom</code>, §12 Sensitivity · <code>b051e33</code></td></tr>
+    <tr><td>Chart 1 — EBITDA bridge</td><td class="st"><span class="pill" style="color:#1f8a4c;">✔ SHIPPED</span></td><td><b>Decision: component bridge</b> (Revenue−COGS−Opex−Staff=EBITDA); driver-attribution deferred. Shared <code>_waterfall</code> helper · <code>24a821c</code></td></tr>
+    <tr><td>Chart 4 — Risk map</td><td class="st"><span class="pill" style="color:#1f8a4c;">✔ SHIPPED</span></td><td><b>Decision: category × severity grid</b> (zero engine change); <b>refined to colour-only</b> after review — no per-cell numbers, counts live in the register · <code>aaacc66</code> → <code>0c47a80</code></td></tr>
+    <tr><td>Design pass 1 — measure cap · section openers · keep-with-next</td><td class="st"><span class="pill" style="color:#1f8a4c;">✔ SHIPPED</span></td><td>Lender skin · <code>9f20101</code></td></tr>
+    <tr><td>Design pass 2 — cover rework</td><td class="st"><span class="pill" style="color:#1f8a4c;">✔ SHIPPED</span></td><td>Grouped masthead + framed metric band · <code>6b8f40c</code></td></tr>
+    <tr><td>Design pass 3 — TOC · annex tables · verification page</td><td class="st"><span class="pill" style="color:#b4740f;">▢ OPTIONAL</span></td><td>Not built — further polish, not required.</td></tr>
+  </tbody>
+</table>
+<p class="small">Every chart ships with unit tests (debt-profile, cumulative-cash, spider, EBITDA-bridge, risk-heatmap suites) + the full-doc bankable render; the 133-test PDF sweep is green. All charts read <code>THEME</code> tokens, so the dormant Investor skin still works untouched.</p>
 
 <div class="lede" style="border-left-color:#b4740f;background:#fffaf2;">
 <b>One product: the bankable Lender plan.</b> That is the only document the app produces — the API's <code>variant</code> field defaults to lender (<code>service/api.py:625</code>) and the web never selects another skin. The <b>Investor skin</b> (<code>THEME_INVESTOR</code> + serif headings) stays in the codebase as <b>unmaintained scaffold</b> — kept for future optionality, not deleted, and <b>not</b> touched, tested or designed for in this work. Every chart below reads its colours from the shared <code>THEME</code> tokens, so it keeps working if that skin is ever revived — that is free; no dual-skin effort is in scope.
