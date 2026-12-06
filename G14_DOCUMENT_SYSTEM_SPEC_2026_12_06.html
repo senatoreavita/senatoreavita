@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>G14 Document System Spec</title>
+<style>
+  @page { size:A4; margin:16mm 15mm 14mm 15mm; }
+  :root{
+    --navy:#102A43; --accent:#2C6EAF; --teal:#2C6E74; --ink:#1A2433; --body:#2A3443;
+    --muted:#6A7684; --hairline:#D7DEE6; --fill:#F3F6F9; --fill2:#E6EDF4; --paper:#FFFFFF;
+    --good:#1E7D46; --warn:#B7791F; --bad:#B42318;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+        color:var(--body); font-size:9.8px; line-height:1.5; background:var(--paper);
+        -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; }
+  h1{ font-size:24px; font-weight:800; letter-spacing:-.4px; color:var(--navy); margin:0 0 3px; }
+  .sub{ color:var(--muted); font-size:10px; margin:0; }
+  .sub b{ color:var(--ink); }
+  h2{ font-size:12.5px; font-weight:800; color:var(--teal); margin:20px 0 6px;
+      border-bottom:1.5px solid var(--hairline); padding-bottom:4px; letter-spacing:.3px; text-transform:uppercase; }
+  h2 .n{ color:var(--accent); margin-right:7px; }
+  h3{ font-size:11px; font-weight:800; color:var(--ink); margin:12px 0 3px; }
+  h3 .tag{ font-size:8px; font-weight:800; padding:1px 7px; border-radius:20px; margin-left:6px; vertical-align:middle; }
+  .wa{ background:#e8eff7; color:#1e456f; } .wb{ background:#eaf3ea; color:#1f7a44; } .wc{ background:#f6eefc; color:#6b3fa0; }
+  p{ margin:4px 0; }
+  code{ background:var(--fill); color:var(--navy); padding:1px 4px; border-radius:3px;
+        font-family:"SF Mono",Menlo,Consolas,monospace; font-size:8.3px; }
+  ul{ margin:3px 0; padding-left:15px; } li{ margin:2px 0; }
+  ol{ margin:3px 0; padding-left:16px; }
+  .lede{ background:var(--fill); border-left:3px solid var(--navy); border-radius:0 7px 7px 0;
+         padding:10px 13px; margin:9px 0; font-size:9.8px; }
+  table{ width:100%; border-collapse:collapse; margin:6px 0; }
+  th{ text-align:left; font-size:8px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted);
+      background:var(--fill2); padding:5px 7px; border-bottom:1px solid var(--hairline); font-weight:700; }
+  td{ padding:5px 7px; border-bottom:1px solid var(--hairline); vertical-align:top; font-size:8.8px; }
+  tr{ break-inside:avoid; }
+  td:first-child{ font-weight:700; color:var(--ink); white-space:nowrap; }
+  .step td:first-child{ width:34px; text-align:center; color:var(--accent); }
+  .files{ color:var(--muted); font-family:"SF Mono",Menlo,monospace; font-size:7.8px; }
+  .small{ font-size:8.3px; color:var(--muted); }
+  .page-break{ break-before:page; }
+  .foot{ margin-top:8px; padding:11px 13px; background:var(--fill); border-radius:8px; }
+  .dec{ background:#fffaf2; border:1px solid #f0e2cc; border-radius:7px; padding:9px 12px; margin:7px 0; }
+  .dec b{ color:#8a5a0c; }
+  .rec{ color:var(--good); font-weight:700; }
+</style>
+</head>
+<body>
+
+<h1>G14 — Professional document system</h1>
+<p class="sub"><b>Build specification · all steps</b> · PDF business plan · PPT pitch deck · Plain-language guide · 2026-12-06</p>
+
+<div class="lede">
+<b>Objective.</b> Take the three exported documents to <b>Big-4 quality</b> and make them read as <b>one product from one firm</b> — same palette, type, grid and charts. The bankable <b>PDF is the reference</b>; the <b>PPT deck</b> and <b>plain-language guide</b> are built to inherit it. The visual contract is <code>BANKABLE_HOUSE_STYLE</code> (the house-style spec); G14 is the <i>work plan</i> that implements it. <b>Engine-only</b> (<code>startuplan-core</code>) — no web, API or DB change; go-live is an engine redeploy. Builds on the shipped G4 charts + design passes 1–2.
+</div>
+
+<h2><span class="n">00</span>Settle first — decisions</h2>
+<div class="dec">
+<b>Four calls to make before building</b> (cheap now, expensive later):
+<ol>
+<li><b>Headings — serif or all-sans?</b> One global choice. <span class="rec">Rec: all-sans</span> (modern/consulting); serif only if a traditional "report" feel is wanted.</li>
+<li><b>PPT charts — image-embed or native?</b> Embed the same ReportLab charts as high-res images (pixel-match to the PDF, fast) <b>vs</b> rebuild as native editable PowerPoint charts (editable, much more work). <span class="rec">Rec: image-embed</span> for a guaranteed match; revisit native later.</li>
+<li><b>Plain-language guide — upgrade in place or new module?</b> Today <code>guide.py</code> is a fixed 1–2 page explainer with <b>no charts and no plan numbers</b>. Your ask (same sections + same charts, plain words) is a real upgrade. <span class="rec">Rec: new <code>plain_plan.py</code></span> that reuses the bankable section/chart scaffolding with a plain-language text layer, and feed it the computed results.</li>
+<li><b>Executive one-pager content</b> — confirm the three headline findings + how the "ask" is framed.</li>
+</ol>
+</div>
+
+<h2><span class="n">01</span>Phase 0 — Shared foundation (design tokens)</h2>
+<p class="small">One palette source everything reads. Do this first; A/B/C all depend on it.</p>
+<table class="step">
+  <thead><tr><th>#</th><th>Step</th><th>Files / done-when</th></tr></thead>
+  <tbody>
+    <tr><td>0.1</td><td>Adopt the refined palette (navy <code>#102A43</code>, accent <code>#2C6EAF</code>, neutral ramp) in the theme.</td><td class="files">styles.py · both skins still build</td></tr>
+    <tr><td>0.2</td><td>Add the <b>amber caution</b> token and switch "medium/tight" off blue onto amber (true green→amber→red ramp).</td><td class="files">styles.py (new <code>caution</code>) · bankable.py <code>_SEV_COLOUR</code> · charts.py risk map</td></tr>
+    <tr><td>0.3</td><td>Centralise the <b>chart palette</b> (categorical + sequential) as named constants all charts read.</td><td class="files">styles.py / charts.py · no per-chart literals</td></tr>
+    <tr><td>0.4</td><td>Re-render the lender sample; confirm every chart + table picks up the new tokens.</td><td class="files">visual check · full PDF test sweep green</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">02</span>Workstream A — PDF to Big-4 <span class="tag wa">ANCHOR</span></h2>
+<table class="step">
+  <thead><tr><th>#</th><th>Step</th><th>Files / done-when</th></tr></thead>
+  <tbody>
+    <tr><td>A1</td><td>Apply Phase-0 tokens across cover, tables, KPI tiles, charts; visual-regression the sample.</td><td class="files">render.py · bankable.py</td></tr>
+    <tr><td>A2</td><td><b>Executive one-pager</b> — a deliberate single page: the ask · 6 KPI tiles · one chart (revenue/EBITDA) · three findings, readable in 30 s.</td><td class="files">render.py (new block) · bankable.py (exec section)</td></tr>
+    <tr><td>A3</td><td><b>Tables polish</b> — header band, hairline rows, navy total row (rule above/below), teal sub-totals, aligned tabular figures, unit stated once.</td><td class="files">render._statement_table</td></tr>
+    <tr><td>A4</td><td><b>KPI tiles</b> refined to spec (quiet fill, thin accent cap, big navy value, muted label).</td><td class="files">render._kpi_cards</td></tr>
+    <tr><td>A5</td><td><b>Running furniture</b> — <code>Page x of n</code> (two-pass page count), running header (plan · section), optional confidential line.</td><td class="files">render._draw_header / _draw_footer · BaseDocTemplate</td></tr>
+    <tr><td>A6</td><td><b>Chart house-rules audit</b> — finding-as-title, source line + units on every exhibit, consistent scenario colours (base = slate, upside = teal, downside = red), amber for caution.</td><td class="files">charts.py · bankable.py captions</td></tr>
+    <tr><td>A7</td><td>Full test sweep + both-skin sample render (lender primary); fix any regressions.</td><td class="files">tests green · sample PASS</td></tr>
+  </tbody>
+  </table>
+<p class="small"><b>Done when:</b> a credit committee would accept the PDF as Big-4 grade; it is the visual reference the deck + guide copy. <b>~3–4 days.</b></p>
+
+<div class="page-break"></div>
+<h2><span class="n">03</span>Workstream B — PPT deck, matched <span class="tag wb">INHERITS A</span></h2>
+<table class="step">
+  <thead><tr><th>#</th><th>Step</th><th>Files / done-when</th></tr></thead>
+  <tbody>
+    <tr><td>B1</td><td>Define <b>slide masters / layouts</b> on the house palette + fonts: title · section divider · one-finding content (title + exhibit + takeaway) · table · closing/ask.</td><td class="files">pptx/deck_builder.py</td></tr>
+    <tr><td>B2</td><td>Port the <b>chart set to slides</b> — render the five G4 charts + core charts at slide scale and embed (per decision 2).</td><td class="files">deck_builder.py + charts.py (image export helper)</td></tr>
+    <tr><td>B3</td><td><b>Content mapping</b> — one finding per slide: exec summary · scenarios · DSCR/credit · returns · risk map · the ask. Titles state the finding.</td><td class="files">deck_builder.py (slide composer)</td></tr>
+    <tr><td>B4</td><td>Slide <b>furniture</b> — footer, page numbers, consistent margins/safe-area; confirm it opens clean in PowerPoint + Keynote.</td><td class="files">deck_builder.py</td></tr>
+    <tr><td>B5</td><td>Tests + sample deck from the fixture; visual pass against the PDF.</td><td class="files">tests green · sample .pptx</td></tr>
+  </tbody>
+</table>
+<p class="small"><b>Done when:</b> the deck and the PDF are unmistakably one firm's work; every slide is one finding + one exhibit. <b>~3–4 days.</b></p>
+
+<h2><span class="n">04</span>Workstream C — Plain-language guide <span class="tag wc">INHERITS A</span></h2>
+<p class="small"><b>Upgrade, not a reskin:</b> today's guide is a fixed generic explainer. G14 makes it mirror the plan's <b>same sections + same charts</b> in plain words, with real numbers.</p>
+<table class="step">
+  <thead><tr><th>#</th><th>Step</th><th>Files / done-when</th></tr></thead>
+  <tbody>
+    <tr><td>C1</td><td><b>New builder</b> <code>plain_plan.py</code> reusing the bankable section order + the exact chart functions, fed the computed results (so it shows real numbers).</td><td class="files">core/exports/pdf/plain_plan.py (new) · reuse charts.py</td></tr>
+    <tr><td>C2</td><td><b>Plain-language content layer</b> — a parallel i18n namespace rewriting each section's finding in everyday words, with an inline mini-glossary ("DSCR 3.6× → earns 3.6× what it needs to pay its loans").</td><td class="files">messages/* · plain.* keys</td></tr>
+    <tr><td>C3</td><td><b>Lighter design</b> per the house style — more whitespace, larger lead text, friendly but same system/palette.</td><td class="files">styles.py (a plain variant of the stylesheet)</td></tr>
+    <tr><td>C4</td><td>Wire into the Export Center as the "Plain-language plan" format; keep the old short guide or retire it.</td><td class="files">export_service.py · /api/export</td></tr>
+    <tr><td>C5</td><td>Tests + sample; a non-finance reader review.</td><td class="files">tests green · sample PDF</td></tr>
+  </tbody>
+</table>
+<p class="small"><b>Done when:</b> someone with no finance background reads the whole plan and understands it; same charts, same look, plainer voice. <b>~3–4 days.</b></p>
+
+<h2><span class="n">05</span>Sequence, effort &amp; definition of done</h2>
+<table>
+  <thead><tr><th>Order</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Phase 0 → A → B → C</td><td>Phase 0 sets the palette; A makes the PDF the reference; B and C inherit it. B and C can partly run in parallel once A is locked (both only consume A's design + charts).</td></tr>
+  </tbody>
+</table>
+<div class="foot">
+<p style="margin:0 0 5px;"><b>Effort:</b> Phase 0 ~0.5 d · A ~3–4 d · B ~3–4 d · C ~3–4 d → roughly <b>2 weeks</b> of focused work, each workstream independently shippable + testable.</p>
+<p style="margin:0 0 5px;"><b>Definition of done (G14):</b> all three outputs built on the house style, unit-tested, sample-rendered, merged to <code>startuplan-core@main</code>; the Export Center produces PDF, PPT and plain-language plan that look like one product. Engine redeploy makes them live.</p>
+<p style="margin:0;" class="small"><b>Not in scope (separate items):</b> the bankability matrix / review-page scorecard (needs criteria defined first) and the dialog JSON-intake — both follow G14. The launch-critical <b>G11 schema-migration</b> gate is orthogonal and should land in parallel before real users store plans.</p>
+</div>
+
+</body>
+</html>
