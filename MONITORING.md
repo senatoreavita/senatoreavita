@@ -106,9 +106,45 @@ accidental delete.
 - **Enable PITR:** Supabase Dashboard (`amcdnkzhpotillagcqop`) → **Database →
   Backups** → enable **Point-in-Time Recovery** (requires the **Pro** plan — this is
   the Dec-1 Pro upgrade from the launch plan).
-- **Interim (before Pro):** take a manual `pg_dump` before testers store real plans.
 - **Restore drill (do once):** restore to a scratch project/branch and confirm the
   data comes back — an untested backup isn't a backup.
+
+### Interim manual backup (before Pro / PITR) — `pg_dump`
+A one-off logical snapshot of your app data. Do this **before real testers store
+plans**, and whenever you want a safety point. (It's a point-in-time snapshot, not
+continuous like PITR — that's why PITR is still the go-live goal.)
+
+**1. Get the connection string.** Supabase Dashboard (`amcdnkzhpotillagcqop`) →
+**Project Settings → Database → Connection string → URI**. Use the **Session /
+direct** connection (port **5432**), **not** the transaction pooler (6543). It looks
+like `postgresql://postgres.<ref>:<PASSWORD>@…pooler.supabase.com:5432/postgres`.
+
+**2. Dump (run in Cloud Shell — it has `pg_dump`).** Back up the `public` schema
+(your app data: profiles, projects, plans, payments, tokens, export history, …):
+```bash
+STAMP=$(date +%Y%m%d_%H%M)
+pg_dump "postgresql://postgres.<ref>:<PASSWORD>@…pooler.supabase.com:5432/postgres" \
+  --schema=public --no-owner --no-privileges \
+  --format=custom --file="startuplan_${STAMP}.dump"
+```
+Then **move the file somewhere durable** — Cloud Shell storage is not a backup:
+```bash
+gsutil mb -l europe-west1 gs://startuplan-prod-backups 2>/dev/null   # once
+gsutil cp "startuplan_${STAMP}.dump" gs://startuplan-prod-backups/
+```
+
+**3. Restore (into a scratch project — never test a restore on prod).**
+```bash
+pg_restore --no-owner --no-privileges --clean --if-exists \
+  --dbname="postgresql://postgres.<other-ref>:<PASSWORD>@…:5432/postgres" \
+  "startuplan_YYYYMMDD_HHMM.dump"
+```
+
+> Caveats: this backs up the **`public`** schema (your data). Supabase manages the
+> **`auth`** (users/logins) and **`storage`** schemas separately — restoring those is
+> special, so a `public`-only dump protects your business data, not the login table.
+> For full, precise recovery (and auth/storage), that's exactly what **PITR on Pro**
+> gives you — so treat `pg_dump` as the interim seatbelt, PITR as the real one.
 
 ---
 
