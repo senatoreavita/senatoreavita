@@ -241,6 +241,16 @@ shown only when the UI switch is on.
 - **Safety:** inert while the switch is off, fail-open capture, fail-soft list
   (`available:false` if the migration isn't applied) — so code-before-migration or
   an unset env can't break prod or an export.
+- **G13 Task 3 (capture after the response):** capture now runs via Next `after()`
+  (post-response), so downloads return instantly. **Cloud Run requirement:** for the
+  post-response work to run reliably, the web service needs **CPU always allocated**
+  (`gcloud run services update startuplan-web --region europe-west1 --no-cpu-throttling`)
+  or **min-instances ≥ 1** — otherwise, on an idle instance that scales to zero, a
+  pending capture can be dropped. Capture is still fail-open, so a dropped capture
+  only misses a history row; the user's download is unaffected. (Scheduling is
+  try/caught, so a context without `after()` just skips capture.)
+- **G13 user actions (live with the downloads UI):** delete a single file
+  (`DELETE /api/downloads/:id`) and keyset pagination (`?before=&limit=`, "Load more").
 
 ### Go-live — enabling My Downloads (do in order)
 1. **Apply the migration** — Supabase (prod) → SQL Editor → New query → paste
