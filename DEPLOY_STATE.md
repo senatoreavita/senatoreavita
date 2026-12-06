@@ -7,31 +7,38 @@ file only names them. The Supabase URL + *publishable* (anon) key and the
 Turnstile *site* key are public by design (baked into the browser bundle), so
 they are safe to record.
 
-_Last updated: 2026-12-06 (**G4 bankable-PDF charts + PDF design passes 1–2 merged to `startuplan-core@main` (`0c47a80`)**, live on next engine redeploy; **bankable Monte Carlo now reproduces the user's run** — engine `startuplan-core@2fea1ac` (dev `claude/keen-goodall-bmjxpw`) + web `StartUPlan_Web@ef51b22` (`dashboard_2026_12_04`), needs BOTH engine redeploy + web rebuild. Earlier: G10 wallet Phase 2 + admin COGS deployed inert; G12 "My Downloads" built + deployed inert)._
+_Last updated: 2026-12-06 21:22 UTC (**DEPLOYED LIVE** — engine `startuplan-core@2fea1ac` → revision `startuplan-engine-00043-lss` (G4 bankable-PDF charts + PDF design passes 1–2 + bankable Monte Carlo now reproduces the user's run); web `StartUPlan_Web@6fe7e46` → revision `startuplan-web-00084-5cj` (landing-page i18n fix: proxy + geo-detection + sticky-cookie). Both serving 100% traffic. Earlier: G10 wallet Phase 2 + admin COGS deployed inert; G12 "My Downloads" built + deployed inert)._
 
-## Built, awaiting deploy (2026-12-06)
-Engine-side PDF work is on `startuplan-core` and **not yet live** — a plain engine
-redeploy from `main` ships it (no migration, no env change). The Monte-Carlo
-consistency fix additionally needs a **web rebuild** (the web now sends the run).
+## Shipped 2026-12-06 (now LIVE)
+Deployed to Cloud Run on 2026-12-06 ~21:10–21:20 UTC. Engine `2fea1ac` →
+`startuplan-engine-00043-lss`; web `6fe7e46` → `startuplan-web-00084-5cj`. Both at
+100% traffic. No migration or env change was required for any of this.
 - **G4 — five bankable-PDF charts** (debt profile · cumulative-cash trough · spider/
   break-even · EBITDA bridge · risk map) + **document-design passes 1–2** (measure cap,
-  section openers, keep-with-next, cover rework). Merged to `main` @ `0c47a80`. Tests
-  green (133-test PDF sweep). Redeploy engine from `main` to go live.
+  section openers, keep-with-next, cover rework). Merged to `main` @ `0c47a80`, shipped in
+  the `2fea1ac` engine deploy. Tests green (133-test PDF sweep). ✅ LIVE.
 - **Bankable Monte Carlo = the user's run.** The PDF's §11 Monte Carlo was an
   independent, model-derived engine run (default ranges, fixed seed, no correlations).
   Now the PDF runs the **same engine function on the user's configured run** — ranges ·
   distributions · correlations · iterations · sampling · seed — and **prints the params
   used** (audit). Falls back to the model-derived default when no MC was configured.
-  - **Engine** `startuplan-core` dev `claude/keen-goodall-bmjxpw` @ `2fea1ac`:
-    `ExportRequest.mc_config` → `build_sme_pdf_export` → `build_bankable_pdf` →
+  - **Engine** `startuplan-core@2fea1ac` (via `main`): `ExportRequest.mc_config` →
+    `build_sme_pdf_export` → `build_bankable_pdf` →
     `build_risk_analysis(mc_ranges/correlations/sampling/seed)`. Robust to arbitrary
-    driver/correlation counts (orphans skipped, non-PSD sets repaired). +tests.
-  - **Web** `StartUPlan_Web` `dashboard_2026_12_04` @ `ef51b22`: `MCConfig.run` records
+    driver/correlation counts (orphans skipped, non-PSD sets repaired). +tests. ✅ LIVE.
+  - **Web** `StartUPlan_Web@6fe7e46` (via `main`): `MCConfig.run` records
     the effective run (resolved ranges + correlations + iterations + sampling + seed) on
     each MC run; the PDF export sends it; `/api/export` forwards `mc_config` (PDF only).
-  - **Go-live:** merge the engine dev branch → `main` (as with G4), redeploy engine,
-    **and** rebuild + redeploy web. Backward-compatible until then (absent `mc_config` =
-    today's behaviour).
+    ✅ LIVE.
+  - Backward-compatible: an export with no `mc_config` still uses the model-derived default.
+- **Landing-page i18n fix** (web `6fe7e46`): the root `/` opened in IT/UK and selecting
+  English didn't stick, because the i18n **proxy was never committed** (Next 16 renamed
+  `middleware`→`proxy`). Added `src/proxy.ts`; set `localeDetection: true` with a
+  sticky `NEXT_LOCALE` cookie (`localeCookie.maxAge` 1 yr) so first visit **geo-detects**
+  by Accept-Language (fr→/fr, it→/it, unsupported→en) and an **explicit switcher choice
+  persists** (Navbar writes the cookie, which outranks Accept-Language). Dev-verified
+  before deploy. ✅ LIVE. Note for testers: a stale `NEXT_LOCALE` cookie from earlier
+  testing overrides detection by design — clear it or use a private window.
 
 ## Project / registry
 | Key | Value |
@@ -49,7 +56,7 @@ consistency fix additionally needs a **web rebuild** (the web now sends the run)
 | URL | `https://startuplan-engine-861173221940.europe-west1.run.app` |
 | Deploy method | **`gcloud run deploy startuplan-engine --source . --region europe-west1`** (builds the repo `Dockerfile` → `cloud-run-source-deploy` registry, digest-pinned). NOT the Artifact-Registry/cloudbuild flow. |
 | Image | `cloud-run-source-deploy/startuplan-engine@sha256:…` (no git tag — the deployed commit is not readable from the image; gauge currency by revision timestamp vs `startuplan-core` `main`) |
-| Live as of | revision `startuplan-engine-00038-qkp`, deployed **2026-12-03 18:30 UTC** — current with `main` @ `6d71ad2` (Dec 3 17:57). The old `engine:36bef50` record was stale. |
+| Live as of | revision `startuplan-engine-00043-lss`, deployed **2026-12-06 ~21:10 UTC** from `main` @ `2fea1ac` (G4 charts + PDF design 1–2 + bankable-MC-from-user's-run). Previously `00038-qkp` @ `6d71ad2`. |
 | Access | `--ingress all --no-allow-unauthenticated` (IAM-locked) |
 | Scaling | min 0 / max 1, cpu 1, mem 1Gi, concurrency 8, timeout 120 |
 | Env vars | `ENVIRONMENT=staging`, `AI_PROVIDER=openai`, `STARTUPLAN_DEBUG=false`, `SUPABASE_URL`, `SUPABASE_ANON_KEY` (publishable), `APP_URL`=web URL, `LANDING_PAGE_URL`=web URL |
@@ -62,14 +69,15 @@ consistency fix additionally needs a **web rebuild** (the web now sends the run)
 |---|---|
 | URL (canonical) | `https://startuplan-web-861173221940.europe-west1.run.app` |
 | URL (legacy alias) | `https://startuplan-web-fibbvtlv6a-ew.a.run.app` |
-| Image | `…/startuplan/web:4aed4d2` |
-| Source | `StartUPlan_Web` branch `dashboard_2026_11_23` @ commit `4aed4d2` |
+| Image | `…/startuplan/web:6fe7e46` |
+| Source | `StartUPlan_Web@main` @ commit `6fe7e46` (fast-forwarded from `dashboard_2026_12_04`) |
+| Live as of | revision `startuplan-web-00084-5cj`, deployed **2026-12-06 ~21:12 UTC** from `6fe7e46` (bankable-MC-send + landing i18n proxy/geo-detect fix). Previously `00083-ncc` @ `ef51b22`. |
 | Access | `--ingress all --allow-unauthenticated` (public) |
 | Scaling | min 0 / max 2, cpu 1, mem 512Mi |
 | Build config | `cloudbuild.yaml` (bakes `NEXT_PUBLIC_*` at build time) |
 | Baked `NEXT_PUBLIC_*` | `SUPABASE_URL`, `SUPABASE_ANON_KEY` (publishable), `SITE_URL`=web URL, `TURNSTILE_SITE_KEY`=`0x4AAAAAAEL9xyuSP3Vlm2h5` (Cloudflare widget "StartUPlan Dev"), `API_URL`=engine URL, `OAUTH_GOOGLE=true`, `OAUTH_APPLE=false`, `TRIAL_UPGRADES=false` |
 | Env vars | `ENGINE_EXTRACT_URL`=engine URL, `STRIPE_TAX_ENABLED=false`, `ALLOW_TRIAL_UPGRADES=false`, `STRIPE_PRICE_PLAN`/`STRIPE_PRICE_BANKABLE`/`STRIPE_PRICE_ADVISOR`, `STRIPE_PRICE_PACK_STARTER`/`_STANDARD`/`_PRO` (test-mode pack prices, G10), `AI_METERING_ENABLED` (unset→off), `ADMIN_USER_IDS` (unset→nobody), `COGS_ALERT_TOKEN` (optional) |
-| Latest image | `…/startuplan/web:fbc36e8` (G10 wallet + admin COGS, 2026-12-04) over the B3 `4aed4d2` base; source `StartUPlan_Web@main` (fast-forwarded from `dashboard_2026_12_04`) commit `2b42a0a` |
+| History | `web:fbc36e8` (G10 wallet + admin COGS, 2026-12-04) → `web:ef51b22` (bankable-MC-send, `00083-ncc`, 2026-12-06) → **`web:6fe7e46`** (+ landing i18n fix, `00084-5cj`, 2026-12-06, current). G10/G12 kill-switches unchanged across these. |
 | Secrets | `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `TURNSTILE_SECRET_KEY`, `EXTRACT_SERVICE_TOKEN` |
 
 ## Supabase (public identifiers)
