@@ -50,8 +50,12 @@
 <body>
 
 <h1>G4 — Bankable PDF charts &amp; document-design pass</h1>
-<p class="sub"><b>Build specification</b> · StartUPlan engine (<code>startuplan-core</code>) · 2026-12-06</p>
-<p class="sub">Scope: the <b>exported bankable business-plan PDF</b> (the lender/investor document from the Export Center) — <b>not</b> the interactive web dashboard. All work is engine-side; go-live is a plain engine redeploy (no migration, no web change, no API change).</p>
+<p class="sub"><b>Build specification</b> · StartUPlan engine (<code>startuplan-core</code>) · 2026-12-06 · rev. lender-only</p>
+<p class="sub">Scope: the <b>exported bankable business-plan PDF</b> from the Export Center — <b>not</b> the interactive web dashboard. All work is engine-side; go-live is a plain engine redeploy (no migration, no web change, no API change).</p>
+
+<div class="lede" style="border-left-color:#b4740f;background:#fffaf2;">
+<b>One product: the bankable Lender plan.</b> That is the only document the app produces — the API's <code>variant</code> field defaults to lender (<code>service/api.py:625</code>) and the web never selects another skin. The <b>Investor skin</b> (<code>THEME_INVESTOR</code> + serif headings) stays in the codebase as <b>unmaintained scaffold</b> — kept for future optionality, not deleted, and <b>not</b> touched, tested or designed for in this work. Every chart below reads its colours from the shared <code>THEME</code> tokens, so it keeps working if that skin is ever revived — that is free; no dual-skin effort is in scope.
+</div>
 
 <div class="lede">
 <b>Two parts.</b> <b>Part A — the five G4 charts</b>: add the "fancier" lender charts the mandatory four don't cover, so a downloaded plan reads as a proper credit-committee document. <b>Part B — document-design pass</b>: refine the PDF's typography, layout and text treatment on top of the existing two-skin design system. Part A is well-defined and mostly pure rendering; Part B is a collaborative refinement workstream framed here so we can pick directions against a real sample.
@@ -152,7 +156,8 @@
 <table>
   <thead><tr><th>Element</th><th>Current</th></tr></thead>
   <tbody>
-    <tr class="legendrow"><td>Two skins</td><td><b>Lender</b> — navy <code>#002060</code> titles, teal <code>#215967</code> headers, blue rule, sans headings. <b>Investor</b> — deep-green, warm paper <code>#FBFAF7</code>, <b>serif display headings</b>. Switched per build via <code>use_variant()</code>.</td></tr>
+    <tr class="legendrow"><td>Skin (active)</td><td><b>Lender</b> — navy <code>#002060</code> titles, teal <code>#215967</code> headers, blue rule, sans headings. <b>This is the one in scope.</b></td></tr>
+    <tr class="legendrow"><td>Skin (dormant)</td><td><b>Investor</b> (deep-green, warm paper, serif headings) exists via <code>use_variant()</code> but is never selected by the app. Left as unmaintained scaffold — not designed for here.</td></tr>
     <tr class="legendrow"><td>Fonts</td><td>Unicode TTF family (DejaVu Sans / Liberation / Arial) as <code>StartupPlan</code> + Bold, with a serif family for Investor headings. Full Cyrillic coverage (Ukrainian renders). Helvetica fallback, never crashes.</td></tr>
     <tr class="legendrow"><td>Type scale</td><td>Cover 32 · H1 17/21 · H2 12.5/16 · Lead 11/17 · Body 10/15.5 · Caption 8.5/12 · Table 8.5 · Footer 8 · Disclaimer 7.5.</td></tr>
     <tr class="legendrow"><td>Components</td><td>Cover title/subtitle/meta · section number + H1/H2 · KPI value+label cards · table header/label/cell (+ bold + zebra + total-fill) · TOC item+number · footer · disclaimer.</td></tr>
@@ -171,13 +176,12 @@
     <tr class="legendrow"><td>Headers / footers</td><td>Running header (plan name / section) + page numbers "x of n" + confidentiality line — standard in a bankable document.</td><td>S</td></tr>
     <tr class="legendrow"><td>Tables</td><td>Tighten zebra/hairline/total-fill contrast, number alignment (tabular figures already), and header-band weight for scan-ability.</td><td>M</td></tr>
     <tr class="legendrow"><td>Chart captions</td><td>Enforce the §8 rule in code paths: every chart gets a finding-as-title + a source line + units. Ties Part A and B together.</td><td>S</td></tr>
-    <tr class="legendrow"><td>Serif body option</td><td>Investor skin already uses serif headings; consider a serif body option for a more "document" feel vs the current sans. A/B against a sample.</td><td>M</td></tr>
   </tbody>
 </table>
 
 <h3>How we'll work on it</h3>
 <div class="foot">
-<p style="margin:0 0 5px;"><b>1. Render a real sample.</b> Generate a bankable PDF from a representative plan in both skins so we review actual output, not theory.</p>
+<p style="margin:0 0 5px;"><b>1. Render a real sample.</b> Generate a bankable PDF (Lender skin) from a representative plan so we review actual output, not theory. <span class="small">Done — <code>bankable_sample_lender.pdf</code>.</span></p>
 <p style="margin:0 0 5px;"><b>2. You mark it up.</b> Tell me what reads wrong — too wide, headings lost, tables heavy, cover flat, spacing uneven — against the lever list above.</p>
 <p style="margin:0 0 5px;"><b>3. I apply + re-render per lever.</b> Each lever is an isolated change in <code>styles.py</code> / <code>bankable.py</code>, re-rendered so you see before/after. Design changes are low-risk (no engine math) and fully reversible.</p>
 <p style="margin:0;"><b>Note:</b> Part B pairs naturally with Part A — the five new charts should land on the refined type/spacing, so doing the design pass first (or alongside) avoids re-touching the chart layout twice.</p>
