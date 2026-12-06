@@ -286,5 +286,40 @@ shown only when the UI switch is on.
 > until the wallet is metering (billed_tokens = 0). The two features are
 > independent — My Downloads works with the wallet off.
 
+## Scaling for load (before heavy / concurrent traffic)
+The **re-download** path (My Downloads → Download a stored file) scales effortlessly
+— it's a DB read + a 60s signed URL + Supabase Storage; no engine, no compute. The
+**web** (`/api/export`) is already async and I/O-bound, so Node's event loop handles
+many concurrent requests; Cloud Run adds web instances as needed.
+
+The bottleneck is **export GENERATION on the engine** — CPU-bound (openpyxl /
+reportlab / python-pptx). It is correctly a **sync `def`** that FastAPI runs in a
+threadpool; **do NOT convert the builders to `async def`** — an async CPU handler
+blocks the event loop and serializes everyone. The limit is purely the Cloud Run
+scaling config (recorded as `max-instances 1, cpu 1, concurrency 8`), which means
+**no horizontal scale-out** and up to 8 heavy exports sharing one core + the GIL.
+
+**The fix is one command — no code change, reversible, pay-per-use (scales to 0):**
+```bash
+gcloud run services update startuplan-engine --region europe-west1 \
+  --max-instances 20 --cpu 2 --concurrency 1 --memory 2Gi
+```
+- `max-instances 20` — removes the ceiling: up to 20 containers build in **true
+  parallel** (one dedicated core each), back to 0 when idle.
+- `concurrency 1` — one export per container → each gets a full core, never fights
+  the GIL. One concurrent export ⇒ one instance.
+- `cpu 2` — each export finishes faster. `memory 2Gi` — headroom vs OOM.
+- Optional `--min-instances 1` — keep one warm to avoid cold-start latency (small
+  always-on cost). Check live config: `gcloud run services describe startuplan-engine --region europe-west1`.
+
+**Web timeout:** `/api/export` waits up to **110s** for the engine (under the engine's
+120s Cloud Run request timeout, headroom for large models). With dedicated CPU per
+export (concurrency 1) exports don't contend, so this rarely bites.
+
+**Next tier (only if exports get long or traffic is huge):** offload generation to a
+background job (Cloud Tasks / Pub-Sub) — the request returns instantly, the engine
+builds the file async, and it appears in My Downloads when ready. The store-the-file
+design (G12) already sets this up; not needed for beta or moderate launch load.
+
 ## Redeploy cheatsheet
 Full walkthrough: `DEPLOY_QUICKSTART.md`. Reference: `DEPLOY_CLOUD_RUN.md`.
