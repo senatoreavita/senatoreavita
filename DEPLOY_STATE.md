@@ -7,7 +7,31 @@ file only names them. The Supabase URL + *publishable* (anon) key and the
 Turnstile *site* key are public by design (baked into the browser bundle), so
 they are safe to record.
 
-_Last updated: 2026-12-04 (G10 AI token wallet Phase 2 + admin COGS deployed **inert**; Stripe packs provisioned in test mode; wallet go-live runbook adds the DB hardening patch (step 0) + required reservation-sweep cron (step 5); **G12 "My Downloads" built + deployed inert** behind `DOWNLOADS_ENABLED`/`NEXT_PUBLIC_DOWNLOADS_UI`, with its own go-live steps)._
+_Last updated: 2026-12-06 (**G4 bankable-PDF charts + PDF design passes 1–2 merged to `startuplan-core@main` (`0c47a80`)**, live on next engine redeploy; **bankable Monte Carlo now reproduces the user's run** — engine `startuplan-core@2fea1ac` (dev `claude/keen-goodall-bmjxpw`) + web `StartUPlan_Web@ef51b22` (`dashboard_2026_12_04`), needs BOTH engine redeploy + web rebuild. Earlier: G10 wallet Phase 2 + admin COGS deployed inert; G12 "My Downloads" built + deployed inert)._
+
+## Built, awaiting deploy (2026-12-06)
+Engine-side PDF work is on `startuplan-core` and **not yet live** — a plain engine
+redeploy from `main` ships it (no migration, no env change). The Monte-Carlo
+consistency fix additionally needs a **web rebuild** (the web now sends the run).
+- **G4 — five bankable-PDF charts** (debt profile · cumulative-cash trough · spider/
+  break-even · EBITDA bridge · risk map) + **document-design passes 1–2** (measure cap,
+  section openers, keep-with-next, cover rework). Merged to `main` @ `0c47a80`. Tests
+  green (133-test PDF sweep). Redeploy engine from `main` to go live.
+- **Bankable Monte Carlo = the user's run.** The PDF's §11 Monte Carlo was an
+  independent, model-derived engine run (default ranges, fixed seed, no correlations).
+  Now the PDF runs the **same engine function on the user's configured run** — ranges ·
+  distributions · correlations · iterations · sampling · seed — and **prints the params
+  used** (audit). Falls back to the model-derived default when no MC was configured.
+  - **Engine** `startuplan-core` dev `claude/keen-goodall-bmjxpw` @ `2fea1ac`:
+    `ExportRequest.mc_config` → `build_sme_pdf_export` → `build_bankable_pdf` →
+    `build_risk_analysis(mc_ranges/correlations/sampling/seed)`. Robust to arbitrary
+    driver/correlation counts (orphans skipped, non-PSD sets repaired). +tests.
+  - **Web** `StartUPlan_Web` `dashboard_2026_12_04` @ `ef51b22`: `MCConfig.run` records
+    the effective run (resolved ranges + correlations + iterations + sampling + seed) on
+    each MC run; the PDF export sends it; `/api/export` forwards `mc_config` (PDF only).
+  - **Go-live:** merge the engine dev branch → `main` (as with G4), redeploy engine,
+    **and** rebuild + redeploy web. Backward-compatible until then (absent `mc_config` =
+    today's behaviour).
 
 ## Project / registry
 | Key | Value |
