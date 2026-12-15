@@ -9,7 +9,7 @@ _Last updated 2026-12-15._
 | **`main`** | **`59d6eed` = 09 + block-id fix + PDF lock-down** (merged 2026-12-15) | **`8f29b02` = 09 stable** |
 | 09 stable branch | `dashboard_2026_12_09` (`1a853c3`) | `session_2026_12_09` (`8f29b02`) |
 | 14 work (kept, not on main) | `dashboard_2026_12_14` (`9decef0`) | `session_2026_12_14` (`798a916`) |
-| Today's branch (from main) | `dashboard_2026_12_15` (`59d6eed`), **merged into main** | `session_2026_12_15` (`8f29b02`, no changes) |
+| Today's branch (from main) | `dashboard_2026_12_15` (`469eb3b`): main + **phase 2, not merged** | `session_2026_12_15` (`cf109f1`): main + **`/plan/verify`, not merged** |
 
 **Rule:** work only on the dated branches (`session_YYYY_MM_DD` for the engine, `dashboard_YYYY_MM_DD` for the web).
 Merge into `main` only when the user asks.
@@ -72,6 +72,30 @@ plan).
   browser-sends-HTML path stays as a fallback until the end of phase 2.
 - **Unchanged (from the roadmap):** keep Chromium + Paged.js on the server for now (D3). The
   separate PDF service (D4) comes in phase 3.
+
+## Phase 2 built (2026-12-15, on the dated branches, NOT merged)
+
+- **web `469eb3b`:** the export route builds the PDF on the server from the SAVED plan
+  (document + inputs + project style, owner-checked), the engine model at the user's
+  real tier, and the engine verifier. The browser sends no HTML.
+  - Print page `/plan-print/<token>` (Server Component; Next 16 refuses
+    `react-dom/server` in route handlers). One-time 256-bit token, 60 s, held in-process;
+    the route fetches it over localhost (`PORT`).
+  - DRAFT mark + notice page when the verifier flags the plan.
+  - Style per project: `projects.plan_style` + `GET/PUT /api/plan/:id/style`.
+  - Client flushes unsaved edits and a pending style change before exporting.
+  - Own rate-limit buckets for export/style (all other routes share one per-user bucket).
+  - Fix: tier-gated `null` statement lines crashed the plan tables on the lowest tier.
+- **engine `cf109f1`:** `POST /plan/verify` (`core/report/verify_document.py`).
+- **Checked:** 894 web tests, tsc, lint, `next build`; 88 targeted engine tests + ruff;
+  real chain with the engine (clean, tampered → DRAFT, Classic theme, tier_0) in about
+  1–2 s per PDF; standalone production server renders 15 pages in 1.4 s.
+- **Before it can run anywhere with real data:**
+  1. Apply `supabase/migrations/20261215120000_project_plan_style.sql` in Supabase.
+  2. Deploy the engine with `/plan/verify` (without it the PDF just has no DRAFT check).
+  3. The web needs `SUPABASE_SERVICE_ROLE_KEY` and `ENGINE_EXTRACT_URL` (already used).
+- **Fallback:** set both `PLAN_PDF_RENDER=client` and `NEXT_PUBLIC_PLAN_PDF_RENDER=client`
+  to restore the old path. Remove that path at the end of phase 2.
 
 ## Deploys
 
