@@ -6,10 +6,10 @@ _Last updated 2026-12-15._
 
 | | web: `startuplan_web` | engine: `startuplan-core` |
 |---|---|---|
-| **`main`** | **`1a853c3` = 09 stable** | **`8f29b02` = 09 stable** |
+| **`main`** | **`59d6eed` = 09 + block-id fix + PDF lock-down** (merged 2026-12-15) | **`8f29b02` = 09 stable** |
 | 09 stable branch | `dashboard_2026_12_09` (`1a853c3`) | `session_2026_12_09` (`8f29b02`) |
 | 14 work (kept, not on main) | `dashboard_2026_12_14` (`9decef0`) | `session_2026_12_14` (`798a916`) |
-| Today's branch (from main) | `dashboard_2026_12_15` (`59d6eed` = 09 + block-id fix + PDF lock-down), **not merged** | `session_2026_12_15` (`8f29b02`, no changes) |
+| Today's branch (from main) | `dashboard_2026_12_15` (`59d6eed`), **merged into main** | `session_2026_12_15` (`8f29b02`, no changes) |
 
 **Rule:** work only on the dated branches (`session_YYYY_MM_DD` for the engine, `dashboard_YYYY_MM_DD` for the web).
 Merge into `main` only when the user asks.
@@ -53,7 +53,7 @@ with full network access. A test payload made it send 13 outgoing requests. Now:
 The same attack now makes zero requests, and a real plan renders the same PDF in ~1.4 s.
 **Local test:** the user ran the branch locally on 2026-12-15 and the export downloaded fine.
 It needed `npm ci`, because `playwright-core` was missing from their `node_modules`.
-Waiting for approval to merge into `main`.
+Merged into `main` at the user's request on 2026-12-15 (fast-forward, not yet deployed).
 
 **Still open:** the server prints HTML sent by the browser, so a user can alter their own
 PDF's numbers. Fixing that needs server-side rendering from the stored plan (step 2 of the
