@@ -10,7 +10,7 @@ _Last updated 2026-12-15._
 | 09 stable branch | `dashboard_2026_12_09` (`1a853c3`) | `session_2026_12_09` (`8f29b02`) |
 | 14 work (kept, not on main) | `dashboard_2026_12_14` (`9decef0`) | `session_2026_12_14` (`798a916`) |
 | Previous day (`_15`) | `dashboard_2026_12_15` (`c1d2f6c`): main + **phase 2, not merged** | `session_2026_12_15` (`cf109f1`): main + **`/plan/verify`, not merged** |
-| `_16` branches (from `_15`) | `dashboard_2026_12_16` (`812115c`): `_15` + phase 2 wrap-up + **phase 5 step 1**, not merged | `session_2026_12_16` (`cf109f1`, same as `_15`) |
+| `_16` branches (from `_15`) | `dashboard_2026_12_16` (`08ed11e`): `_15` + phase 2 wrap-up + **phase 5 step 1** + MC tail fix, not merged | `session_2026_12_16` (`0a40a24`): `_15` + MC histogram tail folding, not merged |
 
 **Rule:** work only on the dated branches (`session_YYYY_MM_DD` for the engine, `dashboard_YYYY_MM_DD` for the web).
 Merge into `main` only when the user asks.
@@ -144,3 +144,13 @@ That hasn't been checked yet.
 3. On the 14 branch, chart reuse is on by default. `NEXT_PUBLIC_PLAN_CHARTS_REUSE=off`
    switches back to the old charts and `NEXT_PUBLIC_PLAN_PROJ_TABLES=off` to the old
    tables, with no code change.
+
+## Monte Carlo distributions in the PDF (2026-12-15)
+
+- The first preset samples were computed without sensitivity/Monte Carlo, so the risk chapter's NPV/IRR distributions and MC tables were missing from them. Re-rendered with a full MC run: all present in every preset.
+- Found and fixed: a heavy-tailed IRR stretched the histogram axis (one bar held 94% of trials).
+  - Engine (`0a40a24`): histogram bins span Tukey's far-out fences (Q1−3·IQR … Q3+3·IQR); extreme trials are folded into the end bins, flagged `open: "low"|"high"`. Display only; stats use every trial; normal-looking data unchanged.
+  - Web (`08ed11e`): folded edges labelled "≥ x"/"≤ x", one-line note under the chart, markers beyond the range pinned to the edge with their real value.
+- **Deploy order when merging:** engine first, then web (an old engine simply sends no `open` flags).
+- Checks: web 919 tests, tsc, lint; engine 1705 passed.
+
