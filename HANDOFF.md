@@ -1,0 +1,58 @@
+# Context handoff: StartUPlan business-plan rendering
+
+_Last updated 2026-12-15._
+
+## Branch state
+
+| | web: `startuplan_web` | engine: `startuplan-core` |
+|---|---|---|
+| **`main`** | **`1a853c3` = 09 stable** | **`8f29b02` = 09 stable** |
+| 09 stable branch | `dashboard_2026_12_09` (`1a853c3`) | `session_2026_12_09` (`8f29b02`) |
+| 14 work (kept, not on main) | `dashboard_2026_12_14` (`9decef0`) | `session_2026_12_14` (`798a916`) |
+| Fixes on top of 09 | `claude/eloquent-cray-n2474i` (`15827ab`), **not merged** | none needed |
+
+`main` was reset to 09 **on purpose** and stays there. The 14 work is kept whole on its
+own branches above. Nothing has been lost.
+
+## What the 14 branches contain
+
+- **Web:** Phase-2 chart reuse (dashboard chart primitives in the plan), two-colour capex
+  chart, gridline/line restyle, export-PDF crash fix, duplicate-block-id fix, plus the
+  Paper-preview iframe/pagination work and Phase-1 table work.
+- **Engine:** single two-colour capex chart (`798a916`) and a CAGR prose fix (`83190c1`).
+
+## Fixes carried onto 09 (decided 2026-12-15)
+
+- **Duplicate block ids (web): carried over.** The bug happens on 09: a stored plan with
+  duplicate or empty block ids triggers React's "two children with the same key" warning
+  and edits can hit the wrong block. `cfabab2` was cherry-picked cleanly as `15827ab`
+  on `claude/eloquent-cray-n2474i` and doesn't depend on the chart work. Tests: 839/839
+  pass. A real server PDF export (15 pages, A4) renders correctly. **Waiting for approval
+  to merge to main.**
+- **Export-PDF crash (web): not carried over, not needed on 09.** `0bf5e8d` patches
+  `collectChartCss.ts`, which exists only because of the Phase-2 chart work. The crash
+  came from that file sending app CSS with relative `url()` to the server renderer. On 09
+  the export CSS is only `pageCss` + `elementCss` with no relative `url()`, and a real
+  server export succeeds. If chart reuse comes back, `0bf5e8d` must come with it.
+- **Engine:** neither bug involves the engine. Engine block ids are deterministic
+  (`<chapter>.b<n>`) and unique.
+
+## Deploys
+
+Nothing in either repo deploys from `main` automatically. Web builds by hand with
+`gcloud builds submit --config cloudbuild.yaml`, and the engine with `gcloud run deploy`
+(see `DEPLOY_CLOUD_RUN.md`). The engine's GitHub Actions only run tests and a secret
+scan. A Cloud Build trigger set up in the GCP console wouldn't show in either repo.
+That hasn't been checked yet.
+
+## Gotchas for any further chart work
+
+1. The Paper view uses a **filtered** subset of the CSS (`collectChartCss`), not the full
+   stylesheet. Check how a chart looks by rendering it through that filter at A4 width.
+   Harnesses that use the full CSS give misleading results.
+2. `globals.css` is cached on incremental builds and in local dev. After CSS edits, run
+   `rm -rf .next`, restart dev, and hard-reload (Cmd+Shift+R). The deployed Cloud Build is
+   always a clean build.
+3. On the 14 branch, chart reuse is on by default. `NEXT_PUBLIC_PLAN_CHARTS_REUSE=off`
+   switches back to the old charts and `NEXT_PUBLIC_PLAN_PROJ_TABLES=off` to the old
+   tables, with no code change.
