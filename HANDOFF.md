@@ -181,18 +181,26 @@ That hasn't been checked yet.
 - Still "€" on purpose: subscription prices, the admin AI-cost page, the landing-page
   hero, and example text in the translation files.
 
-## PDF review of the user's five exports (2026-12-15) — open, not yet fixed
+## PDF review of the user's five exports (2026-12-15) — fixed
 
-1. Contents page numbers one too low for chapters 08–11 in Signal/Classic/Modern
-   (TOC link targets the chapter wrapper, whose top can sit on the previous page).
-2. Draft page: open-item snippets lose their numbers; complete chapters are listed
-   because the engine flags any paragraph with "not modelled" (CAGR from a €0 base).
-3. Monte Carlo has no fixed seed: each export gives slightly different P10/P90.
-4. Running header shows the chapter that starts on the page, not the one continuing.
-5. Prose money "€ 1,950,000" vs "€12.4M" elsewhere; stray space before commas.
-6. Wording: "not modelled CAGR", "year(s)". 7. "First-year revenue €0" (build year)
-   next to a chart starting 2029. 8. Footer missing a space after "·".
-9. Base case (NPV €12.4M, IRR 24.6%) above the Monte Carlo P90 — investigate.
-10. Covenant chart has no "×" unit; pre-debt years show "0.00×" in red instead of "—".
-11. Δ ≥ ≤ ρ fall back to system fonts. 12. IRR histogram x-axis wastes the left half.
-13. No "(continued)" heading where the list of tables runs onto a second page.
+Web `dashboard_2026_12_15` `07b217b`; engine `session_2026_12_15` `8f933fd`.
+1. Contents page numbers: anchor moved to the chapter heading. Fixed.
+2. Draft page snippets keep figure values and quote the sentence with the gap. Fixed.
+   Saved documents keep their old prose ("not modelled" CAGR) until regenerated.
+3. Monte Carlo seed is now fixed by the plan and its ranges (plan id/timestamps
+   excluded). Same plan → same P10/P90. The interactive /plan/montecarlo stays random.
+4. Running header uses `string(chaptitle, start)`. Fixed.
+5. Figures in prose read "€1,950,000"; letter codes (CHF) keep the space. The "space
+   before comma" was only the chip padding in text extraction, not visible.
+6./7. Wording: "Revenue of X in 2028, the first year of sales, grows to Y (Z CAGR)",
+   "N earlier ramp years". Fixed. 8. Footer space after "·". Fixed.
+9. Base above P90 is not a bug: the user's ranges lean to the downside. The chart now
+   explains it in a note.
+10. Covenant axis shows "×". "0.00×" in years with debt service but no cash is a real
+    value, kept.
+11. Δ ≥ ≤ ρ use a bundled Inter subset (`plan-symbols-wght-normal.woff2`). Fixed.
+12. Sparse histogram tails fold into the edge bars; edge labels no longer collide. Fixed.
+13. Lists of figures/tables move to the next page whole. Fixed.
+Also fixed: driver-contribution bars show signed correlations (+1.00 / −0.04).
+Note: Signal's mono labels use the system monospace font (DejaVu on the server, Menlo
+on a Mac); not bundled.
