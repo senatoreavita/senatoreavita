@@ -87,7 +87,7 @@ plan).
   - Own rate-limit buckets for export/style (all other routes share one per-user bucket).
   - Fix: tier-gated `null` statement lines crashed the plan tables on the lowest tier.
 - **engine `cf109f1`:** `POST /plan/verify` (`core/report/verify_document.py`).
-- **Checked:** 894 web tests, tsc, lint, `next build`; 88 targeted engine tests + ruff;
+- **Checked:** 894 web tests, tsc, lint, `next build`; full engine suite (1,703 passed) + ruff;
   real chain with the engine (clean, tampered → DRAFT, Classic theme, tier_0) in about
   1–2 s per PDF; standalone production server renders 15 pages in 1.4 s.
 - **Before it can run anywhere with real data:**
