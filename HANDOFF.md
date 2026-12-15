@@ -59,6 +59,19 @@ Merged into `main` at the user's request on 2026-12-15 (fast-forward, not yet de
 PDF's numbers. Fixing that needs server-side rendering from the stored plan (step 2 of the
 plan).
 
+## Phase 2 decisions (user, 2026-12-15)
+
+- **D1, main PDF:** the **web plan PDF**. The engine's ReportLab PDF stays for the one-pager
+  and the how-to-read guide until phase 9.
+- **D5, failed verifier check:** export anyway, with a visible **DRAFT** mark and a short list
+  of the open issues.
+- **Style saving:** the **last style the user chose is saved to their account** on the server
+  and applies to every plan they open or export, until they pick another.
+- **Switch-over:** the new server render is on by default behind a flag, and the old
+  browser-sends-HTML path stays as a fallback until the end of phase 2.
+- **Unchanged (from the roadmap):** keep Chromium + Paged.js on the server for now (D3). The
+  separate PDF service (D4) comes in phase 3.
+
 ## Deploys
 
 Nothing in either repo deploys from `main` automatically. Web builds by hand with
