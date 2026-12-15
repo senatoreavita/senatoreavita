@@ -9,7 +9,8 @@ _Last updated 2026-12-15._
 | **`main`** | **`59d6eed` = 09 + block-id fix + PDF lock-down** (merged 2026-12-15) | **`8f29b02` = 09 stable** |
 | 09 stable branch | `dashboard_2026_12_09` (`1a853c3`) | `session_2026_12_09` (`8f29b02`) |
 | 14 work (kept, not on main) | `dashboard_2026_12_14` (`9decef0`) | `session_2026_12_14` (`798a916`) |
-| Today's branch (from main) | `dashboard_2026_12_15` (`c1d2f6c`): main + **phase 2, not merged** | `session_2026_12_15` (`cf109f1`): main + **`/plan/verify`, not merged** |
+| Previous day (`_15`) | `dashboard_2026_12_15` (`c1d2f6c`): main + **phase 2, not merged** | `session_2026_12_15` (`cf109f1`): main + **`/plan/verify`, not merged** |
+| `_16` branches (from `_15`) | `dashboard_2026_12_16` (`812115c`): `_15` + phase 2 wrap-up + **phase 5 step 1**, not merged | `session_2026_12_16` (`cf109f1`, same as `_15`) |
 
 **Rule:** work only on the dated branches (`session_YYYY_MM_DD` for the engine, `dashboard_YYYY_MM_DD` for the web).
 Merge into `main` only when the user asks.
@@ -101,6 +102,28 @@ plan).
   the PDF appears in My downloads.
 - **Fallback:** set both `PLAN_PDF_RENDER=client` and `NEXT_PUBLIC_PLAN_PDF_RENDER=client`
   to restore the old path. Remove that path at the end of phase 2.
+
+## Phase 2 wrap-up + phase 5 step 1 (on `_16` branches, NOT merged)
+
+- **`0d23c96` phase 2 closed:** the old browser-HTML export path and its two flags are
+  removed. The export body is only `{ lang }` (4 KB cap); export no longer needs the
+  Paper view open.
+- **`812115c` phase 5 step 1, one print theme:** `src/features/plan/print/printTheme.ts`
+  resolves every colour, font and size (text, KPI tiles, tables, charts) from the
+  project's style.
+  - Presets are complete designs (Signal, Classic, Modern, Editorial, Corporate), stored
+    as `preset` on the style. Each has its own validated chart palette, a table variant
+    (banded / rules / stripes / ledger) and a KPI variant (tile / rule).
+  - Old saved styles (no `preset`) are matched by fonts and filled from their preset.
+  - `PlanChartSvg` was redrawn in points using the theme, following the chart-design
+    rules (thin lines, rounded bar ends, hairline grids, text never in series colour).
+    It uses `d3-scale` for axis ticks (new dependency).
+  - The dividends chart is omitted when no dividend is planned.
+- **Checked:** 915 web tests, tsc, lint, `next build`; all five presets rendered through
+  the real PDF renderer (~1.4 s each, 22 pages).
+- **Next in phase 5:** the cover variants and the "each chapter starts on a new page"
+  option in the Style menu, the Style menu's preview swatches, and a visual review on
+  three sample plans.
 
 ## Deploys
 
