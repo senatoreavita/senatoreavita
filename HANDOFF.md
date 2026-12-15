@@ -65,8 +65,9 @@ plan).
   and the how-to-read guide until phase 9.
 - **D5, failed verifier check:** export anyway, with a visible **DRAFT** mark and a short list
   of the open issues.
-- **Style saving:** the **last style the user chose is saved to their account** on the server
-  and applies to every plan they open or export, until they pick another.
+- **Style saving (revised by the user):** the style is **saved per project** on the server,
+  so N projects mean N saved plan styles. Each project's export always uses that
+  project's own style. A project with no saved style uses the default (Signal).
 - **Switch-over:** the new server render is on by default behind a flag, and the old
   browser-sends-HTML path stays as a fallback until the end of phase 2.
 - **Unchanged (from the roadmap):** keep Chromium + Paged.js on the server for now (D3). The
