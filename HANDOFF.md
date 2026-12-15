@@ -10,7 +10,7 @@ _Last updated 2026-12-15._
 | 09 stable branch | `dashboard_2026_12_09` (`1a853c3`) | `session_2026_12_09` (`8f29b02`) |
 | 14 work (kept, not on main) | `dashboard_2026_12_14` (`9decef0`) | `session_2026_12_14` (`798a916`) |
 | Previous day (`_15`) | `dashboard_2026_12_15` (`c1d2f6c`): main + **phase 2, not merged** | `session_2026_12_15` (`cf109f1`): main + **`/plan/verify`, not merged** |
-| `_16` branches (from `_15`) | `dashboard_2026_12_16` (`08ed11e`): `_15` + phase 2 wrap-up + **phase 5 step 1** + MC tail fix, not merged | `session_2026_12_16` (`0a40a24`): `_15` + MC histogram tail folding, not merged |
+| `_16` branches (from `_15`) | `dashboard_2026_12_16` (`f10eb17`): `_15` + phase 2 wrap-up + **phase 5 complete** + MC tail fix, not merged | `session_2026_12_16` (`0a40a24`): `_15` + MC histogram tail folding, not merged |
 
 **Rule:** work only on the dated branches (`session_YYYY_MM_DD` for the engine, `dashboard_YYYY_MM_DD` for the web).
 Merge into `main` only when the user asks.
@@ -153,4 +153,14 @@ That hasn't been checked yet.
   - Web (`08ed11e`): folded edges labelled "≥ x"/"≤ x", one-line note under the chart, markers beyond the range pinned to the edge with their real value.
 - **Deploy order when merging:** engine first, then web (an old engine simply sends no `open` flags).
 - Checks: web 919 tests, tsc, lint; engine 1705 passed.
+
+## Phase 5 complete (2026-12-15)
+
+- Web `f10eb17` on `dashboard_2026_12_16`:
+  - Cover layouts (standard / colour band / centred) and "start each chapter on a new page", saved per project with the style. Preset defaults: Signal standard; Classic centred; Editorial centred + chapter breaks; Modern band; Corporate band + chapter breaks.
+  - Style panel: Cover picker with thumbnails, chapter-break toggle, theme cards preview chart colours and table look.
+  - A chapter with no data at the user's tier (e.g. Company Financial Plan on tier_0) shows a one-line note instead of a bare heading.
+- Visual review on three plans: furniture (tier_3 + MC, Modern), café (tier_0, Classic), funded (tier_3 + MC, Corporate).
+- Checks: web 930 tests, tsc, lint, production build.
+- **Known, not fixed (pre-existing, also on 09):** money is always formatted in € (`src/lib/format.ts`, `resolveModel.ts` scale notes), even for a USD plan. Affects the dashboard too, so it was kept out of phase 5.
 
