@@ -9,8 +9,10 @@ _Last updated 2026-12-15._
 | **`main`** | **`1a853c3` = 09 stable** | **`8f29b02` = 09 stable** |
 | 09 stable branch | `dashboard_2026_12_09` (`1a853c3`) | `session_2026_12_09` (`8f29b02`) |
 | 14 work (kept, not on main) | `dashboard_2026_12_14` (`9decef0`) | `session_2026_12_14` (`798a916`) |
-| Today's branch (from main) | `dashboard_2026_12_15` (`1a853c3`) | `session_2026_12_15` (`8f29b02`) |
-| Fixes on top of 09 | `claude/eloquent-cray-n2474i` (`15827ab`), **not merged** | none needed |
+| Today's branch (from main) | `dashboard_2026_12_15` (`f837aa5` = 09 + block-id fix), **not merged** | `session_2026_12_15` (`8f29b02`, no changes) |
+
+**Rule:** work only on the dated branches (`session_YYYY_MM_DD` for the engine, `dashboard_YYYY_MM_DD` for the web).
+Merge into `main` only when the user asks.
 
 `main` was reset to 09 **on purpose** and stays there. The 14 work is kept whole on its
 own branches above. Nothing has been lost.
@@ -26,8 +28,8 @@ own branches above. Nothing has been lost.
 
 - **Duplicate block ids (web): carried over.** The bug happens on 09: a stored plan with
   duplicate or empty block ids triggers React's "two children with the same key" warning
-  and edits can hit the wrong block. `cfabab2` was cherry-picked cleanly as `15827ab`
-  on `claude/eloquent-cray-n2474i` and doesn't depend on the chart work. Tests: 839/839
+  and edits can hit the wrong block. `cfabab2` was cherry-picked cleanly onto
+  `dashboard_2026_12_15` (`f837aa5`) and doesn't depend on the chart work. Tests: 839/839
   pass. A real server PDF export (15 pages, A4) renders correctly. **Waiting for approval
   to merge to main.**
 - **Export-PDF crash (web): not carried over, not needed on 09.** `0bf5e8d` patches
