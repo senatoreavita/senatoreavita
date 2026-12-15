@@ -9,7 +9,7 @@ _Last updated 2026-12-15._
 | **`main`** | **`1a853c3` = 09 stable** | **`8f29b02` = 09 stable** |
 | 09 stable branch | `dashboard_2026_12_09` (`1a853c3`) | `session_2026_12_09` (`8f29b02`) |
 | 14 work (kept, not on main) | `dashboard_2026_12_14` (`9decef0`) | `session_2026_12_14` (`798a916`) |
-| Today's branch (from main) | `dashboard_2026_12_15` (`f837aa5` = 09 + block-id fix), **not merged** | `session_2026_12_15` (`8f29b02`, no changes) |
+| Today's branch (from main) | `dashboard_2026_12_15` (`59d6eed` = 09 + block-id fix + PDF lock-down), **not merged** | `session_2026_12_15` (`8f29b02`, no changes) |
 
 **Rule:** work only on the dated branches (`session_YYYY_MM_DD` for the engine, `dashboard_YYYY_MM_DD` for the web).
 Merge into `main` only when the user asks.
@@ -39,6 +39,21 @@ own branches above. Nothing has been lost.
   server export succeeds. If chart reuse comes back, `0bf5e8d` must come with it.
 - **Engine:** neither bug involves the engine. Engine block ids are deterministic
   (`<chapter>.b<n>`) and unique.
+
+## PDF export lock-down (2026-12-15, `59d6eed` on `dashboard_2026_12_15`)
+
+The server-side PDF render used to load whatever HTML the browser sent, in a Chromium
+with full network access. A test payload made it send 13 outgoing requests. Now:
+- every network request from the render page is blocked;
+- fonts are bundled in `public/vendor/fonts/plan` (no Google Fonts);
+- the HTML and CSS are sanitized before layout;
+- size caps are tighter, exports are limited to 6 a minute, and each render has a
+  45-second deadline.
+
+The same attack now makes zero requests, and a real plan renders the same PDF in ~1.4 s.
+**Still open:** the server prints HTML sent by the browser, so a user can alter their own
+PDF's numbers. Fixing that needs server-side rendering from the stored plan (step 2 of the
+plan).
 
 ## Deploys
 
