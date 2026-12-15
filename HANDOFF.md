@@ -97,7 +97,7 @@ plan).
 - **Follow-ups (same day):** `e7c595f` a missing/unmigrated style no longer blocks the
   export (default style used); `c1d2f6c` server-built plan PDFs are saved to My downloads
   (needs `DOWNLOADS_ENABLED=true`; flagged plans labelled "Draft").
-- **Local test (user, 2026-12-15):** server export works; `plan_style` migration applied;
+- **Local test (user, 2026-12-15):** server export works (the user was given the `plan_style` SQL to run);
   the PDF appears in My downloads.
 - **Fallback:** set both `PLAN_PDF_RENDER=client` and `NEXT_PUBLIC_PLAN_PDF_RENDER=client`
   to restore the old path. Remove that path at the end of phase 2.
