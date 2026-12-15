@@ -51,6 +51,10 @@ with full network access. A test payload made it send 13 outgoing requests. Now:
   45-second deadline.
 
 The same attack now makes zero requests, and a real plan renders the same PDF in ~1.4 s.
+**Local test:** the user ran the branch locally on 2026-12-15 and the export downloaded fine.
+It needed `npm ci`, because `playwright-core` was missing from their `node_modules`.
+Waiting for approval to merge into `main`.
+
 **Still open:** the server prints HTML sent by the browser, so a user can alter their own
 PDF's numbers. Fixing that needs server-side rendering from the stored plan (step 2 of the
 plan).
