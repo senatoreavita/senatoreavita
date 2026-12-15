@@ -10,7 +10,7 @@ _Last updated 2026-12-15._
 | 09 stable branch | `dashboard_2026_12_09` (`1a853c3`) | `session_2026_12_09` (`8f29b02`) |
 | 14 work (kept, not on main) | `dashboard_2026_12_14` (`9decef0`) | `session_2026_12_14` (`798a916`) |
 | Previous day (`_15`) | `dashboard_2026_12_15` (`c1d2f6c`): main + **phase 2, not merged** | `session_2026_12_15` (`cf109f1`): main + **`/plan/verify`, not merged** |
-| `_16` branches (from `_15`) | `dashboard_2026_12_16` (`f10eb17`): `_15` + phase 2 wrap-up + **phase 5 complete** + MC tail fix, not merged | `session_2026_12_16` (`0a40a24`): `_15` + MC histogram tail folding, not merged |
+| `_16` branches (from `_15`) | `dashboard_2026_12_16` (`3249b7e`): `_15` + phase 2 wrap-up + **phase 5 complete** + MC tail fix + plan-currency formatting, not merged | `session_2026_12_16` (`0a40a24`): `_15` + MC histogram tail folding, not merged |
 
 **Rule:** work only on the dated branches (`session_YYYY_MM_DD` for the engine, `dashboard_YYYY_MM_DD` for the web).
 Merge into `main` only when the user asks.
@@ -162,5 +162,5 @@ That hasn't been checked yet.
   - A chapter with no data at the user's tier (e.g. Company Financial Plan on tier_0) shows a one-line note instead of a bare heading.
 - Visual review on three plans: furniture (tier_3 + MC, Modern), café (tier_0, Classic), funded (tier_3 + MC, Corporate).
 - Checks: web 930 tests, tsc, lint, production build.
-- **Known, not fixed (pre-existing, also on 09):** money is always formatted in € (`src/lib/format.ts`, `resolveModel.ts` scale notes), even for a USD plan. Affects the dashboard too, so it was kept out of phase 5.
+- Currency (`3249b7e`): money now follows the plan's currency (`PlanOutput.currency`, EUR fallback) in the plan PDF, Paper/Screen charts and every `useFormatters()` consumer on the dashboard (via `CurrencyProvider` in `DashboardApp`). Still "€": the mobile screens' own helpers (`components/dashboard2/mobile/format.ts` etc.) and 11 strings in `messages/*.json`. The app has no currency choice yet (inputs carry none; `projects.currency` is inserted as EUR), so every web plan is EUR today.
 
