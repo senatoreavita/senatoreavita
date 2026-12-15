@@ -9,7 +9,7 @@ _Last updated 2026-12-15._
 | **`main`** | **`59d6eed` = 09 + block-id fix + PDF lock-down** (merged 2026-12-15) | **`8f29b02` = 09 stable** |
 | 09 stable branch | `dashboard_2026_12_09` (`1a853c3`) | `session_2026_12_09` (`8f29b02`) |
 | 14 work (kept, not on main) | `dashboard_2026_12_14` (`9decef0`) | `session_2026_12_14` (`798a916`) |
-| Today's branch (from main) | `dashboard_2026_12_15` (`469eb3b`): main + **phase 2, not merged** | `session_2026_12_15` (`cf109f1`): main + **`/plan/verify`, not merged** |
+| Today's branch (from main) | `dashboard_2026_12_15` (`c1d2f6c`): main + **phase 2, not merged** | `session_2026_12_15` (`cf109f1`): main + **`/plan/verify`, not merged** |
 
 **Rule:** work only on the dated branches (`session_YYYY_MM_DD` for the engine, `dashboard_YYYY_MM_DD` for the web).
 Merge into `main` only when the user asks.
@@ -94,6 +94,11 @@ plan).
   1. Apply `supabase/migrations/20261215120000_project_plan_style.sql` in Supabase.
   2. Deploy the engine with `/plan/verify` (without it the PDF just has no DRAFT check).
   3. The web needs `SUPABASE_SERVICE_ROLE_KEY` and `ENGINE_EXTRACT_URL` (already used).
+- **Follow-ups (same day):** `e7c595f` a missing/unmigrated style no longer blocks the
+  export (default style used); `c1d2f6c` server-built plan PDFs are saved to My downloads
+  (needs `DOWNLOADS_ENABLED=true`; flagged plans labelled "Draft").
+- **Local test (user, 2026-12-15):** server export works; `plan_style` migration applied;
+  the PDF appears in My downloads.
 - **Fallback:** set both `PLAN_PDF_RENDER=client` and `NEXT_PUBLIC_PLAN_PDF_RENDER=client`
   to restore the old path. Remove that path at the end of phase 2.
 
