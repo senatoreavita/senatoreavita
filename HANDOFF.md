@@ -9,10 +9,12 @@ _Last updated 2026-12-15._
 | **`main`** | **`59d6eed` = 09 + block-id fix + PDF lock-down** (merged 2026-12-15) | **`8f29b02` = 09 stable** |
 | 09 stable branch | `dashboard_2026_12_09` (`1a853c3`) | `session_2026_12_09` (`8f29b02`) |
 | 14 work (kept, not on main) | `dashboard_2026_12_14` (`9decef0`) | `session_2026_12_14` (`798a916`) |
-| Previous day (`_15`) | `dashboard_2026_12_15` (`c1d2f6c`): main + **phase 2, not merged** | `session_2026_12_15` (`cf109f1`): main + **`/plan/verify`, not merged** |
-| `_16` branches (from `_15`) | `dashboard_2026_12_16` (`3249b7e`): `_15` + phase 2 wrap-up + **phase 5 complete** + MC tail fix + plan-currency formatting, not merged | `session_2026_12_16` (`0a40a24`): `_15` + MC histogram tail folding, not merged |
+| **Today (`_15`) — all of 2026-12-15's work** | `dashboard_2026_12_15` (`cf5fddb`): main + phase 2 + **phase 5 complete** + MC tail fix + plan-currency formatting (`8802022`) + **plan-currency choice** (`cf5fddb`), not merged | `session_2026_12_15` (`0a40a24`): main + `/plan/verify` + MC histogram tail folding, not merged |
+| `_16` / `_17` (misnamed, to delete) | `dashboard_2026_12_16` / `_17` (`3249b7e`): superseded — everything is on `_15` | `session_2026_12_16` / `_17` (`0a40a24`): identical to `_15` |
 
-**Rule:** work only on the dated branches (`session_YYYY_MM_DD` for the engine, `dashboard_YYYY_MM_DD` for the web).
+**Rule:** work only on the dated branches (`session_YYYY_MM_DD` for the engine, `dashboard_YYYY_MM_DD` for the web),
+named with **today's date (UTC, `date -u`)**. The `_16`/`_17` branches were created by mistake on 2026-12-15 and
+consolidated back onto `_15`; they could not be deleted from the session (HTTP 403) and should be deleted on GitHub.
 Merge into `main` only when the user asks.
 
 `main` was reset to 09 **on purpose** and stays there. The 14 work is kept whole on its
@@ -103,7 +105,7 @@ plan).
 - **Fallback:** set both `PLAN_PDF_RENDER=client` and `NEXT_PUBLIC_PLAN_PDF_RENDER=client`
   to restore the old path. Remove that path at the end of phase 2.
 
-## Phase 2 wrap-up + phase 5 step 1 (on `_16` branches, NOT merged)
+## Phase 2 wrap-up + phase 5 step 1 (now on `_15`, NOT merged)
 
 - **`0d23c96` phase 2 closed:** the old browser-HTML export path and its two flags are
   removed. The export body is only `{ lang }` (4 KB cap); export no longer needs the
@@ -164,3 +166,33 @@ That hasn't been checked yet.
 - Checks: web 930 tests, tsc, lint, production build.
 - Currency (`3249b7e`): money now follows the plan's currency (`PlanOutput.currency`, EUR fallback) in the plan PDF, Paper/Screen charts and every `useFormatters()` consumer on the dashboard (via `CurrencyProvider` in `DashboardApp`). Still "€": the mobile screens' own helpers (`components/dashboard2/mobile/format.ts` etc.) and 11 strings in `messages/*.json`. The app has no currency choice yet (inputs carry none; `projects.currency` is inserted as EUR), so every web plan is EUR today.
 
+
+## Currency (2026-12-15, on `dashboard_2026_12_15`, NOT merged)
+
+- **Formatting** (`8802022`, from a separate session): money follows `PlanOutput.currency`
+  via `PlanCurrencyProvider` / `usePlanCurrency` (`src/lib/planCurrency.tsx`) and
+  `resolveCurrency` / `currencySymbol` in `src/lib/format.ts`. A parallel version
+  (`3249b7e`, on the misnamed `_16`/`_17`) was dropped in favour of it.
+- **Choice** (`cf5fddb`): "Plan currency" picker on the desktop and phone Overview
+  (12 currencies, `src/lib/currencies.ts`). Saved with the project, sent to the engine
+  as `locale`; relabels, never converts. Plans without a locale stay EUR. The engine
+  needed no change. The watchlist cards and the phone screens' own money helpers
+  (`useMobileMoney`) follow it too.
+- Still "€" on purpose: subscription prices, the admin AI-cost page, the landing-page
+  hero, and example text in the translation files.
+
+## PDF review of the user's five exports (2026-12-15) — open, not yet fixed
+
+1. Contents page numbers one too low for chapters 08–11 in Signal/Classic/Modern
+   (TOC link targets the chapter wrapper, whose top can sit on the previous page).
+2. Draft page: open-item snippets lose their numbers; complete chapters are listed
+   because the engine flags any paragraph with "not modelled" (CAGR from a €0 base).
+3. Monte Carlo has no fixed seed: each export gives slightly different P10/P90.
+4. Running header shows the chapter that starts on the page, not the one continuing.
+5. Prose money "€ 1,950,000" vs "€12.4M" elsewhere; stray space before commas.
+6. Wording: "not modelled CAGR", "year(s)". 7. "First-year revenue €0" (build year)
+   next to a chart starting 2029. 8. Footer missing a space after "·".
+9. Base case (NPV €12.4M, IRR 24.6%) above the Monte Carlo P90 — investigate.
+10. Covenant chart has no "×" unit; pre-debt years show "0.00×" in red instead of "—".
+11. Δ ≥ ≤ ρ fall back to system fonts. 12. IRR histogram x-axis wastes the left half.
+13. No "(continued)" heading where the list of tables runs onto a second page.
