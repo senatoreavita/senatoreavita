@@ -9,6 +9,7 @@ _Last updated 2026-12-15._
 | **`main`** | **`1a853c3` = 09 stable** | **`8f29b02` = 09 stable** |
 | 09 stable branch | `dashboard_2026_12_09` (`1a853c3`) | `session_2026_12_09` (`8f29b02`) |
 | 14 work (kept, not on main) | `dashboard_2026_12_14` (`9decef0`) | `session_2026_12_14` (`798a916`) |
+| Today's branch (from main) | `dashboard_2026_12_15` (`1a853c3`) | `session_2026_12_15` (`8f29b02`) |
 | Fixes on top of 09 | `claude/eloquent-cray-n2474i` (`15827ab`), **not merged** | none needed |
 
 `main` was reset to 09 **on purpose** and stays there. The 14 work is kept whole on its
