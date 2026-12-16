@@ -351,3 +351,13 @@ in Corporate/Editorial only long chapters start a new page.
   five styles — no row lost, repeated or clipped; every table part has a header.
 - Still to do: a single row can end alone at the top of a page (step 3);
   steps 2–8.
+- **Steps 2 + 3 (web `cac22fb`, not merged):** `onOverflow` in `pagedHandlers.ts`
+  keeps ≥3 rows at the start of a continuation; a table that fits on one page
+  splits only if half of it fits, else moves whole with the heading before it.
+  `LONG_TABLE_MIN_ROWS` lowered 24 → 12 so statements' second year-range part
+  fills half-empty pages (factory plan one page shorter in every style). Rows
+  carry `data-ri`/`data-rows` (PlanTable). Gotcha: in `onOverflow` the
+  `rendered`/`bounds` args don't locate the page reliably — the handler checks
+  for laid-out siblings instead. PDF checks now fail on a lone heading, a table
+  part under 3 rows, or a row below the page area. Baselines refreshed.
+  `LAYOUT_VERSION` = 3. Remaining gaps are Editorial/Corporate chapter-per-page (step 4).
