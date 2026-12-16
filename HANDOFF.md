@@ -391,3 +391,9 @@ in Corporate/Editorial only long chapters start a new page.
   sent to the user for review. Only open item: the capacity chart (left for later).
   To ship: merge `dashboard_2026_12_16` → `main` (web only; engine unchanged since
   `8f69fd0`), rebuild + deploy the web. No SQL needed.
+
+### Web main → `959b32e` (2026-12-16, at the user's request) — phase 6
+
+Fast-forward `355a4aa..959b32e` (CI `test` green). Engine `main` unchanged (`8f69fd0`
+= `session_2026_12_16`). Not yet deployed: the user rebuilds/redeploys the **web only**
+(same substitutions, `--timeout 180`); no SQL, engine stays on 1 CPU.
