@@ -427,3 +427,28 @@ D4 decided: option (a), a separate private Cloud Run service `startuplan-pdf`.
   `PDF_SERVICE_URL`. Logs: first export rendered by the service (36 pages, 22 s cold
   start), next 4 exports `pdf_cache hit=true`, no `pdf_service_fallback`. Note: the JSON
   log lines show only via `gcloud logging read … jsonPayload.event=…`, not `logs read`.
+
+## Phase 4 — Paper view = the real PDF (2026-12-16, web `473e774` on `dashboard_2026_12_16`, NOT merged)
+
+- `POST /api/plan/:id/preview` returns the same PDF as the download, inline, not
+  kept in My downloads. Shared builder `src/lib/planPdfJob.server.ts` (download
+  and preview) adds a per-instance memory cache (24 files / 96 MB) in front of the
+  My-downloads cache; a download right after a preview is a hit and is still kept.
+- `PdfPaperView` replaces the Paged.js Paper view (flag
+  `NEXT_PUBLIC_PLAN_PAPER_PDF=off` restores it; also automatic when the preview
+  route answers 503 `server_render_unavailable`). Browser PDF viewer in an iframe
+  from a blob URL; CSP `frame-src 'self' blob:` added (tested in Chromium with the
+  app's full CSP incl. `object-src 'none'` / `frame-ancestors 'none'`: works).
+  Chapter jumps use `#nameddest=pp-<id>` (cover page 1, contents page 2) and reload
+  the viewer (a fragment-only change doesn't move Chrome's viewer). Phones/iPad get
+  "Open the PDF". Last PDF per project kept in IndexedDB for an instant first view.
+- PDFs now have a title "<Company> — Business plan"; `RENDERER_VERSION` r2 (the
+  PDF cache misses once). The PDF service accepts `title` — redeploy it to get the
+  title on service renders; an old service ignores it.
+- Checks: 1,048 unit tests (10 new component + 5 new route), 20 PDF checks, tsc,
+  lint on changed files, production build. Not tested here: the full signed-in UI
+  (needs the user's login) and Safari/Firefox (Chromium only here).
+- To go live after the user's local test + merge: rebuild/deploy web, and rebuild/
+  deploy `startuplan-pdf` for the title. No SQL.
+- Still left in phase 4: remove the Paged.js browser view and the flag after a
+  short trial (the polyfill stays in `public/vendor` — the server renderer uses it).
