@@ -452,3 +452,12 @@ D4 decided: option (a), a separate private Cloud Run service `startuplan-pdf`.
   deploy `startuplan-pdf` for the title. No SQL.
 - Still left in phase 4: remove the Paged.js browser view and the flag after a
   short trial (the polyfill stays in `public/vendor` — the server renderer uses it).
+- **Safari fix (web `c532ed2`):** the user's local test showed the browser PDF
+  viewer works in Chrome but is blank in Safari. Paper now draws the PDF with
+  PDF.js 6.5.438 (legacy build; `src/features/plan/ui/PdfPages.tsx`), worker
+  vendored at `public/vendor/pdfjs/` (test keeps it equal to the package). Lazy
+  chunk ~500 KB, loaded only when Paper opens. Near-screen pages only; contents
+  links clickable; chapter jumps by named destination; toolbar zoom works again.
+  iframe, phone fallback and CSP `frame-src blob:` removed (CSP as before).
+  Checked in Chromium (dev server, real CSP); Safari/Firefox to be confirmed by
+  the user.
