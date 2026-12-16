@@ -397,3 +397,7 @@ in Corporate/Editorial only long chapters start a new page.
 Fast-forward `355a4aa..959b32e` (CI `test` green). Engine `main` unchanged (`8f69fd0`
 = `session_2026_12_16`). Not yet deployed: the user rebuilds/redeploys the **web only**
 (same substitutions, `--timeout 180`); no SQL, engine stays on 1 CPU.
+- **Live-export review fixes (web `2961512` on `dashboard_2026_12_16`, not merged):**
+  soft chapter break (a long chapter starts on the current page when that page is
+  under 1/3 full — `pagedHandlers.ts` `SoftChapterBreak`), waterfall labels wrap
+  onto two lines. Layout cache v4. All checks pass.
