@@ -207,9 +207,9 @@ on a Mac); not bundled.
 
 ## Second PDF review (2026-12-16)
 
-Engine `session_2026_12_16` `8e4fef6` (= `session_2026_12_15` + one commit). Web stays on
-`dashboard_2026_12_15` `1339781` at the user's choice, because web `dashboard_2026_12_16`
-still holds the discarded `3249b7e`.
+All work stays on the `_15` branches at the user's request: engine `session_2026_12_15`
+`8e4fef6`, web `dashboard_2026_12_15` `1339781`. The `_16`/`_17` branches on GitHub are
+leftovers to delete (the session can't delete branches).
 - Modern and Corporate printed in a system font (San Francisco on a Mac): the symbols
   face declared inside each family broke Manrope and Source Sans 3. The symbols are now
   their own family, "Plan Symbols", listed after each document font. All five styles
