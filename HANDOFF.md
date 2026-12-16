@@ -300,3 +300,16 @@ Web `dashboard_2026_12_16` `145b123` (not merged). Engine unchanged for 3a
   the server's 10,000-trial request (same numbers as the compute path).
   Not tested: clicking through the app against Supabase (no database here).
 - **Deploy order:** run the SQL migration, then the web. No engine change needed.
+
+### Phase 3a fixes after local testing (2026-12-16)
+
+Web `dashboard_2026_12_16` now at `1390e93` (not merged). The user confirmed locally
+that the plan builds versions and the Paper view keeps its pages.
+- `378b00e`: the red "version wasn't saved" line now says why (missing migration,
+  engine too slow, save failed). Cause on the user's machine: the 3a SQL hadn't run.
+- `ae869d1`: the "inputs changed" check compares what the plan means (through the
+  app's model, empty values and stamps ignored, float noise rounded), so an unchanged
+  plan re-saved by the dashboard no longer reads as changed.
+- `1390e93`: finished Paper layouts (pages + Paged.js page-number rules) are kept in
+  the browser's IndexedDB (last 6), so returning to the plan shows them at once; the
+  Paper view waits for the saved style and inputs before laying out.
