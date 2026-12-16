@@ -226,3 +226,9 @@ web `main` 59d6eed → `1339781`, engine `main` 8f29b02 → `8e4fef6`. Not deplo
 Before deploying: run `supabase/migrations/20261215120000_project_plan_style.sql` in
 production Supabase, deploy the engine first (`/plan/verify`), then the web; set
 `DOWNLOADS_ENABLED=true` if "My downloads" should be filled in production.
+
+## Branch clean-up (2026-12-16)
+
+`dashboard_2026_12_17` and `session_2026_12_17` deleted by the user; the discarded
+currency version `3249b7e` is gone with them. Today's branches start from `main`:
+web `dashboard_2026_12_16` = `1339781`, engine `session_2026_12_16` = `8e4fef6`.
