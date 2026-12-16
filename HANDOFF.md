@@ -218,3 +218,11 @@ leftovers to delete (the session can't delete branches).
   then reported "typed figures not in the model". Chips now match whole numbers only.
   Saved documents keep the split year until regenerated.
 - Draft notes: "€399,633" (no space) and "1 typed figure" / "3 open items".
+
+## Merged to main (2026-12-16, at the user's request)
+
+Both `main` branches were fast-forwarded to the `_15` branches (no merge commits):
+web `main` 59d6eed → `1339781`, engine `main` 8f29b02 → `8e4fef6`. Not deployed.
+Before deploying: run `supabase/migrations/20261215120000_project_plan_style.sql` in
+production Supabase, deploy the engine first (`/plan/verify`), then the web; set
+`DOWNLOADS_ENABLED=true` if "My downloads" should be filled in production.
