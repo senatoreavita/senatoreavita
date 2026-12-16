@@ -330,3 +330,5 @@ numbers → a number-less first layout that was never stored). `355a4aa` waits f
 numbers, pauses 400 ms before a fresh layout, and logs `[paper] stored layout …` to
 the console. Web `main` fast-forwarded `1390e93` → `355a4aa`; needs a web rebuild and
 redeploy (engine and database unchanged). Engine `main` = `session_2026_12_16` = `8f69fd0`.
+- 2026-12-16: the user deployed web `355a4aa`; the Paper view keeps its pages on the
+  live site. Live now: engine `8f69fd0`, web `355a4aa` (= main in both repos).
