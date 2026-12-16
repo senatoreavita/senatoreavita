@@ -332,3 +332,22 @@ the console. Web `main` fast-forwarded `1390e93` → `355a4aa`; needs a web rebu
 redeploy (engine and database unchanged). Engine `main` = `session_2026_12_16` = `8f69fd0`.
 - 2026-12-16: the user deployed web `355a4aa`; the Paper view keeps its pages on the
   live site. Live now: engine `8f69fd0`, web `355a4aa` (= main in both repos).
+
+## Phase 6 started (2026-12-16) — step 1 done on `dashboard_2026_12_16`
+
+Plan: `docs/Phase6_Pagination_Quality.pdf`. The user chose option (a) for step 4:
+in Corporate/Editorial only long chapters start a new page.
+
+- **Step 1, long tables (web `dfff52b`, not merged):** tables with more than 24
+  rows (`.pp-fig--long`, `LONG_TABLE_MIN_ROWS` in `paperCss.ts`) split between
+  rows. `src/features/plan/print/pagedHandlers.ts` (Paged.js `renderNode`
+  handler, used by the Paper view and the server PDF via its source text)
+  repeats the header row and caption marked "(continued)".
+  Gotcha: Paged.js reads `break-inside` per rule and ignores a later override,
+  so "avoid" rules must use `:not(.pp-fig--long)`.
+  Paper layout cache key is versioned (`LAYOUT_VERSION` in `paperLayoutCache.ts`):
+  bump it when layout code changes outside the CSS.
+- New PDF check: long-table factory plan (60 cost lines, 45 staff roles) in all
+  five styles — no row lost, repeated or clipped; every table part has a header.
+- Still to do: a single row can end alone at the top of a page (step 3);
+  steps 2–8.
