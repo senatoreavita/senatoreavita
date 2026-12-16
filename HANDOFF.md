@@ -401,3 +401,5 @@ Fast-forward `355a4aa..959b32e` (CI `test` green). Engine `main` unchanged (`8f6
   soft chapter break (a long chapter starts on the current page when that page is
   under 1/3 full — `pagedHandlers.ts` `SoftChapterBreak`), waterfall labels wrap
   onto two lines. Layout cache v4. All checks pass.
+- 2026-12-16: at the user's request web `main` fast-forwarded `959b32e..2961512`
+  (CI green). Not yet deployed — user rebuilds/redeploys the web only.
