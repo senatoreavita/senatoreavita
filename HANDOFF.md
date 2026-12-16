@@ -232,3 +232,30 @@ production Supabase, deploy the engine first (`/plan/verify`), then the web; set
 `dashboard_2026_12_17` and `session_2026_12_17` deleted by the user; the discarded
 currency version `3249b7e` is gone with them. Today's branches start from `main`:
 web `dashboard_2026_12_16` = `1339781`, engine `session_2026_12_16` = `8e4fef6`.
+
+## Phase 7: contract and PDF quality tests (2026-12-16)
+
+On the dated branches, **not merged**: web `dashboard_2026_12_16` `24e5ddb`,
+engine `session_2026_12_16` `0500d5d`. `main` unchanged (web `1339781`,
+engine `8e4fef6`).
+
+- **Engine** publishes `contracts/plan_document_contract.json` (block types,
+  26 chart ids, 26 table bindings, 6 KPI ids, 13 chapters) and three sample
+  bundles (`contracts/samples/{cafe,funded,factory}.json`) via
+  `scripts/export_contract.py` (`--check` for freshness; tested).
+- **Web** copies them with `npm run contract:sync` (`contract:check` to verify).
+  `engineContract.test.ts` checks every engine id is known and rendered, and
+  pins the blocks each sample skips on purpose (with reasons).
+- **PDF tests** `npm run test:pdf` (needs Chromium): 3 samples x 5 styles through
+  the real renderer; bundled fonts only, TOC/list page numbers, footers, blank
+  pages, wording, figure/table lists. Factory pages compared to approved images
+  in `tests/pdf/baselines` (Linux only; on a Mac set PLAN_PDF_VISUAL=1;
+  `npm run test:pdf:update` rewrites them after a deliberate change).
+- **Web CI** added: `.github/workflows/ci.yml` (tsc, unit tests, PDF tests).
+- **Bugs the checks found, fixed:** FCF chart and "Free cash flow" row never
+  printed (read from `ratios.cash_flow`); DSCR chart vanished when the loan is
+  repaid early; "$ 0"-style spacing in unbound prose; engine sentences printing
+  "not modelled" / "0 of grants" for facts a plan lacks.
+- **Known gaps (pinned in the test):** `capacity_utilization` chart and the
+  `model.funding.uses` table are placed by the engine but not built in the web.
+- `sharp` is now a declared dependency, so run `npm ci` after pulling.
