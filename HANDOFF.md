@@ -313,3 +313,11 @@ that the plan builds versions and the Paper view keeps its pages.
 - `1390e93`: finished Paper layouts (pages + Paged.js page-number rules) are kept in
   the browser's IndexedDB (last 6), so returning to the plan shows them at once; the
   Paper view waits for the saved style and inputs before laying out.
+
+## Merged to main (2026-12-16, at the user's request) — phases 7 + 3a
+
+Fast-forwards, no merge commits; CI green on both branches.
+- Web `main` `1339781` → `1390e93` (= `dashboard_2026_12_16`).
+- Engine `main` `8e4fef6` → `8f69fd0` (= `session_2026_12_16`).
+Not deployed. Deploy order: run `20261216120000_plan_versions_and_simulations.sql`
+in production Supabase, then the engine, then the web. Engine stays on 1 CPU.
