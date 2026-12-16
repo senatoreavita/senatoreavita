@@ -383,3 +383,11 @@ in Corporate/Editorial only long chapters start a new page.
   change; `capacity_utilization` stays placed by the engine and silently skipped
   by the web (tracked in `engineContract.test.ts` NOT_BUILT). Capacity would be a
   new optional per-product input (max units/year); revisit as a separate task.
+- **Steps 7 + 8 — phase 6 finished (web `959b32e` on `dashboard_2026_12_16`,
+  not merged).** PDF checks (`tests/pdf/printQuality.test.tsx`) now cover, in all
+  five styles: lone headings, table parts < 3 rows, rows below the page area,
+  pages < 25% full (except contents/lists/last), and a long-table plan (factory +
+  60 cost lines + 45 staff roles) with no row lost/repeated/clipped. Sample PDFs
+  sent to the user for review. Only open item: the capacity chart (left for later).
+  To ship: merge `dashboard_2026_12_16` → `main` (web only; engine unchanged since
+  `8f69fd0`), rebuild + deploy the web. No SQL needed.
