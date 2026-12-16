@@ -276,3 +276,27 @@ The user deployed `main` from Cloud Shell (project `startuplan-prod`, region
 - Cloud Shell has two web clones: use `~/startuplan_web`; `~/StartUPlan_Web` is
   an old copy (6 Dec).
 - Not deployed: phase 7 (`_16` branches) and its chart/wording fixes.
+
+## Phase 3a built (2026-12-16) — versioned plan + saved simulation
+
+Web `dashboard_2026_12_16` `145b123` (not merged). Engine unchanged for 3a
+(`session_2026_12_16` `8f69fd0`, phase 7 only). Design: `docs/Phase3a_Versioned_Plan.pdf`.
+
+- New tables (migration `20261216120000_plan_versions_and_simulations.sql`):
+  `project_simulations` (one saved 10,000-trial run per project, no per-trial
+  arrays, ~6 KB) and `plan_versions` (current version only: number, date, inputs,
+  numbers + sensitivity + simulation). Written only by the server; users can read
+  only their own rows.
+- New route `/api/plan/:id/simulation` (GET saved run + fresh/out_of_date/none;
+  POST run). Generate with `build: true` saves the next version; plan GET returns
+  `planVersion`; the PDF prints the saved version, labelled "Version N".
+- Dashboard: Run simulation saves the run; "Last run" line; charts greyed when
+  inputs/setup change; trials fixed at 10,000. Mobile Risk screen unchanged.
+- `DEV_ENGINE_DELAY_MS` (local only) mimics the slow live engine.
+- Deviations from the design: the fingerprint is made in the web, not the engine;
+  renaming the company marks the plan out of date; per-trial data is not stored,
+  so the Cases inspector needs a run in the current session.
+- Checks: 1,006 tests, 15 PDF checks, tsc, lint, production build; engine accepted
+  the server's 10,000-trial request (same numbers as the compute path).
+  Not tested: clicking through the app against Supabase (no database here).
+- **Deploy order:** run the SQL migration, then the web. No engine change needed.
