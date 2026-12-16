@@ -204,3 +204,17 @@ Web `dashboard_2026_12_15` `07b217b`; engine `session_2026_12_15` `8f933fd`.
 Also fixed: driver-contribution bars show signed correlations (+1.00 / −0.04).
 Note: Signal's mono labels use the system monospace font (DejaVu on the server, Menlo
 on a Mac); not bundled.
+
+## Second PDF review (2026-12-16)
+
+Engine `session_2026_12_16` `8e4fef6` (= `session_2026_12_15` + one commit). Web stays on
+`dashboard_2026_12_15` `1339781` at the user's choice, because web `dashboard_2026_12_16`
+still holds the discarded `3249b7e`.
+- Modern and Corporate printed in a system font (San Francisco on a Mac): the symbols
+  face declared inside each family broke Manrope and Source Sans 3. The symbols are now
+  their own family, "Plan Symbols", listed after each document font. All five styles
+  embed only bundled fonts (JetBrains Mono now used for the mono labels too).
+- "202 9": a 9-year payback chip was bound inside the year 2029, and the document check
+  then reported "typed figures not in the model". Chips now match whole numbers only.
+  Saved documents keep the split year until regenerated.
+- Draft notes: "€399,633" (no space) and "1 typed figure" / "3 open items".
