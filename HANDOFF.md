@@ -259,3 +259,20 @@ engine `8e4fef6`).
 - **Known gaps (pinned in the test):** `capacity_utilization` chart and the
   `model.funding.uses` table are placed by the engine but not built in the web.
 - `sharp` is now a declared dependency, so run `npm ci` after pulling.
+
+## Deployed to production (2026-12-16)
+
+The user deployed `main` from Cloud Shell (project `startuplan-prod`, region
+`europe-west1`):
+- Engine `startuplan-engine` ← image `engine:8e4fef6` (built 13:04).
+- Web `startuplan-web` ← image `web:1339781` (built 12:25), with `--memory 1Gi
+  --timeout 120 --update-env-vars DOWNLOADS_ENABLED=true`. The previous live
+  revision was `startuplan-web-00105-thh` (image `web:bb88d94`, 10 Dec): roll
+  back to it with `gcloud run services update-traffic startuplan-web --region
+  europe-west1 --to-revisions startuplan-web-00105-thh=100`.
+- Confirmed live: the new plan sidebar (account panel) shows.
+- Build values for the web are the same as build `57c73a2f` (see `gcloud builds
+  describe 57c73a2f-9978-4c0d-8d19-7bb3c324a015 --format="yaml(substitutions)"`).
+- Cloud Shell has two web clones: use `~/startuplan_web`; `~/StartUPlan_Web` is
+  an old copy (6 Dec).
+- Not deployed: phase 7 (`_16` branches) and its chart/wording fixes.
