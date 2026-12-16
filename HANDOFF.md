@@ -403,3 +403,19 @@ Fast-forward `355a4aa..959b32e` (CI `test` green). Engine `main` unchanged (`8f6
   onto two lines. Layout cache v4. All checks pass.
 - 2026-12-16: at the user's request web `main` fast-forwarded `959b32e..2961512`
   (CI green). Not yet deployed — user rebuilds/redeploys the web only.
+
+## Phase 3b — separate PDF service (2026-12-16, web `f46d549` on `dashboard_2026_12_16`, not merged)
+
+D4 decided: option (a), a separate private Cloud Run service `startuplan-pdf`.
+- `services/pdf-renderer/` (server, Dockerfile, cloudbuild.yaml, README with deploy steps).
+- Shared render core `src/lib/pdf/renderCore.ts`: warm Chromium, context per export,
+  cap 2 + queue 8, 45 s deadline, recycle after 200, `pdf_render` JSON log per export.
+- Web: `PDF_SERVICE_URL` → service (ID token via `engineAuth.cloudRunBearer`; optional
+  `PDF_SERVICE_SHARED_TOKEN`), fallback to in-process unless `PDF_SERVICE_FALLBACK=off`.
+- Cache: `export_history.render_key` (migration `20261216180000_export_render_key.sql`),
+  key = sha256(renderer, build SHA, lang, day, print payload). Fail-open. Header `X-Pdf-Cache`.
+- Verified locally: service render = local render (27 pages, same text); 3 parallel
+  exports queue; fallback when the service is down. No Docker daemon here, so the image
+  itself was not built in this session. 1,033 unit tests, 20 PDF checks, build pass.
+- Pre-existing, not from this work: `eslint` error in `src/lib/engineAuth.ts` (`useIdToken`
+  name trips rules-of-hooks); CI doesn't run lint.
