@@ -369,3 +369,13 @@ in Corporate/Editorial only long chapters start a new page.
   Café 17→13 pages, funded 27→25, factory 28→27. New PDF check: no page under 25%
   full except contents/lists/last page. Style panel label: "Start long chapters
   on a new page". Next: step 6 (Capacity chart, Sources and uses table).
+- **Step 6 (web `bb31c27`, not merged):** `model.funding.uses` is now drawn as
+  "Uses of funds" (`usesOfFundsTable` in `resolveModel.ts`): each asset's initial
+  purchase + "Working capital and operating cash" balance, summing to equity +
+  grants + loan draws; footnote covers overspend / nothing raised. 2–3 column
+  tables get a 50% label column (`.pp-fig--narrow`). Baselines refreshed.
+  **`capacity_utilization` is NOT built: the engine models no capacity** (no
+  input, no output series). Open decision for the user: add capacity to the
+  engine, or drop the chart from `core/report/chapters.py` until it exists.
+  Side finding: engine `core/engine/compute.py:771` writes product `unit` as
+  `str(obj)` ("kind='unit' label=None"); the web doesn't display it.
