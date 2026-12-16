@@ -422,3 +422,8 @@ D4 decided: option (a), a separate private Cloud Run service `startuplan-pdf`.
 - 2026-12-16: at the user's request web `main` fast-forwarded `2961512..f46d549` (phase 3b,
   CI green). Engine unchanged (`8f69fd0`). Deploy steps: SQL render_key → build/deploy
   `startuplan-pdf` → invoker binding → rebuild web, deploy with `PDF_SERVICE_URL`.
+- 2026-12-16: phase 3b deployed by the user and verified live. `startuplan-pdf` is private
+  (`https://startuplan-pdf-fibbvtlv6a-ew.a.run.app`, 1 CPU / 2 GiB, min 0, max 3); web has
+  `PDF_SERVICE_URL`. Logs: first export rendered by the service (36 pages, 22 s cold
+  start), next 4 exports `pdf_cache hit=true`, no `pdf_service_fallback`. Note: the JSON
+  log lines show only via `gcloud logging read … jsonPayload.event=…`, not `logs read`.
