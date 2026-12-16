@@ -321,3 +321,12 @@ Fast-forwards, no merge commits; CI green on both branches.
 - Engine `main` `8e4fef6` → `8f69fd0` (= `session_2026_12_16`).
 Not deployed. Deploy order: run `20261216120000_plan_versions_and_simulations.sql`
 in production Supabase, then the engine, then the web. Engine stays on 1 CPU.
+
+### Web main → `355a4aa` (2026-12-16, at the user's request)
+
+The user deployed engine `8f69fd0` and web `1390e93` (Cloud Run timeout 180 s); the
+PDF export works live. The Paper view re-laid out on every return online (slow live
+numbers → a number-less first layout that was never stored). `355a4aa` waits for the
+numbers, pauses 400 ms before a fresh layout, and logs `[paper] stored layout …` to
+the console. Web `main` fast-forwarded `1390e93` → `355a4aa`; needs a web rebuild and
+redeploy (engine and database unchanged). Engine `main` = `session_2026_12_16` = `8f69fd0`.
