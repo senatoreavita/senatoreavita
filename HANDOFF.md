@@ -361,3 +361,11 @@ in Corporate/Editorial only long chapters start a new page.
   for laid-out siblings instead. PDF checks now fail on a lone heading, a table
   part under 3 rows, or a row below the page area. Baselines refreshed.
   `LAYOUT_VERSION` = 3. Remaining gaps are Editorial/Corporate chapter-per-page (step 4).
+- **Step 4 (web `6dcdbc9`, not merged):** Corporate/Editorial (`chapterBreak`)
+  start a chapter on a new page only if `estimateChapterHeight` (in
+  `PlanPrintDocument.tsx`, pre-layout estimate in px; page text ≈ 935 px) is over
+  half a page; shorter chapters flow and are kept whole (`.pp-chapter--keep`).
+  This also covers step 5 (the note-only locked chapter no longer gets a page).
+  Café 17→13 pages, funded 27→25, factory 28→27. New PDF check: no page under 25%
+  full except contents/lists/last page. Style panel label: "Start long chapters
+  on a new page". Next: step 6 (Capacity chart, Sources and uses table).
