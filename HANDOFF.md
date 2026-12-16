@@ -467,3 +467,8 @@ Fast-forward `f46d549..d4cb9c9`, CI green. Engine `main` unchanged (`8f69fd0`).
 User tested locally: Chrome and Safari show the PDF pages; exported PDF checked
 (36 pages, Signal, title set). To go live: redeploy web AND `startuplan-pdf`
 (the service adds the PDF title). No SQL.
+- 2026-12-16 ~20:35 UTC: the user deployed phase 4 — `startuplan-pdf` d4cb9c9
+  (rev 00003-cct) and `startuplan-web` d4cb9c9. Paper view confirmed working
+  on the live site. Live: web d4cb9c9, PDF service d4cb9c9, engine 8f69fd0.
+  Next: phase 9 (consolidate exports) on new dated branches; later remove the
+  Paged.js browser view + `NEXT_PUBLIC_PLAN_PAPER_PDF` flag.
