@@ -419,3 +419,6 @@ D4 decided: option (a), a separate private Cloud Run service `startuplan-pdf`.
   itself was not built in this session. 1,033 unit tests, 20 PDF checks, build pass.
 - Pre-existing, not from this work: `eslint` error in `src/lib/engineAuth.ts` (`useIdToken`
   name trips rules-of-hooks); CI doesn't run lint.
+- 2026-12-16: at the user's request web `main` fast-forwarded `2961512..f46d549` (phase 3b,
+  CI green). Engine unchanged (`8f69fd0`). Deploy steps: SQL render_key → build/deploy
+  `startuplan-pdf` → invoker binding → rebuild web, deploy with `PDF_SERVICE_URL`.
