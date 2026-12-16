@@ -461,3 +461,9 @@ D4 decided: option (a), a separate private Cloud Run service `startuplan-pdf`.
   iframe, phone fallback and CSP `frame-src blob:` removed (CSP as before).
   Checked in Chromium (dev server, real CSP); Safari/Firefox to be confirmed by
   the user.
+
+### Web main → `d4cb9c9` (2026-12-16, at the user's request) — phase 4
+Fast-forward `f46d549..d4cb9c9`, CI green. Engine `main` unchanged (`8f69fd0`).
+User tested locally: Chrome and Safari show the PDF pages; exported PDF checked
+(36 pages, Signal, title set). To go live: redeploy web AND `startuplan-pdf`
+(the service adds the PDF title). No SQL.
