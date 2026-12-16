@@ -379,3 +379,7 @@ in Corporate/Editorial only long chapters start a new page.
   engine, or drop the chart from `core/report/chapters.py` until it exists.
   Side finding: engine `core/engine/compute.py:771` writes product `unit` as
   `str(obj)` ("kind='unit' label=None"); the web doesn't display it.
+- **Capacity decision (2026-12-16):** user said "leave it for now" — no engine
+  change; `capacity_utilization` stays placed by the engine and silently skipped
+  by the web (tracked in `engineContract.test.ts` NOT_BUILT). Capacity would be a
+  new optional per-product input (max units/year); revisit as a separate task.
