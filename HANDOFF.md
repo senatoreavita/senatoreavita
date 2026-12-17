@@ -535,3 +535,18 @@ On `dashboard_2026_12_17` (web `8f05740`) and `session_2026_12_17` (engine `abaf
   Not deployed: deploy **engine first** (new `/plan/deck`), then web.
 - 2026-12-17 ~13:50 UTC: user deployed engine `abaf05b` and web `32b6a02`; **Export PPT works
   on the live site**. PDF service left on `d4cb9c9` (no code change needed).
+
+## Clean-up (2026-12-17)
+
+On `dashboard_2026_12_17` (web `63d0ca2`) and `session_2026_12_17` (engine `b550cd2`); **not merged**.
+- Web: removed the old in-browser Paper view (`PaperPreview`, `paperLayoutCache`,
+  `NEXT_PUBLIC_PLAN_PAPER_PDF`); `/api/export` is Excel-only (pdf/pptx/guide → 410, no
+  token metering there any more); the Export menu has no guide format. −640 lines.
+- Engine: removed the old pitch deck (`core/exports/pptx`) and the how-to-read guide;
+  `/plan/export` answers 410 for pptx/guide. −643 lines.
+- **Still there, on purpose:** the engine's ReportLab business-plan PDF (`core/exports/pdf`,
+  `/plan/export` format=pdf). Nothing in the web calls it any more, but the plan document
+  (`core/report/facts.py`, `risk.py`, `risk_register.py`) and `core/ai/assistant.py` import its
+  number formatting and `compute_metrics`. Retiring it = move those helpers to `core/report`
+  first, then delete `core/exports/pdf` and its ~40 tests (a separate step).
+- Deploy: either order (no new endpoints); web and engine are independent for this change.
