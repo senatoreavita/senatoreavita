@@ -552,3 +552,17 @@ On `dashboard_2026_12_17` (web `63d0ca2`) and `session_2026_12_17` (engine `b550
 - Deploy: either order (no new endpoints); web and engine are independent for this change.
 - 2026-12-17: at the user's request, **clean-up merged** — web `main` = `63d0ca2`, engine
   `main` = `b550cd2` (fast-forward, CI green). Not deployed; either order is fine.
+
+## Slides view — decision (2026-12-17)
+
+User chose **option B**: a Slides view on the plan screen (next to Screen / Paper), drawn in the
+browser from the same deck description as Export PPT. Not started yet.
+- One layout source: the engine publishes the slide grid + fonts per style in its contract
+  (like the gates); web and PPTX use identical measurements.
+- One content source: a cheap route returns the deck spec for the saved version (same gates,
+  Draft mark; no engine call). Charts reuse `PlanChartSvg`; viewer reuses the Paper controls.
+- Drift guard in CI only: LibreOffice converts the sample decks; compared with the browser
+  drawing. 0 MB added in production. Estimate 3–4 days.
+- Rejected for now: LibreOffice preview service (~300 MB, still approximate), Microsoft Graph
+  conversion (plans leave to Microsoft), paid converters. Revisit A/D only if users upload
+  their own PPTX.
