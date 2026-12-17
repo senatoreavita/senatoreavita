@@ -516,3 +516,17 @@ one-pager (restyled) or retire it.
 - 2026-12-17 ~12:30 UTC: at the user's request, `main` fast-forwarded to the `_17`
   work: web `1a15d35`, engine `40c88ad` (CI green on both). Not yet deployed.
   Phase 9b (PowerPoint deck) starts on the `_17` branches.
+
+## Phase 9b — business plan as a PowerPoint deck (2026-12-17)
+
+On `dashboard_2026_12_17` (web `8f05740`) and `session_2026_12_17` (engine `abaf05b`); **not merged**.
+- Engine `POST /plan/deck` (`core/exports/deck/`): native, editable PPTX — master/layouts and
+  theme colours/fonts per style, native charts and tables, speaker notes, Draft mark. Gated by `export`.
+- Web `src/features/plan/deck/buildDeckSpec.ts` decides the slides from the same saved plan
+  version, resolvers, tier gates and draft verdict as the PDF; `POST /api/plan/:id/deck`
+  (`src/lib/planDeckJob.server.ts`) calls the engine and keeps the file in My downloads.
+- Export menu: PowerPoint now downloads this deck (`<Company>_Presentation.pptx`); it needs a
+  built plan, like the PDF. The old engine `deck_builder.py` path is no longer called from the menu
+  (retire it later).
+- Deploy needs **both** engine and web (new engine endpoint).
+- Pre-existing lint errors in `useDashboardModel.tsx` (7) are unchanged by this work.
