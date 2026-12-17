@@ -481,3 +481,16 @@ and the Excel workbook (engine keeps its own `classic` theme in
 covers only: the engine's one-page summary / how-to-read guide look, and the
 Export menu offering one business-plan PDF. Open decision: keep the engine
 one-pager (restyled) or retire it.
+
+## Phase 9 (2026-12-17) — on `dashboard_2026_12_17` (`73029d7`), not merged
+
+- **Plan at a glance**: first page of the Executive Summary (funding and mix,
+  use of funds, key figures, ability to repay, headline chart). Model numbers
+  only; company line = founder's first sentence (skips "[To be provided]").
+  `src/features/plan/print/PlanAtAGlance.tsx`.
+- **Export menu**: "Business plan" now downloads the plan PDF
+  (`/api/plan/[id]/pdf`, same file as Paper view); without a built plan it shows
+  `exportPlanNotBuilt`. How-to-read guide hidden from the menu (API kept).
+- Renderer version `r3`. PDF baselines updated. 1,060 unit tests, 20 PDF checks,
+  tsc and production build pass. Engine branch `session_2026_12_17` unchanged.
+- Not yet tested signed in on a local run (needs the user).
