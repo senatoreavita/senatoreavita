@@ -494,3 +494,19 @@ one-pager (restyled) or retire it.
 - Renderer version `r3`. PDF baselines updated. 1,060 unit tests, 20 PDF checks,
   tsc and production build pass. Engine branch `session_2026_12_17` unchanged.
 - Not yet tested signed in on a local run (needs the user).
+
+## Plan tier gating moved to the engine (2026-12-17)
+
+- Engine `session_2026_12_17` `40c88ad`: `core/report/gates.py` owns which feature
+  each chapter / chart / table / PDF download needs. `build_plan_document` writes
+  no prose for chapters the tier lacks (Draft: Market & Competition, Company
+  Financial Plan, Risk & Sensitivity). Contract v2 publishes `gates`.
+- Web `dashboard_2026_12_17` `1a15d35`: `planGates.ts` reads the rules from the
+  synced contract. GET `/api/plan/:id` redacts locked chapters' text for the
+  caller's tier; PUT keeps stored locked chapters. Lock icon no longer hidden by
+  long chapter titles.
+- Earlier today on the same branch: `6a5ebc7` locks (Draft can't download the PDF,
+  locked chapters/blocks show Upgrade), `1fed073` Export dialog checks the plan is
+  built, `7b97434` chart key fix, `e93369d` export id fix.
+- Not merged to main. Plans built at a lower tier need "Update business plan"
+  after an upgrade to get the newly included text and numbers.
