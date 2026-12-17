@@ -513,3 +513,6 @@ one-pager (restyled) or retire it.
 - 2026-12-17: user will test the tier locks (Draft → Plan/Bankable upgrade via a
   `manual_test` row in `tier_grants`) right before the beta deploy. `_17` branches
   stay unmerged until then or until the user asks.
+- 2026-12-17 ~12:30 UTC: at the user's request, `main` fast-forwarded to the `_17`
+  work: web `1a15d35`, engine `40c88ad` (CI green on both). Not yet deployed.
+  Phase 9b (PowerPoint deck) starts on the `_17` branches.
