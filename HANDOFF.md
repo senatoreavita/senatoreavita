@@ -472,3 +472,12 @@ User tested locally: Chrome and Safari show the PDF pages; exported PDF checked
   on the live site. Live: web d4cb9c9, PDF service d4cb9c9, engine 8f69fd0.
   Next: phase 9 (consolidate exports) on new dated branches; later remove the
   Paged.js browser view + `NEXT_PUBLIC_PLAN_PAPER_PDF` flag.
+
+## Phase 9 scope decision (2026-12-17)
+
+User decided: **leave Excel as is** — no style link between the plan's PDF style
+and the Excel workbook (engine keeps its own `classic` theme in
+`core/exports/excel/themes.py`). PowerPoint follows the same choice. Phase 9 now
+covers only: the engine's one-page summary / how-to-read guide look, and the
+Export menu offering one business-plan PDF. Open decision: keep the engine
+one-pager (restyled) or retire it.
