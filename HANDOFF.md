@@ -550,3 +550,5 @@ On `dashboard_2026_12_17` (web `63d0ca2`) and `session_2026_12_17` (engine `b550
   number formatting and `compute_metrics`. Retiring it = move those helpers to `core/report`
   first, then delete `core/exports/pdf` and its ~40 tests (a separate step).
 - Deploy: either order (no new endpoints); web and engine are independent for this change.
+- 2026-12-17: at the user's request, **clean-up merged** — web `main` = `63d0ca2`, engine
+  `main` = `b550cd2` (fast-forward, CI green). Not deployed; either order is fine.
