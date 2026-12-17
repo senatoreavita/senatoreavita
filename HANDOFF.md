@@ -533,3 +533,5 @@ On `dashboard_2026_12_17` (web `8f05740`) and `session_2026_12_17` (engine `abaf
 - 2026-12-17: at the user's request, **main fast-forwarded** — web `main` = `32b6a02`
   (adds the plan screen's Export PPT button), engine `main` = `abaf05b`. CI green on both.
   Not deployed: deploy **engine first** (new `/plan/deck`), then web.
+- 2026-12-17 ~13:50 UTC: user deployed engine `abaf05b` and web `32b6a02`; **Export PPT works
+  on the live site**. PDF service left on `d4cb9c9` (no code change needed).
