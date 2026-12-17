@@ -530,3 +530,6 @@ On `dashboard_2026_12_17` (web `8f05740`) and `session_2026_12_17` (engine `abaf
   (retire it later).
 - Deploy needs **both** engine and web (new engine endpoint).
 - Pre-existing lint errors in `useDashboardModel.tsx` (7) are unchanged by this work.
+- 2026-12-17: at the user's request, **main fast-forwarded** — web `main` = `32b6a02`
+  (adds the plan screen's Export PPT button), engine `main` = `abaf05b`. CI green on both.
+  Not deployed: deploy **engine first** (new `/plan/deck`), then web.
