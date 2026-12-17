@@ -510,3 +510,6 @@ one-pager (restyled) or retire it.
   built, `7b97434` chart key fix, `e93369d` export id fix.
 - Not merged to main. Plans built at a lower tier need "Update business plan"
   after an upgrade to get the newly included text and numbers.
+- 2026-12-17: user will test the tier locks (Draft → Plan/Bankable upgrade via a
+  `manual_test` row in `tier_grants`) right before the beta deploy. `_17` branches
+  stay unmerged until then or until the user asks.
