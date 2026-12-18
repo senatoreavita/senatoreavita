@@ -697,3 +697,20 @@ Branches (not merged to main): engine `session_2026_12_18` @ `6427b2e`
 - 2026-12-18: merged on the user's request — web `main` = `11f771b`, engine `main` = `9a54b42`
   (fast-forward, CI green). Funding gap Parts 1–3 + Y1 EBITDA label now on main. Not yet
   deployed. No database migration.
+
+## Decision-log task (2026-12-18) — Part 1 reviewed, Part 2 approved
+
+Approved for Part 2 (on the `_18` branches, which equal main at engine `9a54b42` / web `11f771b`):
+- Bugs: (1) engine PDF affordability table still adds terminal value; (2) hard-coded 10% / 1.20
+  in one-pager and web NPV/IRR cards; (3) one verifier for all exports (web plan PDF misses
+  negative equity/overdraft checks; Excel has no verifier). Fix all three.
+- R1 leftovers, R2 pre-tax labels (+ discount rate, drop "WACC"), R3 "Project cash cover" vs DSCR
+  (bank), R4 IRR "may not be unique" note, R5 DRAFT in all exports with plain-word reasons,
+  R6 always "Proposed targets — edit to match your lender's terms" / "indicative target, not
+  lender terms" (no new field), R8 current liabilities + loan principal due within 12 months,
+  R9 sales-volume level lever, R10 Monte Carlo wording + runs/sampling/seed (phone → 10,000),
+  R14 max 20 years (reject 21+, notice for saved plans, never cut), R15 version no. + fingerprint
+  on export_history rows. Bump MODEL_VERSION.
+- Not doing: R7 — keep "Salary" labels. Italian engine table — later.
+- Moved to phase 10 (chapter review): R11 Assumptions/Conclusions chapters, R12 conventions
+  (all 7 verified TRUE), R13 readiness dashboard. R16 plain-language description → phase 11.
