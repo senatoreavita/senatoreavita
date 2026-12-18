@@ -668,3 +668,11 @@ Branches (not merged to main): engine `session_2026_12_18` @ `6427b2e`
   `select count(*) from project_inputs where coalesce(inputs->'assumptions'->'financing'->>'overdraft_limit','') = '';`
 - Next: user approval → merge both `_18` to main → Part 3 (Close the
   funding gap step).
+- 2026-12-18: user tested Part 2 locally (furniture plan, 2% overdraft
+  closing the gap). Found an Excel-only bug: the Loans sheet read a
+  per-year rate list by model year, not loan year, and ignored floor/cap.
+  Fixed in engine `c915874` (+ LibreOffice test). User's re-export (-168)
+  ties to the app to the unit for 2026–2038; balance check 0.
+- Part 3 scope addition approved: a negative-equity check (years +
+  amount, marks the plan Draft) shown next to the funding gap, with
+  guidance to bring equity forward; also look at the "Y1 Profit €0" card.
