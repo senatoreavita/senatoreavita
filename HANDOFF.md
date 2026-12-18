@@ -608,3 +608,12 @@ Phase A (read-only investigation) reported. Decisions so far:
   rounds the residual share (50,000 → 45,000). Parity test avoids both.
 - Not renamed (not in approved list): deck labels "Cumulative cash flow".
   Saved plans keep old captions until "Update business plan".
+- 2026-12-18 follow-ups, both checked locally by the user:
+  - web `dashboard_2026_12_18` `6a91d8d`: the "Terminal / Residual Value" line is
+    hidden in the affordability table (desktop + mobile); project table keeps it.
+  - engine `session_2026_12_18` `8cd7299`: Excel affordability CapEx links to each
+    scenario's Capex sheet TOTAL CAPEX row (`'Cpx_B'!…21`, D, U) — initial +
+    replacement, no residual. Figures unchanged; 1,732 engine tests pass.
+  - Open (out of scope, not started): DSCR uses net project CF, which includes
+    the residual in the last year.
+  - Not merged to main yet.
