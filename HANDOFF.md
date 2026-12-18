@@ -617,3 +617,7 @@ Phase A (read-only investigation) reported. Decisions so far:
   - Open (out of scope, not started): DSCR uses net project CF, which includes
     the residual in the last year.
   - Not merged to main yet.
+- 2026-12-18: compact KPI cards (watchlist bar, phone tiles) show short labels
+  NPV / IRR / Payback in all four languages; full "(pre-tax)" names stay in the
+  catalog, the Project appraisal KPI cards and the hover tooltip. Web
+  `dashboard_2026_12_18` `d9bde10`; checked by the user. Not merged to main.
