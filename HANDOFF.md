@@ -576,7 +576,9 @@ Phase A (read-only investigation) reported. Decisions so far:
   (`matrix.cashflow_table` `net_cashflow` / `cum_cashflow`, series
   `net_project_cf` / `cum_project_cf`). Done as the **first step of Phase C**, with a
   test proving no figure changes before the tax/residual changes land.
-- Still open: D2 plan chart captions (`free_cash_flow` draws FCFF/FCFE,
-  `cumulative_fcf` draws post-financing cash), D3 which tiers see "Income tax
+- **D2 — plan chart captions (approved):** `free_cash_flow` → "Free cash flow
+  (FCFF / FCFE)"; `cumulative_fcf` → "Cumulative cash after financing" (Phase C:
+  "… after financing and tax"). No new project-cash-flow chart for now.
+- Still open: D3 which tiers see "Income tax
   paid" (statements tax is tier_2), D4 branch name (`session_20261218` vs existing
   `dashboard_2026_12_18` / `session_2026_12_18`). Engine has no Italian file.
