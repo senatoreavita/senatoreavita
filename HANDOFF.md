@@ -596,3 +596,15 @@ Phase A (read-only investigation) reported. Decisions so far:
 - Still open: D4 which tiers see "Income tax
   paid" (statements tax is tier_2), D4 branch name (`session_20261218` vs existing
   `dashboard_2026_12_18` / `session_2026_12_18`). Engine has no Italian file.
+- 2026-12-18 Phase C done (not merged to main): engine `session_2026_12_18`
+  `af22e75`, web `dashboard_2026_12_18` `dc30c15`. The affordability analysis
+  (after financing, before tax) excludes the terminal value; project cash flow,
+  NPV, IRR, payback and ROI are bit-identical. Excel = engine checked by a
+  LibreOffice recalc test (`tests/test_affordability_excel_parity.py`).
+  Snapshots re-baselined in the same commit as the change, so each commit stays green.
+  Checks: engine 1,735 passed; web 1,109 passed; test:pdf 20 passed.
+- Found, not fixed (exists on main, separate task): the Excel workbook ignores
+  `pre_operating_years` (revenue starts year 1, engine year 3 for factory) and
+  rounds the residual share (50,000 → 45,000). Parity test avoids both.
+- Not renamed (not in approved list): deck labels "Cumulative cash flow".
+  Saved plans keep old captions until "Update business plan".
