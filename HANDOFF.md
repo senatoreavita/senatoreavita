@@ -566,3 +566,17 @@ browser from the same deck description as Export PPT. Not started yet — **buil
 - Rejected for now: LibreOffice preview service (~300 MB, still approximate), Microsoft Graph
   conversion (plans leave to Microsoft), paid converters. Revisit A/D only if users upload
   their own PPTX.
+
+## Cash-flow renames / Affordability analysis (2026-12-18)
+
+Phase A (read-only investigation) reported. Decisions so far:
+- **D1 — engine totals (approved):** the web stops computing cash-flow subtotals,
+  net and cumulative rows (`ExportSection.tsx` ~150–195, mobile
+  `StatementScreens.tsx` ~180–200) and shows the engine's totals instead
+  (`matrix.cashflow_table` `net_cashflow` / `cum_cashflow`, series
+  `net_project_cf` / `cum_project_cf`). Done as the **first step of Phase C**, with a
+  test proving no figure changes before the tax/residual changes land.
+- Still open: D2 plan chart captions (`free_cash_flow` draws FCFF/FCFE,
+  `cumulative_fcf` draws post-financing cash), D3 which tiers see "Income tax
+  paid" (statements tax is tier_2), D4 branch name (`session_20261218` vs existing
+  `dashboard_2026_12_18` / `session_2026_12_18`). Engine has no Italian file.
