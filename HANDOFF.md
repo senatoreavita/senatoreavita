@@ -694,3 +694,6 @@ Branches (not merged to main): engine `session_2026_12_18` @ `6427b2e`
 - "Y1 Profit" card relabelled "Y1 EBITDA" / "Year 1 EBITDA" (KPI card + Year 1 margin card,
   EN/FR/IT/UK), web `11f771b`. Figures unchanged.
 - User decisions: phone layout for the step POSTPONED; W6 "not yet committed" mark NOT needed.
+- 2026-12-18: merged on the user's request — web `main` = `11f771b`, engine `main` = `9a54b42`
+  (fast-forward, CI green). Funding gap Parts 1–3 + Y1 EBITDA label now on main. Not yet
+  deployed. No database migration.
