@@ -585,6 +585,9 @@ Phase A (read-only investigation) reported. Decisions so far:
   title "Affordability analysis (before tax)", row 16 "Net cash flow after
   financing (before tax)", row 17 "Cumulative cash after financing (before
   tax)" — final wording in Phase B. Phase C = (1) engine totals, (2) residual.
-- Still open: terminal value in affordability (asked), D4 which tiers see "Income tax
+- **D5 — terminal value (decided):** excluded from the affordability totals
+  (net, cumulative, "cash at the end" card, Excel table 2 capex netting), **no memo
+  line**. Stays in the project cash flow table, NPV and IRR.
+- Still open: D4 which tiers see "Income tax
   paid" (statements tax is tier_2), D4 branch name (`session_20261218` vs existing
   `dashboard_2026_12_18` / `session_2026_12_18`). Engine has no Italian file.
