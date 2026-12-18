@@ -579,6 +579,12 @@ Phase A (read-only investigation) reported. Decisions so far:
 - **D2 — plan chart captions (approved):** `free_cash_flow` → "Free cash flow
   (FCFF / FCFE)"; `cumulative_fcf` → "Cumulative cash after financing" (Phase C:
   "… after financing and tax"). No new project-cash-flow chart for now.
-- Still open: D3 which tiers see "Income tax
+- **D3 — tax (decided, reverses the brief's "gains an Income tax paid line"):**
+  the affordability table stays **pre-tax**; no tax line (row 12 dropped). Tax
+  lives only in the Bankable financial statements. Labels say "(before tax)":
+  title "Affordability analysis (before tax)", row 16 "Net cash flow after
+  financing (before tax)", row 17 "Cumulative cash after financing (before
+  tax)" — final wording in Phase B. Phase C = (1) engine totals, (2) residual.
+- Still open: terminal value in affordability (asked), D4 which tiers see "Income tax
   paid" (statements tax is tier_2), D4 branch name (`session_20261218` vs existing
   `dashboard_2026_12_18` / `session_2026_12_18`). Engine has no Italian file.
