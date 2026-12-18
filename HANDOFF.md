@@ -714,3 +714,28 @@ Approved for Part 2 (on the `_18` branches, which equal main at engine `9a54b42`
 - Not doing: R7 — keep "Salary" labels. Italian engine table — later.
 - Moved to phase 10 (chapter review): R11 Assumptions/Conclusions chapters, R12 conventions
   (all 7 verified TRUE), R13 readiness dashboard. R16 plain-language description → phase 11.
+
+### Decision-log task — Part 2 done (2026-12-18)
+
+Pushed, NOT merged (main untouched: web `11f771b`, engine `9a54b42`):
+- Engine `session_2026_12_18` @ `ba40779`; model version `2026.12.18-decision-log`.
+- Web `dashboard_2026_12_18` @ `04f8d71`.
+
+Done: bugs 1–3, R1, R2, R3, R4, R5 (one verifier; DRAFT + failed checks in PDF,
+Excel banner and a deck slide), R6 (proposed wording, covenants "proposed
+targets / indicative, not lender terms"), R8 (current/quick/cash/OCF ratio
+include loan principal due in 12 months; ROCE kept on its old basis), R9
+(units-sold lever), R10 (simulated-runs wording, runs/method/seed/ranges note;
+phone fixed at 10,000 runs), R14 (max 20-year horizon, no silent shortening),
+R15 (export_history.plan_version / plan_fingerprint).
+Not done by decision: R7 (keep "Salary"), Italian engine table (later),
+R11–R13 → phase 10, R16 → phase 11.
+
+Tests: engine 1788 passed / 4 skipped; web 1126 passed / 20 skipped; PDF
+20 passed. Re-baseline in one commit each repo (engine `ba40779`, web `04f8d71`):
+only liquidity ratios changed (in plans with loans) plus the new lever and new
+outputs; NPV/IRR/payback/ROCE/statements unchanged in every sample (G2).
+
+Before deploy: run supabase/migrations/20261218120000_export_plan_version.sql
+(two nullable columns on export_history; exports still work without it).
+Repo-wide `eslint` has 15 old errors in files this work didn't touch (not in CI).
