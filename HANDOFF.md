@@ -588,6 +588,11 @@ Phase A (read-only investigation) reported. Decisions so far:
 - **D5 — terminal value (decided):** excluded from the affordability totals
   (net, cumulative, "cash at the end" card, Excel table 2 capex netting), **no memo
   line**. Stays in the project cash flow table, NPV and IRR.
+- **Phase B done (labels only, no number changes), pushed to dated branches:**
+  web `dashboard_2026_12_18` @ `64a6c0e` (29d2d67 EN, e698eb9 FR/IT/UK, 64a6c0e
+  plan legend + PDF samples); engine `session_2026_12_18` @ `17f19df` (4b9d371
+  translations + Excel labels together, 17f19df plan captions). Web 1,100 tests,
+  test:pdf 20; engine 1,727. Not merged to main. Phase C waits for written approval.
 - Still open: D4 which tiers see "Income tax
   paid" (statements tax is tier_2), D4 branch name (`session_20261218` vs existing
   `dashboard_2026_12_18` / `session_2026_12_18`). Engine has no Italian file.
