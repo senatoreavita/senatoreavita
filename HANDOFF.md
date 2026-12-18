@@ -621,3 +621,18 @@ Phase A (read-only investigation) reported. Decisions so far:
   NPV / IRR / Payback in all four languages; full "(pre-tax)" names stay in the
   catalog, the Project appraisal KPI cards and the hover tooltip. Web
   `dashboard_2026_12_18` `d9bde10`; checked by the user. Not merged to main.
+
+## Merged to main (2026-12-18)
+- web main = `d9bde10` (dashboard_2026_12_18), engine main = `8cd7299`
+  (session_2026_12_18): cash-flow renames, affordability analysis (pre-tax, no
+  terminal value), Excel CapEx from Capex sheet, short KPI card labels. CI green.
+- No new migration. Not deployed yet.
+
+## Funding gap task (2026-12-18) — Part 1 done, Part 2 approved
+User decisions: keep working on the _18 branches; overdraft interest = opening
+balance × rate; headline gap figures for every tier (statements stay Bankable);
+blank/0 limit = no overdraft, limit without rate = 0 % facility + flagged check;
+apply dividend_start_year; Equity IRR changes in engine and Excel.
+User note: two gaps exist by design — affordability (pre-tax, project view)
+and statements (after tax). This task removes the statements plug (automatic
+equity + unlimited free overdraft) and shows the statements gap instead.
