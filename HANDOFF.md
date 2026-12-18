@@ -676,3 +676,19 @@ Branches (not merged to main): engine `session_2026_12_18` @ `6427b2e`
 - Part 3 scope addition approved: a negative-equity check (years +
   amount, marks the plan Draft) shown next to the funding gap, with
   guidance to bring equity forward; also look at the "Y1 Profit €0" card.
+
+### Funding gap Part 3 (2026-12-18) — on the _18 branches, NOT merged
+
+- Engine `session_2026_12_18` `4d06739` + re-baseline `5dd09b4`: `funding_gap` headline adds
+  `negative_equity`, `overdraft_years_in_a_row`, `suggested_equity` (engine reruns the
+  statements to find equity that closes both the gap and the deficit). Verifier: negative
+  equity = critical (Draft); overdraft > 2 years in a row = warning. Facts for both.
+- Web `dashboard_2026_12_18` `9a65e71`: "Close the funding gap" step at the top of Funding
+  (Overview banner "Close the gap" leads there; banner also shows negative equity). Four
+  options, each with when the money arrives; confirm saves an ordinary funding entry or the
+  overdraft facility, plan recomputes, step shows what remains. No web arithmetic (T12 test
+  scans the component). EN/FR/IT/UK.
+- Not done: phone layout has no step yet (desktop only). W6 "not yet committed" mark is a
+  proposal only (default `committed: true` on Equity/Loan/Grant items, metadata, no compute
+  effect; step would save `false`) — awaiting decision.
+- "Y1 Profit €0" card = year-1 EBITDA (no operations in 2026); not a bug, relabel offered.
