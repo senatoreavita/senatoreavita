@@ -636,3 +636,35 @@ apply dividend_start_year; Equity IRR changes in engine and Excel.
 User note: two gaps exist by design — affordability (pre-tax, project view)
 and statements (after tax). This task removes the statements plug (automatic
 equity + unlimited free overdraft) and shows the statements gap instead.
+
+## Funding gap replaces the automatic plug — Part 2 done, awaiting approval (2026-12-18)
+
+Branches (not merged to main): engine `session_2026_12_18` @ `6427b2e`
+(`bf0bc87` change + one re-baseline commit), web `dashboard_2026_12_18` @
+`b72c2a3` (`c6f16df` labels/input/banner + PDF baseline commit).
+
+- No automatic equity, no unlimited interest-free overdraft. A shortfall
+  stays on its own line "Funding gap (not yet financed)" (balance-sheet
+  liability, cash-flow financing line). Equity may go negative.
+- Overdraft only with an entered limit; interest = opening balance x rate
+  (new input `overdraft_rate`; limit without rate = 0 % + flagged check).
+- Headline per plan (every tier): balance, change, peak, peak year, first
+  year, years with gap. Web banner, AI, narrative and verifier read only
+  this. Gap > 0 = verifier critical fail = DRAFT in PDF/deck; live DRAFT
+  banner on the Excel Summary.
+- Dividends from `dividend_start_year`, never more than cash in hand, never
+  in a gap/overdraft year.
+- Ratios: current/quick/cash/OCF ratio use AP + overdraft + gap; debt and
+  leverage ratios count overdraft + gap as debt; equity IRR/MOIC use
+  entered equity only, exit equity floored at 0.
+- `MODEL_VERSION` (core/engine/version.py) = 2026.12.18-funding-gap, sent
+  as `X-Model-Version` and in the DTO.
+- Café sample before/after: before 117,000 auto equity + 8,411 free
+  overdraft, equity 0; after funding gap 47,411 / 84,411 / 121,411
+  (2026–28), equity -39,000 / -78,000 / -117,000. NPV/IRR/payback unchanged.
+- Tests: engine 1,756 passed (full run + Summary golden fix); web vitest
+  1,113 passed, PDF checks 20 passed.
+- Saved plans affected: count with
+  `select count(*) from project_inputs where coalesce(inputs->'assumptions'->'financing'->>'overdraft_limit','') = '';`
+- Next: user approval → merge both `_18` to main → Part 3 (Close the
+  funding gap step).
