@@ -556,7 +556,7 @@ On `dashboard_2026_12_17` (web `63d0ca2`) and `session_2026_12_17` (engine `b550
 ## Slides view — decision (2026-12-17)
 
 User chose **option B**: a Slides view on the plan screen (next to Screen / Paper), drawn in the
-browser from the same deck description as Export PPT. Not started yet.
+browser from the same deck description as Export PPT. Not started yet — **build after phase 10** (user, 2026-12-18).
 - One layout source: the engine publishes the slide grid + fonts per style in its contract
   (like the gates); web and PPTX use identical measurements.
 - One content source: a cheap route returns the deck spec for the saved version (same gates,
