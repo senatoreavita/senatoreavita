@@ -691,4 +691,6 @@ Branches (not merged to main): engine `session_2026_12_18` @ `6427b2e`
 - Not done: phone layout has no step yet (desktop only). W6 "not yet committed" mark is a
   proposal only (default `committed: true` on Equity/Loan/Grant items, metadata, no compute
   effect; step would save `false`) — awaiting decision.
-- "Y1 Profit €0" card = year-1 EBITDA (no operations in 2026); not a bug, relabel offered.
+- "Y1 Profit" card relabelled "Y1 EBITDA" / "Year 1 EBITDA" (KPI card + Year 1 margin card,
+  EN/FR/IT/UK), web `11f771b`. Figures unchanged.
+- User decisions: phone layout for the step POSTPONED; W6 "not yet committed" mark NOT needed.
