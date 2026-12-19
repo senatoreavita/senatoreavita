@@ -739,3 +739,9 @@ outputs; NPV/IRR/payback/ROCE/statements unchanged in every sample (G2).
 Before deploy: run supabase/migrations/20261218120000_export_plan_version.sql
 (two nullable columns on export_history; exports still work without it).
 Repo-wide `eslint` has 15 old errors in files this work didn't touch (not in CI).
+- 2026-12-19 (local-test feedback, still on the `_18` branches, not merged):
+  Monte Carlo 1,000 / 10,000 run choice on desktop and phone (business plan
+  always 10,000; a 1,000-run save is re-run before a plan build); new "runs with
+  IRR > 0" card/tile; hurdle label names the discount rate. Default cases move
+  units sold (downside -15%, upside +10%); model `2026.12.19-units-sold`;
+  Excel downside/upside NPV recalculated = engine. Engine `676aaf4`, web `8e3e51a`.
