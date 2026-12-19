@@ -777,3 +777,30 @@ At the user's request, both main branches were fast-forwarded to the `_18` branc
 
 Not yet deployed. Before deploying, run in production Supabase:
 `20261218120000_export_plan_version.sql` and `20261219120000_export_project_name.sql`.
+
+## App review — Batch 1 (security & cost) done on _19 (2026-12-19)
+
+Branches (not merged; main unchanged: web `f0cba7a`, engine `6056b0f`):
+- web `dashboard_2026_12_19` @ `cf47f0c`
+- engine `session_2026_12_19` @ `3f8ab92`
+
+| Finding | Fix | Web | Engine |
+|---|---|---|---|
+| SEC-2 | Monte Carlo runs capped (1,000 / 10,000), max 100 correlations | `7177339` | `8607ed8` |
+| SEC-3 | Check with AI paid-only, 20,000-char cap, every call metered | `bde7eb7` | `e625fb9` |
+| SEC-1 | Draft preview PDF watermarked "PREVIEW" on every page | `c6666f5` | — |
+| SEC-4 | Saved model/simulation re-gated by the user's current tier | `cf47f0c` | — |
+| SEC-5 | Engine `/export` format `pdf` retired (410) | — | `3f8ab92` |
+
+Behaviour changes users will see: Draft loses "Check with AI"; the Draft
+Paper-view preview is watermarked; after a downgrade, saved statements and
+Monte Carlo are no longer shown.
+
+**Supabase migration to run before deploying web `_19`:**
+`supabase/migrations/20261219130000_server_only_plan_tables.sql` (drops the
+direct owner policies on plan_documents, plan_versions, project_simulations;
+RLS stays on, only the server reads them).
+
+Noted for Batch 5: `service/api.py::_invariant_guard` now unused; pre-existing
+lint error in web `src/lib/engineAuth.ts:45` (hook rule).
+Next: Batches 2–5 await user approval.
