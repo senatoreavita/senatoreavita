@@ -809,3 +809,28 @@ Next: Batches 2–5 await user approval.
   watermark `5ad0a18` and the samples at 1,000 Monte Carlo runs `8b82fc6`).
   Before deploying web: run `20261219130000_server_only_plan_tables.sql`.
   Batch 2 continues on the same `_19` branches (not merged).
+
+## App review — Batch 2 (correctness), 2026-12-19
+
+All eight items done on web `dashboard_2026_12_19` and engine `session_2026_12_19`.
+**Not merged to main** (waits for the user's request).
+
+- COR-1: "Lowest DSCR" on Plan at a glance and in the deck is the bank DSCR (`min_dscr_bank`);
+  project cash cover only when no bank DSCR exists. Factory sample: 1.48× (was −12.50×).
+- COR-2: EBITDA margin on glance/deck is the engine's final-year margin (`plan_figures`).
+- COR-9: NPV/IRR labelled pre-tax; IRR dropped from titles when flagged not unique.
+- COR-5: figures inside chapter text come only from the engine's `plan_figures`.
+- COR-7: uses of funds and funding mix from the engine's new `sources_uses` block;
+  investor equity no longer labelled "Own equity".
+- COR-4: loan badges (dashboard and glance) show the terms as entered (`loan_details[].terms`);
+  stepped rate shown as a range; Total shows the range of rates, not a blended rate.
+- COR-6: PDF, preview and deck refuse (503 `version_unavailable`) when the saved version
+  can't be read; live inputs used only when the versions table doesn't exist yet.
+- COR-10: margins, COGS, capex and profit before tax read from the engine
+  (new open `series.gross_margin` / `series.ebitda_margin`); CapEx tab total = engine total.
+
+Engine commits: `5fb6276` (plan_figures), `b0f6fce` (sources_uses, loan terms), `8d939f6` (margin series).
+Web commits: `a5e28a3`, `b67f889`, `89521e9`, `41de7f5`, `8dfbc3e`, `fa80d6f`, `0153f96`, `c7a7e22`.
+Tests: web 1,160 passed; PDF 21 passed (page images unchanged by COR-10); engine 183 related passed.
+Older saved plans built before 2026-12-19 lack the new blocks: rebuilding the plan
+(Update business plan) brings them in.
