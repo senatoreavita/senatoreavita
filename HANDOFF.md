@@ -767,3 +767,13 @@ Engine `session_2026_12_18`: `a771e3f` fixes two stale formula tests in
 the CI job "Excel = engine (recalculated workbooks)", which installs LibreOffice and
 `formulas` and fails if any recalculation test is skipped. Before this, GitHub
 skipped those 23 tests on every run. The job passed on GitHub; 105 tests pass locally.
+
+## Merged to main (2026-12-19)
+
+At the user's request, both main branches were fast-forwarded to the `_18` branches
+(CI green on both):
+- web `main` 11f771b → `f0cba7a`
+- engine `main` 9a54b42 → `6056b0f`
+
+Not yet deployed. Before deploying, run in production Supabase:
+`20261218120000_export_plan_version.sql` and `20261219120000_export_project_name.sql`.
