@@ -804,3 +804,8 @@ RLS stays on, only the server reads them).
 Noted for Batch 5: `service/api.py::_invariant_guard` now unused; pre-existing
 lint error in web `src/lib/engineAuth.ts:45` (hook rule).
 Next: Batches 2–5 await user approval.
+- 2026-12-19 ~16:00 UTC: **Batch 1 merged to main** after CI passed —
+  web main `f4eede0`, engine main `8b82fc6` (includes the PREVIEW logo
+  watermark `5ad0a18` and the samples at 1,000 Monte Carlo runs `8b82fc6`).
+  Before deploying web: run `20261219130000_server_only_plan_tables.sql`.
+  Batch 2 continues on the same `_19` branches (not merged).
