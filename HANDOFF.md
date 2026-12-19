@@ -745,3 +745,17 @@ Repo-wide `eslint` has 15 old errors in files this work didn't touch (not in CI)
   IRR > 0" card/tile; hurdle label names the discount rate. Default cases move
   units sold (downside -15%, upside +10%); model `2026.12.19-units-sold`;
   Excel downside/upside NPV recalculated = engine. Engine `676aaf4`, web `8e3e51a`.
+
+### My downloads: project name (2026-12-19)
+
+Web `dashboard_2026_12_18`, checked locally by the user:
+- `1e13710` My downloads gets a "Project" column (live project name, else "Project deleted", else "—").
+- `cfd296b` Excel export sends the database project id (it sent the local id, so Excel rows had no project).
+- `4451d35` each export row keeps `project_name` (owner-checked saved name, else the cleaned client name), so the name survives a project rename/delete.
+- `f0cba7a` the list still loads if the `project_name` column isn't migrated yet.
+
+Migrations to run in Supabase before deploying this branch (user has run both locally):
+- `20261218120000_export_plan_version.sql` (plan_version, plan_fingerprint)
+- `20261219120000_export_project_name.sql` (project_name)
+
+Still not merged to main; merge only on the user's request.
