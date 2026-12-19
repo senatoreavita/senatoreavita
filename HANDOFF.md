@@ -759,3 +759,11 @@ Migrations to run in Supabase before deploying this branch (user has run both lo
 - `20261219120000_export_project_name.sql` (project_name)
 
 Still not merged to main; merge only on the user's request.
+
+### Excel = engine checks now run in CI (2026-12-19)
+
+Engine `session_2026_12_18`: `a771e3f` fixes two stale formula tests in
+`tests/test_excel_statements.py` (the workbook was already right); `6056b0f` adds
+the CI job "Excel = engine (recalculated workbooks)", which installs LibreOffice and
+`formulas` and fails if any recalculation test is skipped. Before this, GitHub
+skipped those 23 tests on every run. The job passed on GitHub; 105 tests pass locally.
