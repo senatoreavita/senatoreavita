@@ -839,3 +839,23 @@ Older saved plans built before 2026-12-19 lack the new blocks: rebuilding the pl
   web `dashboard_2026_12_21`, engine `session_2026_12_21`.
   Deploy note: run migration `20261219130000_server_only_plan_tables.sql` before deploying web main;
   existing business plans need one "Update business plan" to pick up the new engine figures.
+
+## Batch 3 — translations (2026-12-21, on `_21`, not merged)
+
+- COR-11 (web `4faf582`): phone Monte Carlo lock text had no alias; added, plus a
+  test that every `tM('key')` resolves in all four languages.
+- COR-8 (engine `6204c94`, fix `8ed792c`): 53 Excel labels missing from the
+  engine tables (FR/UA workbooks showed English). Summary title got its own key.
+  Follow-up: three keys were shared by places with different English text
+  (staff total, Cashflow staff row, Cashflow capex total) and CI caught the
+  change; each now has its own key with its old English. Test added.
+- DEA-8 (web `e8f44c0`): 107 unused web message keys removed; test guards it.
+- COR-3 (web `8781a21`): the business-plan PDF, Plan at a glance, plan screen
+  exhibits and deck charts print fixed wording (chart/table labels, footnotes,
+  KPI names, cover, draft page, contents, "Table N", page footer, DRAFT/PREVIEW
+  marks) in FR/IT/UK. Module `src/features/plan/i18n/` (dictionaries keyed by
+  the English text, templates with `{x}`). English output unchanged (PDF images
+  identical). User names, amounts and edited titles pass through as written.
+- Known limits: AI/template prose is still written in English by the engine;
+  Italian is still missing from the engine's Excel tables; plan fonts have no
+  Cyrillic, so Ukrainian PDF text falls back to a system font.
