@@ -905,3 +905,8 @@ the new `headroom` field (422) and has no `/plan/montecarlo/file`.
   matrix; console clean on charts; Monte Carlo CSV (320 ms) and Excel (1.5 s) download via
   `/api/montecarlo/file` without re-running; second PDF download quicker. Excel model
   export (EFF-5) not yet checked by the user. Not merged.
+- 2026-12-21: user checked the Excel model export (EFF-5) — figures match the app,
+  balance check 0 in all scenarios. **Merged `_21` into main** on request (fast-forward,
+  CI green): web main `d9ffca7`→`d7ff575`, engine main `8ed792c`→`66dc989`.
+  Deploy order: **engine first** (`ComputeRequest` forbids unknown fields, so an old engine
+  rejects the web's new `headroom` field with 422), then web. The PDF service is unchanged.
