@@ -873,3 +873,26 @@ Deploy notes: run migration `20261219130000_server_only_plan_tables.sql` before 
 web deploy; existing plans need one "Update business plan" for the new engine figures.
 Next proposed (not yet approved): Batch 4 (EFF-1..10), dead code (DEA-1..7), Phase 10,
 Slides view, Phase 11. Open question: decimal comma in FR/UK percentages and ratios.
+
+## Batch 4 — speed and CI (2026-12-21)
+
+On `session_2026_12_21` (engine `66dc989`) and `dashboard_2026_12_21` (web `dcdc34b`).
+Not merged. Results are unchanged (hashes and snapshots equal); only speed changes.
+
+- EFF-1: `/plan/compute` takes `headroom` (default true). The dashboard sends false
+  except in Credit Risk; the sweep also stops early (42→1 ms funded, 54→35 ms factory).
+- EFF-2: scenario trials re-validate only the changed lists. Real gain ~7% of Monte
+  Carlo, not the review's 30–45% (its profile was inflated by the profiler).
+- EFF-3: new engine `POST /plan/montecarlo/file` + web `/api/montecarlo/file`; a
+  download formats the on-screen run. A run loaded from storage (no trials) re-runs.
+- EFF-4: plan page computes the live model only for a plan never built.
+- EFF-5: Excel font pass on existing cells only: ~23% faster, 9–11% smaller files.
+- EFF-6: CI skips duplicate PR runs, drops repeated steps, extended suite nightly,
+  pytest-xdist `-n auto` (8→3 min locally, coverage 91%).
+- EFF-7/8: no test writes into the repo root; formulas solve memoised.
+- EFF-9: web remembers the engine's draft verdict for an unchanged plan (10 min).
+- EFF-10 (translation catalog per route) NOT done: the in-place language switch
+  swaps the whole catalog, so splitting it needs a separate design. Deferred.
+
+**Deploy order matters:** deploy the engine BEFORE the web. The old engine rejects
+the new `headroom` field (422) and has no `/plan/montecarlo/file`.
