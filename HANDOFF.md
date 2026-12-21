@@ -910,3 +910,28 @@ the new `headroom` field (422) and has no `/plan/montecarlo/file`.
   CI green): web main `d9ffca7`→`d7ff575`, engine main `8ed792c`→`66dc989`.
   Deploy order: **engine first** (`ComputeRequest` forbids unknown fields, so an old engine
   rejects the web's new `headroom` field with 422), then web. The PDF service is unchanged.
+
+### Dead-code clean-up (2026-12-21), on the `_21` branches, not merged
+
+Web `dashboard_2026_12_21`: DEA-5 `10919a7` (one Monte Carlo default, 10,000),
+DEA-7 `d8bf307` (pagedjs/playwright out, server-only declared), DEA-6 `888ef6f`
+(unused exports; phone-only ones kept while the phone layout is postponed).
+
+Engine `session_2026_12_21`:
+- DEA-4 `d7df23c`, `22ea5b9`: unused functions/imports; engine code ruff is now a
+  blocking CI step.
+- DEA-2 `bde6bc8`: Supabase/Resend clients and test packages out of the runtime
+  image; tests use `requirements-dev.txt`.
+- DEA-1 `c89f3d6`: the retired ReportLab PDF (`core/exports/pdf`, `core/exports/design`)
+  is deleted; `formatting.py` and `metrics.py` now live in `core/report`. reportlab and
+  the DejaVu font package are out of the image. `/plan/export` no longer accepts the
+  PDF-only fields `variant`, `founder`, `mc_config` (the web never sent them).
+- DEA-3 `8e1dc07`: app_orchestrator, validators, the AI step reviewer (+prompts),
+  ai/tools, inputs_catalog, conversation/history and the demo switch removed; the
+  API-key provider is `core/ai/keys.py`; `plan_hash` moved to `tests/_plan_hash.py`.
+  `core.report.contract` kept (scripts/export_contract.py uses it).
+- CI fix: DEA-2 broke the "Excel = engine" job's install (unhashed `formulas` next to
+  the hashed lock); `formulas` now installs in its own step.
+- Tests: 1630 passed, 1 skipped.
+
+Deploy note: the engine must still go before the web (the `headroom` field).
