@@ -834,3 +834,8 @@ Web commits: `a5e28a3`, `b67f889`, `89521e9`, `41de7f5`, `8dfbc3e`, `fa80d6f`, `
 Tests: web 1,160 passed; PDF 21 passed (page images unchanged by COR-10); engine 183 related passed.
 Older saved plans built before 2026-12-19 lack the new blocks: rebuilding the plan
 (Update business plan) brings them in.
+- 2026-12-21: at the user's request, `_19` merged into main (fast-forward, CI green):
+  web main = `c7a7e22`, engine main = `8d939f6`. New working branches cut from main:
+  web `dashboard_2026_12_21`, engine `session_2026_12_21`.
+  Deploy note: run migration `20261219130000_server_only_plan_tables.sql` before deploying web main;
+  existing business plans need one "Update business plan" to pick up the new engine figures.
