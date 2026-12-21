@@ -862,3 +862,14 @@ Older saved plans built before 2026-12-19 lack the new blocks: rebuilding the pl
 - Also (web `a26858f`): the Settings language picker did nothing on the plan
   screen (no LocaleSwitchProvider on the plan route); fixed. User tested the
   French PDF locally on 2026-12-21: passed.
+- 2026-12-21: Ukrainian PDF gaps fixed (web `d9ffca7`): loan line, `€ '000` → `тис. €`,
+  chart words (TOTAL, Mean, MC labels), "(continued)", run count without a seed,
+  rank-correlations note; long translated table headers now wrap.
+
+### `_21` merged into main (2026-12-21)
+
+Fast-forward, CI green on both. Web main = `d9ffca7`; engine main = `8ed792c`.
+Deploy notes: run migration `20261219130000_server_only_plan_tables.sql` before the
+web deploy; existing plans need one "Update business plan" for the new engine figures.
+Next proposed (not yet approved): Batch 4 (EFF-1..10), dead code (DEA-1..7), Phase 10,
+Slides view, Phase 11. Open question: decimal comma in FR/UK percentages and ratios.
