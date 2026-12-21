@@ -859,3 +859,6 @@ Older saved plans built before 2026-12-19 lack the new blocks: rebuilding the pl
 - Known limits: AI/template prose is still written in English by the engine;
   Italian is still missing from the engine's Excel tables; plan fonts have no
   Cyrillic, so Ukrainian PDF text falls back to a system font.
+- Also (web `a26858f`): the Settings language picker did nothing on the plan
+  screen (no LocaleSwitchProvider on the plan route); fixed. User tested the
+  French PDF locally on 2026-12-21: passed.
