@@ -935,3 +935,8 @@ Engine `session_2026_12_21`:
 - Tests: 1630 passed, 1 skipped.
 
 Deploy note: the engine must still go before the web (the `headroom` field).
+- 2026-12-21: web `f54dede` adds the Paper view "Preparing preview…" status card
+  (stage messages, all Paper view text in en/fr/it/uk), checked by the user.
+- 2026-12-21: **`_21` merged into main** at the user's request (fast-forward, CI green):
+  engine main = `63cb68a`, web main = `f54dede`. Not deployed yet; when deploying,
+  the engine goes first (the web's `headroom` field).
