@@ -940,3 +940,47 @@ Deploy note: the engine must still go before the web (the `headroom` field).
 - 2026-12-21: **`_21` merged into main** at the user's request (fast-forward, CI green):
   engine main = `63cb68a`, web main = `f54dede`. Not deployed yet; when deploying,
   the engine goes first (the web's `headroom` field).
+
+## Phase 10 — chapter rework: brief for a new session (2026-12-21)
+
+**Status:** not started. The user wants to **brainstorm first**, before any code.
+Both mains are current (engine `63cb68a`, web `f54dede`). Work goes on new dated branches
+`session_YYYY_MM_DD` / `dashboard_YYYY_MM_DD` from main; merge only when the user asks.
+
+**Source documents (the user has them; attach in the new session):**
+`StartUPlan_Proposal_Summary_Chapters_Prose` (17 Dec; section 2 = Phase 10) and
+`StartUPlan_PDF_Roadmap_2026_12_17` (main roadmap, phases 1–11).
+
+**Proposal (from that document):** regroup today's 12 spreadsheet-shaped chapters into 10
+reader-shaped ones (SBA plan structure):
+1 Executive Summary (with Plan at a glance) · 2 Company & Management · 3 Products & Services (new,
+founder input) · 4 Market & Competition · 5 Marketing & Sales (new, founder input) · 6 Operations
+(capex, operating costs, staff as sections) · 7 Funding Request & Use of Funds · 8 Financial
+Projections (revenue, margins, three statements) · 9 Returns & Valuation · 10 Risk & Sensitivity ·
+Appendix (detailed tables). All existing charts/tables are kept and move. Users can still reorder or
+hide chapters. Founder chapters with no input are left out, never invented.
+
+**Decisions already taken by the user (2026-12-18):**
+- Founders type the new chapters' input in **two new sections of the dashboard's Business
+  profile** (next to Company, Market, Competition), not on the plan screen.
+- **Products & Services is in every tier.** User's words: "it decomposes the revenue into
+  quantities and prices" (so it should draw on the engine's per-product units/price data, not
+  only founder text). Marketing & Sales tier: not decided.
+- **Saved plans:** user said "I just need to review and recheck the chapters myself"; confirm in
+  the brainstorm (earlier proposal: keep old chapters until "Update business plan").
+
+**Also moved into Phase 10 (decision log, 2026-12-18):**
+- R11: Assumptions and Conclusions chapters.
+- R12: the 7 "conventions" sentences (e.g. project cash flow is pre-tax, pre-financing); all 7
+  verified TRUE; each should get a test tying it to the engine behaviour.
+- R13: readiness dashboard (unticked box per missing input under the right heading; no score).
+- R16 (plain-language description) → Phase 11, not 10.
+
+**Constraints to remember:**
+- Chapter list and gates are owned by the engine (`core/report/chapters.py`, plan gates);
+  the web reads them from the engine contract. Locked chapters get no text.
+- No financial arithmetic in the web; every number from the engine.
+- PDF quality tests (`npm run test:pdf`, 3 samples × 5 styles) and the deck (Export PPT, built
+  from the same saved plan) must follow the new structure.
+- Engine translations: en/fr/uk (Italian later); web: en/fr/it/uk.
+- After Phase 10: Slides view (option B), then Phase 11 (prose writing).
