@@ -896,3 +896,12 @@ Not merged. Results are unchanged (hashes and snapshots equal); only speed chang
 
 **Deploy order matters:** deploy the engine BEFORE the web. The old engine rejects
 the new `headroom` field (422) and has no `/plan/montecarlo/file`.
+- 2026-12-21 Batch 4 follow-ups on web `dashboard_2026_12_21`:
+  - `2813a30` watchlist compute (`useProjectsKpis.ts`) also sends `headroom: false`.
+  - `d7ff575` Safari: no `calc()` in SVG `<rect>` attributes (CapexSection, ProjectionChart);
+    the calc values moved to `style`.
+- Local check by the user in Safari (2026-12-21): passed — compute sends `headroom:false`
+  off Credit Risk (409 ms vs 890 ms, smaller answer); Headroom page still computes the
+  matrix; console clean on charts; Monte Carlo CSV (320 ms) and Excel (1.5 s) download via
+  `/api/montecarlo/file` without re-running; second PDF download quicker. Excel model
+  export (EFF-5) not yet checked by the user. Not merged.
