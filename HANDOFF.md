@@ -1,6 +1,6 @@
 # Context handoff: StartUPlan business-plan rendering
 
-_Last updated 2026-12-15._
+_Last updated 2026-12-23 (21:16 UTC). Latest state: see "Phase 10 — built, merged and deployed" at the end._
 
 ## Branch state
 
@@ -984,3 +984,61 @@ hide chapters. Founder chapters with no input are left out, never invented.
   from the same saved plan) must follow the new structure.
 - Engine translations: en/fr/uk (Italian later); web: en/fr/it/uk.
 - After Phase 10: Slides view (option B), then Phase 11 (prose writing).
+
+## Phase 10 — built, merged and deployed (2026-12-23)
+
+**Status:** done and live. The brief above is superseded by this section and by the design note.
+
+**Documents (in this repo, `docs/phase10/`):**
+- `StartUPlan_Phase10_Chapter_Rework_Design_Note_v2_2026_12_23.pdf`: the approved design
+  (18 chapters + annexes, layout and content decisions P1–P23).
+- `StartUPlan_Pipeline_and_Advisor_Spec_v2.2.pdf`: the next phase (writing pipeline + advisor).
+
+**What is live** (deployed 2026-12-23, Cloud Run `startuplan-prod`, `europe-west1`):
+
+| Service | Image | Notes |
+|---|---|---|
+| engine `startuplan-engine` | `engine:d5e6187` (revision `00062-w8z`) | engine main `d5e61877` |
+| PDF `startuplan-pdf` | `pdf:9e25b48b` (revision `00006-8c7`) | shares the print code with the web |
+| web `startuplan-web` | `web:c3ef76bf` | web main `c3ef76bfb` |
+
+Supabase: the SEC-4 migration `20261219130000_server_only_plan_tables.sql` (6 `drop policy`
+lines) was run in the SQL Editor on 2026-12-23, after the web deploy. Checked live: plans load,
+save and export.
+
+**Built (branches `_22` then `_23`, all merged to main by fast-forward at the user's request):**
+- **18 chapters** in the approved order (appraisal, affordability and risk before the
+  statements; Risk Assessment = ch. 14 with inputs and correlations inside), then **8 annexes**.
+- **Point 22 (user's log): built.** Key Assumptions (ch. 9: key inputs + the 7 modelling
+  conventions) and Conclusions (ch. 18). The earlier log line "reported done" is now true.
+- Products & Services (7 products + Other; full list in the annex), Marketing & Sales with
+  sector-specific questions (utility sectors: U1 and U2 only), founder sections filled from app
+  data first, "[To be provided]" otherwise. Break-even moved to Revenue & Profitability (Bankable).
+- Important notice page (wording N1–N4 approved), model version shown as "No. 3 · 19 December 2026".
+- **Plan languages:** one text catalog `data/plan_text/{en,fr,it,uk}.json` in the engine;
+  paragraphs, founder lines, draft reasons and **figures** follow the plan language
+  (fr "25 420 843 €", "62,6 %"). Guard tests fail on any English left in a fr/it/uk plan.
+- **Dashboard (desktop) numbers** follow the app language; the **phone stays English** (user's
+  decision).
+- **Annexes** read "Annex I: Name" … "Annex VIII: Glossary" (Roman numerals) in the sidebar,
+  the PDF contents, annex headings and running headers (fr "Annexe I : …").
+- French thousands print as a normal no-break space in the PDF (the thin one was invisible).
+
+**Differences from the design note** (decided after it was written):
+- Annexes are numbered **I–VIII**, not lettered A–H.
+- Ch. 17 (Debt Service Capacity) shows DSCR, covenants and CFADS; **LLCR and PLCR are deferred**
+  (see below), so the note's "DSCR, LLCR, PLCR" for ch. 17 does not apply yet.
+
+**Deferred (user's decisions, 2026-12-23):**
+- **LLCR, PLCR, equity IRR, MOIC:** not computed. They stay in the engine and as labelled,
+  empty rows in the Excel (Ratios and Coverage sheets), to be added later. Proposed method for
+  LLCR/PLCR when it comes: discount CFADS at the year-by-year weighted loan rate
+  (each loan's rate × opening balance + drawdown), built as live Excel formulas.
+- **AI translation check** (runs only when the catalog changes, report only) and a
+  **native-speaker review** of the fr/it/uk wording.
+- Small gaps: the Monte Carlo trial count and case banner use the browser's number style.
+
+**Known, not urgent:** web lint has one pre-existing error in `src/lib/engineAuth.ts`
+(`useIdToken` hook rule). Live plan "Furtniture Factory 2" has a typo in its company name (user data).
+
+**Next:** the writing pipeline and advisor (Spec v2.2), after any Slides-view decision.
