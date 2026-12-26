@@ -1090,3 +1090,38 @@ locally; then pipeline step 1 (fact packs + claim facts, placeholder writers, nu
     stronger-model rewrite below the minimum, then standard wording. Models chosen by the golden set.
   - S5: failed paragraph → note in the editor with the reason and Try again; PDF reads normally.
   - S6: cache (fingerprint + text) with the saved plan in the web database; engine stateless.
+
+### Step 1 progress, merge to main, roadmap v3.1 (2026-12-26 evening)
+
+**Merged to main 26 Dec** after CI (fast-forward, both repos): engine `startuplan-core`
+`c7f89d39`, web `StartUPlan_Web` `9afbab8b6`. **Not deployed**: live is still engine `d5e6187`,
+PDF service `9e25b48b`, web `c3ef76bf`. Deploy order: engine, PDF service, web; no Supabase change.
+
+What main now has, beyond Phase 10:
+- Tier names Basic · Plus · Pro · Partner written once (contract v8 `tier_names`, `{tier_0}`…`{tier_3}`).
+- Pipeline step 1 parts 1.1–1.7: engine-decided claims, fact packs and briefs, slot validator
+  (one retry, then standard wording), AI writer with `{{fact:id}}` placeholders, routing table,
+  AI quality score with one stronger-model rewrite, founder-text checks, editor note + Try again,
+  "Write all chapters with AI".
+- Every chapter has text (user request): the 8 table chapters open with a commentary on their
+  tables (approved recipes, standard wording en/fr/it/uk, same checks); each annex has a fixed
+  introduction. The AI writes 15 chapters.
+- Improve works on every chapter with text and pays for that chapter only; AI chapters written in
+  parallel; web waits up to 120 s.
+- Scenario text, chart, risk register, PDF, deck and dashboard all use the project's own
+  Downside / Upside settings (`project_inputs.scenario_config`); before, the plan's chart used
+  the engine defaults.
+- Conclusions: "The payback period is 4 years."; scenario sentences "a change of X from the base case".
+
+Checked on the user's factory PDF after "Update business plan": chart and text both −€29.8M
+downside NPV, risk register −217.1%, 8 annex introductions. Note: "Write all" / Improve do not
+add annex introductions or rebuild charts; "Update business plan" does.
+
+Documents: `docs/roadmap/StartUPlan_Roadmap_v3.1_2026_12_26.pdf` (master task list, main plan and
+sub-plans), `docs/phase10/StartUPlan_Pipeline_Step1_Design_Note_v3_2026_12_26.pdf` (status per part,
+task sequence), `docs/phase10/StartUPlan_Pipeline_and_Advisor_Spec_v2.4.pdf` (section 11b).
+
+**Next, in order:** deploy · 1.8 cache (small Supabase change) · 1.9 golden set with real AI
+(needs an OpenAI key) · 1.10 close-out (glossary check, schema output, prompt caching,
+native-speaker read) · step 2 (critic, reviser, ledger, Draft/Bankable verdict) · Slides view ·
+decide A3–A5 · Advisor (steps 3–4) · decide B1–B3 · trust features, solver (steps 5–6).
