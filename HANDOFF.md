@@ -1042,3 +1042,38 @@ save and export.
 (`useIdToken` hook rule). Live plan "Furtniture Factory 2" has a typo in its company name (user data).
 
 **Next:** the writing pipeline and advisor (Spec v2.2), after any Slides-view decision.
+
+## Tier rename and pipeline decisions (2026-12-26, `_26` branches)
+
+**Tier display names** are now **Basic · Plus · Pro · Partner** (tier_0..tier_3), the same in
+every language. They are written once, in the shared contract
+`entitlements.contract.json` **v8** (`tier_names`), byte-identical in both repos. Text never
+spells a tier name out: web messages and engine catalog text use `{tier_0}`…`{tier_3}`,
+filled in at load (web `composeMessages`, engine `fill_tier_names`). Internal ids
+(tier_0..3, draft/plan/bankable/advisor, Stripe price settings, `profiles.plan`) are unchanged.
+Guard tests in both repos fail on a spelled-out tier name.
+
+- Branches: engine `session_2026_12_26` @ `1aeb2b4b`, web `dashboard_2026_12_26` @ `a609eee80`
+  (pushed). Main has only the first rename commit (engine `bb66c092`, web `69a099f11`);
+  the placeholder commits are not merged yet. **Not deployed** — the live app still shows
+  Draft / Plan / Bankable / Advisor. Deploy can wait (no runtime contract-version check);
+  rename the Stripe products and website only when it goes live.
+
+**Pipeline decisions (Spec v2.2), made by the user 2026-12-26:**
+
+| # | Decision |
+|---|---|
+| A1 | Advisor's agent loop runs in the **engine**; the web keeps auth, tier limits, wallet, confirmations and conversation storage. |
+| A2 | Derived figures (growth rates, weakest year, "covenants hold") come from a tested **engine report-layer** module; the AI never computes them. |
+| A6 | **Pipeline first** (steps 1–2), then the Advisor. |
+| B4 | Critic reads as **three personas**: credit analyst, risk officer, investor. |
+| B5 | Verdict **"Bankable"** = all automatic checks pass **and** no open **serious** critic objection after the one revision round; otherwise **"Draft"** with a plain-word list. Minor objections go on the list, not blocking. |
+| B5b | The verdict judges **document quality only**; weak numbers (e.g. DSCR below target) are shown and flagged, never a credit decision. |
+| Words | "Draft / Bankable" now mean only the plan's verdict (tiers renamed so they don't clash). |
+| C1/F1 | P(DSCR < target) and P(cash < 0) in Monte Carlo: **later**, with the other F-features. |
+
+Still open, not blocking step 1: A3 (benchmarks), A4/A5 (what the Advisor may build, export,
+edit), B1–B3 (sentence sources, lender questions, QR verify page) — decide at steps 3–5.
+
+**Next:** merge the `_26` placeholder commits when CI passes and the user has checked
+locally; then pipeline step 1 (fact packs + claim facts, placeholder writers, number check).
