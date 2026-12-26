@@ -1077,3 +1077,16 @@ edit), B1–B3 (sentence sources, lender questions, QR verify page) — decide a
 
 **Next:** merge the `_26` placeholder commits when CI passes and the user has checked
 locally; then pipeline step 1 (fact packs + claim facts, placeholder writers, number check).
+
+### Step 1 decisions and Slides-view order (2026-12-26)
+
+- **Slides view** comes after pipeline step 2 (it then shows the pipeline's slide titles).
+- **Step 1 design note v2** (`docs/phase10/StartUPlan_Pipeline_Step1_Design_Note_v2_2026_12_26.pdf`), 10–12 days:
+  - S1: AI writes the 7 engine chapters with `{{fact:id}}` / `{{claim:id}}` placeholders, plus
+    founder chapters improved in language only (founder figures unchanged, nothing new; checked in code).
+  - S2: only on request (Improve per chapter, "Write all chapters with AI"); Plus and up.
+  - S3: only the plan's language, once; en/fr/it/uk supported from the start.
+  - S4: no model choice for the founder; code checks + automatic AI quality score per chapter,
+    stronger-model rewrite below the minimum, then standard wording. Models chosen by the golden set.
+  - S5: failed paragraph → note in the editor with the reason and Try again; PDF reads normally.
+  - S6: cache (fingerprint + text) with the saved plan in the web database; engine stateless.
