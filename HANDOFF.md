@@ -1190,3 +1190,47 @@ Decisions D1–D9:
 - D8 Keep / Undo for AI fixes.
 - D9 coverage: request and use of funds, team, market evidence, competition, risks with
   mitigation, sensitivity. Collateral: suggestion only. Repayment: today's verifier.
+
+## Pipeline step 2 — built, and the decisions of 2026-12-27 evening
+
+Built on the `_27` branches (engine pushed up to `7accc5af`; web `dashboard_2026_12_27` local only):
+2.1 chapter reviewer issues, 2.2 code checks (coverage, repetition, ledger), 2.3 lender readers +
+one targeted fix, 2.4 verdict + checklist (editor panel, PDF draft page, Keep/Undo, Dismiss,
+Reply), 2.5 planted-mistake test (`scripts/planted_review.py`).
+
+Decisions (user, 2026-12-27), changing D3 where they differ:
+- **Readers on every tier.** Basic gets 2 readers (risk officer, investor), Plus and up 3 (adds the
+  credit analyst), all on the same strong model (gpt-4o): Basic's output must look right, since
+  the way on is an upgrade to download.
+- **Basic's verdict reads "Potentially bankable"** where paid tiers read "Bankable", with an
+  "Upgrade for the bank review" link (opens the existing upgrade dialog; no new buttons).
+- **Plans never read by the AI readers** (no "Write all chapters with AI"): unchanged from today,
+  the PDF says Draft only if the number checks fail.
+- **Basic: 50,000 free AI tokens, once per account**, granted on the first AI write (keyed per
+  account, so never twice). Spendable only on writing the plan, never on other AI features, and
+  never tokens left from an old paid plan. When used up: "upgrade".
+- **Token meter stays off for now** (`AI_METERING_ENABLED` is not set in production). With it off,
+  Basic gets "upgrade" instead of free AI. Switching the token wallet on is its own task: check the
+  wallet tables, the provisional prices, the wallet display (`_WALLET_UI=false`) and token packs.
+- A whole-plan write with the review reserves 20,000 tokens (the old 4,000 under-charged it);
+  the unused part is refunded.
+- **Weak numbers never block:** a weakness the plan states openly (covenant targets missed, a
+  funding gap, a negative downside case) with no plan for it is shown under "About the numbers"
+  as the question a lender will ask. Readers mark these themselves; code routes them.
+- **Promises always serious:** "risk-free", "guaranteed returns" and the like, found by a code check
+  in all four languages (collateral wording is not a promise).
+
+Step 2.5 results (real AI, 3 samples x 4 languages, Plus/Pro readers, run on the user's Mac):
+
+| Run | Caught | False alarms (12 clean plans) | Note |
+|---|---|---|---|
+| 1 | 79% | 37 | one wrong figure id dropped whole points |
+| 4 | 94% | 2 | $0.09 per plan, read clean and planted |
+
+Still weak: an invented claim in the founder's own text (9/12, misses in Italian and Ukrainian).
+About 3 non-blocking questions about the numbers per plan.
+
+**Next:** native-speaker read of the readers' wording (`reasons_fr/it/uk.md` from the run), then
+push the web branch, merge and deploy. Deploy needs the Supabase migration
+`20261227120000_plan_ai_review.sql` (adds `plan_documents.ai_review`). Later: 2.4b model registry,
+switching on the token wallet.
