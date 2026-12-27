@@ -1168,3 +1168,25 @@ calls; Conclusions risk line "DSCR −6.58× in 2026" should say it is the ramp 
 **Next:** pipeline step 2 (three lender critics, one revision round, claim ledger, Draft /
 Bankable verdict with the founder checklist, planted-error tests), then the Slides view.
 Roadmap: `docs/roadmap/StartUPlan_Roadmap_v3.2_2026_12_27.pdf`.
+
+## Pipeline step 2 — design note v3 approved (2026-12-27)
+
+Note: `docs/phase10/StartUPlan_Pipeline_Step2_Design_Note_v3_2026_12_27.pdf`. Flow: write → chapter
+reviewer per chapter (replaces the S4 judge; typed issues; one immediate rewrite for serious
+wording issues) → code checks on the whole plan (verifier, consistency ledger, lender coverage,
+repetition) → three lender personas (whole-plan issues only) → one targeted fix → verdict and a
+three-group checklist (fixed automatically / needs your input / about the numbers). 6–7 days.
+
+Decisions D1–D9:
+- D1 serious = contradicts figures, unsupported claim, chapters disagree, coverage point missing.
+- D2 runs automatically after "Write all chapters with AI"; no new buttons.
+- D3 AI writing + chapter reviewer on every tier for the chapters it sees (Basic: 12 chapters, from
+  the 50,000-token free allowance; replaces S2). Lender read, coverage, verdict: Plus and up.
+  Locked chapters: no AI, no tokens, no hints.
+- D4 verdict and checklist in editor and PDF. D5 ledger internal.
+- D6 minor issues dismissable; serious close only after a change and a passing review; founder reply.
+- D7 model registry by role, admission by golden-set test, verified prices; existing cost-weighted
+  tokens. First test: reviewer gpt-4o-mini, personas gpt-4o vs a Claude model.
+- D8 Keep / Undo for AI fixes.
+- D9 coverage: request and use of funds, team, market evidence, competition, risks with
+  mitigation, sensitivity. Collateral: suggestion only. Repayment: today's verifier.
