@@ -1125,3 +1125,46 @@ task sequence), `docs/phase10/StartUPlan_Pipeline_and_Advisor_Spec_v2.4.pdf` (se
 (needs an OpenAI key) · 1.10 close-out (glossary check, schema output, prompt caching,
 native-speaker read) · step 2 (critic, reviser, ledger, Draft/Bankable verdict) · Slides view ·
 decide A3–A5 · Advisor (steps 3–4) · decide B1–B3 · trust features, solver (steps 5–6).
+
+## Pipeline step 1 — done, merged and live (2026-12-26 / 27)
+
+**Live** (27 Dec): engine `startuplan-core` `d028315`, PDF service and web `StartUPlan_Web` `3a20c2a1`.
+main = live in both repos. New branches for the next work: `session_2026_12_27`,
+`dashboard_2026_12_27` (from main, pushed).
+
+Supabase migration `20261226120000_plan_ai_cache.sql` (adds `plan_documents.ai_cache` and
+`ai_notes`): given to the user to run; **not yet confirmed**. Without it the plan still works, but
+the AI cache and the editor notes are not saved. Check: `select column_name from
+information_schema.columns where table_name='plan_documents' and column_name in ('ai_cache','ai_notes');`
+
+What step 1 added after 1.1–1.7 (see the previous section):
+- 1.8 cache: an unchanged chapter is reused with today's figures (fingerprint = facts, briefs,
+  prompts, glossary); kept with the saved plan in the web database; editor notes survive a reload.
+- 1.9 golden set (`scripts/golden_set.py`, run on the user's Mac with `OPENAI_API_KEY`):
+  3 plans × 4 languages × 15 chapters. Final run 27 Dec: 180/180 AI text, quality 4.90 / 5,
+  0 figures not from the plan, $0.0057 per plan, slowest plan 9.4 s. Routing: gpt-4o-mini writes
+  and judges, gpt-4o rewrites. Every new model in any role must pass the golden set first.
+- 1.10 close-out: below break-even wording; glossary per language (fr VAN/TRI, it VAN/TIR,
+  uk ЧПВ/ВНД, also in the Ukrainian app and plan labels); strict answer shape for writer and
+  judge; prompt caching assessed (prompts under OpenAI's 1,024-token minimum, not worth padding);
+  `review_<lang>.md` files per golden run for a native-speaker read (the read itself is open).
+- Live fixes 26–27 Dec, from the user's live PDF: a claim marker used as a word (". indicates")
+  and a unit written twice ("8.43× times") are rejected; the writer is told when a count is one.
+  In the 26 Dec golden output 14 of 468 paragraphs had repeated the unit.
+
+Incidents and lessons:
+- The engine's OpenAI key (Secret Manager `OPENAI_API_KEY`) had **expired**; every AI call
+  failed with 401 and chapters silently kept the standard wording. Renewed 26 Dec (secret
+  version 3, engine revision `00064`). Nothing in the app warned: an admin alert when AI calls
+  fail is a sensible follow-up.
+- GitHub Actions stopped 27 Dec ("recent account payments have failed or your spending limit
+  needs to be increased"); fixed by the user in billing, CI rerun green.
+- Paper view "The PDF took too long to build" right after an engine deploy: cold start; Retry works.
+
+Open, not blocking: native-speaker read (fr/it/uk review files); admin warning for failing AI
+calls; Conclusions risk line "DSCR −6.58× in 2026" should say it is the ramp year; live check of
+"1 ramp year" on the factory plan after "Write all chapters with AI".
+
+**Next:** pipeline step 2 (three lender critics, one revision round, claim ledger, Draft /
+Bankable verdict with the founder checklist, planted-error tests), then the Slides view.
+Roadmap: `docs/roadmap/StartUPlan_Roadmap_v3.2_2026_12_27.pdf`.
