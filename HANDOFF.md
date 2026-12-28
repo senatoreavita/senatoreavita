@@ -1234,3 +1234,44 @@ About 3 non-blocking questions about the numbers per plan.
 push the web branch, merge and deploy. Deploy needs the Supabase migration
 `20261227120000_plan_ai_review.sql` (adds `plan_documents.ai_review`). Later: 2.4b model registry,
 switching on the token wallet.
+
+## Pipeline step 2 — finished on the `_27` branches (2026-12-28), not merged
+
+State: engine `session_2026_12_27` at `430e3ef4`, web `dashboard_2026_12_27` at `114501f6f`, both
+pushed, CI passed. Main is still engine `80d3bf2d`, web `659a49b3` (deployed this morning with the
+verdict, checklist and PDF draft page). The user does not want to merge yet.
+
+**Model registry (step 2.4b)** — `data/ai/models.json` in the engine is the one place that says
+which model does which job, its verified prices (2026-12-28) and the test it passed.
+`scripts/admit_model.py` admits a model only after it passes: golden set at least 95% AI text,
+quality 4.5, no figure not from the plan; bank readers at least 90% caught and at most 2 false
+alarms per plan. Choices (user's test runs on 28 Dec):
+- Writer: **Claude Haiku 5.5** (97.8% AI text, quality 4.54, $0.013 per plan).
+- Chapter reviewer: **gpt-4o-mini** stays (Haiku 5.5 failed: 76% AI text, quality 3.74).
+- Stronger rewriter: **gpt-4o** stays (Sonnet 5.6 was not better).
+- Bank readers: **Claude Sonnet 5.6** (100% caught, 0.25 false alarms per plan, about 19 s;
+  GPT-5.4 passed too, 98%, but slower). One retry when an answer does not fit the format.
+- A full write with the review costs about $0.11–0.13; "Write all chapters with AI" reserves
+  40,000 tokens ($0.20). The tests cost more than a user's plan (12 plans x 2 x 3 readers).
+- Each job uses its own provider's key; the engine reads both keys from its settings (.env too).
+  Both keys are now required: OpenAI (reviewer, rewriter) and Anthropic (writer, readers).
+
+**Wording fixes** that removed the readers' false alarms: covenant targets missed, funding gap,
+debt service not covered in the ramp years, no funding sources, sensitivity without Monte Carlo,
+risk mitigations shown in the register. Briefs version 6. The test plans' founder text in
+`planted_review.py` is invented and labelled so.
+
+**Web:**
+- Founder text (company, management, market, competition, marketing…) is written **only in the
+  Business profile**. In the plan it is read-only, with "Edit it in Business profile → <tab>",
+  which opens exactly that tab. Text typed earlier in the plan is not copied automatically: the
+  update warning asks the founder to copy it into the profile first.
+- **Back to the plan: ⌥B / Alt+B on Windows, ⌘B on Mac**, returns to the same place in Edit mode.
+- A link for a plan not in the list opens nothing.
+
+**Before deploying:** top up OpenAI credits (they ran out during the GPT-5.5 tests); check the
+Anthropic key and `AI_PROVIDER` on Cloud Run; deploy engine, PDF service and web; make one plan.
+
+**Later:** switching on the token wallet; "click a number to see its source"; the funded sample's
+odd leverage (-0.63x) and gearing wording; syncing the web samples and PDF baselines with the
+engine's.
