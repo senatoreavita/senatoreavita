@@ -1275,3 +1275,29 @@ Anthropic key and `AI_PROVIDER` on Cloud Run; deploy engine, PDF service and web
 **Later:** switching on the token wallet; "click a number to see its source"; the funded sample's
 odd leverage (-0.63x) and gearing wording; syncing the web samples and PDF baselines with the
 engine's.
+
+## Review list design note v2 — decisions of 2026-12-28
+
+Note: `docs/phase10/StartUPlan_Review_List_Design_Note_v2_2026_12_28.pdf` (no code yet, about
+6 days). Goal: the founder sees only what they can act on, once, with a link to where to answer,
+and an answer stays across every rewrite. Example list: "Needs your input" from 13 to 4 points.
+
+Found in the code: the "only what matters" filter lets through chapter-reviewer remarks filed as
+"needs your input"; no merging of duplicates; the automatic fix takes only serious points; a
+point's identity includes the AI's wording, so dismissals and replies are lost after a new
+review (web `aiReview.server.ts` carries over identical ids only); a reply is not printed.
+
+Changes: R1 hide chapter-reviewer remarks, merge duplicates · R2 the AI also fixes minor
+contradictions in its own text · R3 a link on every point to where to answer · R4 "Notes for the
+lender": one field per chapter in the Business profile, printed in that chapter, never rewritten,
+read by the next review · R5 stable identity (paragraph, kind, coverage point or figures),
+"Resolved by your change" · R6 serious first, chapter order, "2 of 4 done", "Show more".
+Build order: R1 → R5 → R2, then R4 → R3 → R6, then translations, tests, one planted-mistake run.
+
+Decisions (user, 2026-12-28, all as recommended):
+- Q1 chapter-reviewer remarks never reach the founder (they only steer the AI).
+- Q2 a reply is saved into that chapter's Notes for the lender, so it is printed in the plan.
+- Q3 one general Notes for the lender field per chapter (specific fields maybe later).
+- Q4 paragraphs built from the figures stay editable as today (replaced on rewrite, with the
+  warning); Notes for the lender is the safe place for lasting information.
+- Q5 at most 5 minor points per group, then "Show more".
