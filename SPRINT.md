@@ -44,7 +44,7 @@ make the three AI parts (form filling, writing, supervision) production-grade.
 - [ ] **H1 · operations (≈2 d)** D1 alerts on AI failures + daily key check · D2 test the token meter, daily cap per user · D5 `AI_DISABLED_JOBS` off switch · B1 editor line when the AI was unavailable
 - [ ] **H2 · form filling (≈3 d)** A1 extract/interpret models in `models.json` · A3 structured outputs from `inputs.catalog.json` · A4 source of every value (quoted words, "please confirm") · A5 magnitude checks as questions · A6 text protection · A7 rate limit across instances
 - [ ] **H3 · one registry and audit (≈1½ d)** B2 every AI job in the registry, unused paths removed · B4 model + prompt version stored per paragraph · C2 reader protection + planted `instruction_in_text`
-- [ ] **H4 · evaluation (≈2 d)** A2 extraction test set (20 + 8 holdout) · D4 holdout plans + release gate · C3 stability gate · B3 Claude-only test · C3 Batch API for the golden-set, planted and extraction test scripts (about half the test cost; from the 29 Dec cost note)
+- [ ] **H4 · evaluation (≈2 d)** A2 extraction test set (20 + 8 holdout) · D4 holdout plans + release gate · C3 stability gate · B3 Claude-only test · cost-note C3: Batch API for the golden-set, planted and extraction test scripts (about half the test cost; from the 29 Dec cost note)
 - [ ] **H5 · before public launch (≈1 d)** D3 privacy text, provider terms, data minimisation
 - [ ] **Later** B5 speed after a week of real use · C4 monthly dismissed-points report
 - [ ] **Wording list** Conclusions names the downside case · summary "first year with revenue" · "The business name is …" opening · "tested against these figures" · spaces before full stops after figures
