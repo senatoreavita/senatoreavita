@@ -1,6 +1,6 @@
 # Sprint — apps code-complete ✓ · now DEPLOY
 
-**Updated:** 29 Dec 2026 · 20:01 UTC
+**Updated:** 29 Dec 2026 · 21:11 UTC
 **Now (wk 8 · 23–27 Nov · deploy):** both apps are **code-complete** — web + engine
 API, the **Export Center** (Excel · PDF · PPT · how-to-read guide) and the **Project
 Assistant** are all built. **Streamlit is fully removed from the engine** (FastAPI-only;
@@ -47,7 +47,7 @@ Sequence (v2, section 5): H0 → H1 → H2 → H3 → H4 → wording list → H6
 - [ ] **H3 · one registry and audit (≈1½ d)** B2 every AI job in the registry, unused paths removed · B4 model + prompt version stored per paragraph · C2 reader protection + planted `instruction_in_text`
 - [ ] **H4 · evaluation (≈2 d)** A2 extraction test set (20 + 8 holdout) · F4 holdout plans + release gate · C3 stability gate · B3 Claude-only test · cost-note C3: Batch API for the golden-set, planted and extraction test scripts (about half the test cost; from the 29 Dec cost note)
 - [ ] **H6 · Advisor = Phase 13 (10–13 d)** Spec v2.4 steps 3–4, tasks 3.0–4.3, built after H1–H4; rules E1–E8 apply (AI never computes a figure; proposes, founder applies with Undo; same checks as form filling; links into the app; record per answer and change; protection, no investment/tax/legal advice; own test set in the release gate; metered with a daily cap)
-- [ ] **H5 · before public launch (≈1 d)** F3 privacy text, provider terms, data minimisation (names the Advisor too)
+- [ ] **H5 · before public launch (≈1 d)** F3 privacy text, provider terms, data minimisation (names the Advisor too); invoices for token packs (first set business name, address, VAT number and numbering in Stripe → Settings → Billing → Invoices, then turn on invoice creation for pack checkouts; the purchase history then links each invoice) together with VAT (STRIPE_TAX_ENABLED)
 - [ ] **Later** B5 speed after a week of real use · C4 monthly dismissed-points report
 - [ ] **Wording list** Conclusions names the downside case · summary "first year with revenue" · "The business name is …" opening · "tested against these figures" · spaces before full stops after figures
 
