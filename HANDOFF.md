@@ -1314,3 +1314,24 @@ Design note: `docs/phase10/StartUPlan_Review_Cost_and_Basic_Verdict_Design_Note_
 - **Paid tiers:** the cash check always counts — a funding gap keeps the plan at Draft (changes B5 for the cash test only). K2: the return check is a warning, never blocks Bankable. Both checks shown as one information line.
 - **Cost savings (K3):** build now C1 no new review when the plan's fingerprint is unchanged, C2 one cached copy of the plan for the readers (Claude prompt caching is not used today), C3 Batch API for the golden and planted test scripts. Then test C4 (one reader call with three viewpoints) with the planted-mistake test; C5 (Haiku for two readers) and C6 (shorter answers) after. A change goes live only if the planted test still catches 52/52 with no more false alarms.
 - Expected: Basic write ≈ $0.014; Plus first write ≈ $0.09 (≈ $0.05 if C4 passes); repeat write with no change ≈ $0.015. Estimate about 4 days.
+
+## 29 Dec 2026 — built, merged and deployed; then the AI production-grade review
+
+**Built on the `_27` branches, merged to main and deployed 29 Dec** (engine `0813607`, pdf and web `99f3baa6`):
+- Numbers check and verdicts: Basic "Potentially bankable" / "Not viable" from code only; paid tiers: a funding gap blocks Bankable, a low return is a warning.
+- C1 no new review when nothing changed (fingerprint); C4 one combined bank-reader call (credit analyst, risk officer, investor), switched on.
+- Planted test 29 Dec 18:34: 52/52 caught, 0 false alarms, $0.071 per plan, slowest 26 s.
+- Decision 29 Dec: an unsupported claim in the founder's own text is **minor**, shown as the evidence a lender will ask for (the readers cannot tell a true claim from a false one). Founder answers in Notes for the lender.
+- Wording: summary always names every funding source, the bank DSCR "in the years of operation", the funding gap and a caution sentence (covenants missed, downside); sensitivity says where cover falls short; Conclusions DSCR "over the years of operation"; "years" after year counts.
+- Web: "Write all chapters with AI" also refreshes Conclusions and the annex introductions.
+
+**Production incident 29 Dec 19:21:** the Anthropic key in Cloud Run was invalid (401); plans fell back to the standard wording with no alert. Fixed by a new secret version + `gcloud run services update … --update-secrets=ANTHROPIC_API_KEY=ANTHROPIC_API_KEY:latest`. OpenAI key also re-saved (versions 4 and 5 are the same key). Cloud Run reads a secret when a revision starts, not when a version is added.
+
+**Models on main** (`data/ai/models.json`): writer Claude Haiku 5.5, chapter reviewer gpt-4o-mini, stronger rewriter gpt-4o, bank reader Claude Sonnet 5.6 (combined). Form filling (`/extract`, `/guided/next`) is **outside** the registry: `AI_PROVIDER` picks gpt-4o-mini or Claude Haiku 4.5, fixed in `core/ai/plan_extractor.py` and `core/ai/guided_interpreter.py`.
+
+**AI production-grade review** — `docs/hardening/StartUPlan_AI_Production_Grade_Review_v1_2026_12_29.pdf`. Findings A1–A7 (form filling), B1–B5 (writing), C1–C4 (supervision), D1–D5 (across all). Plan H0–H5, about 9–10 working days; tasks in `SPRINT.md` (29 Dec section). Open decisions:
+- Q1 founder confirms AI-filled figures once before the first build (recommended yes);
+- Q2 when to switch the token meter on (after the H1 test, before public launch);
+- Q3 daily cap per user (10 "Write all" a day, more for the top tier);
+- Q4 Claude-only if the holdout scores match (recommended yes);
+- Q5 release bar on the holdout set (≥95% caught, ≤1 false alarm, quality ≥4.5, ≥95% extracted figures right, 0 invented, stable verdicts).
