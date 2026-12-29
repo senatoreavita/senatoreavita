@@ -1335,3 +1335,5 @@ Design note: `docs/phase10/StartUPlan_Review_Cost_and_Basic_Verdict_Design_Note_
 - Q3 daily cap per user (10 "Write all" a day, more for the top tier);
 - Q4 Claude-only if the holdout scores match (recommended yes);
 - Q5 release bar on the holdout set (≥95% caught, ≤1 false alarm, quality ≥4.5, ≥95% extracted figures right, 0 invented, stable verdicts).
+
+**Review v2 (29 Dec):** `docs/hardening/StartUPlan_AI_Production_Grade_Review_v2_2026_12_29.pdf` replaces v1. It adds part E, the Advisor, and renames the cross-cutting findings D1–D5 to F1–F5. The Advisor is phase H6 = the existing Phase 13 (Spec v2.4 steps 3–4, tasks 3.0–4.3, 10–13 days); rules E1–E8 are requirements on its tasks (E1 → 3.2/3.3/4.1, E2 → 4.2, E3 → 3.1/4.2, E4 → 3.3, E5 → 4.2 audit log, E6 → 3.2, E7 → release gate, E8 → 3.2). New decision Q6: the Advisor proposes changes the founder applies (with Undo), never changes anything on its own (part of task 3.0). Sequence (section 5): H0 → H1 → H2 → H3 → H4 → wording list → H6 → H5 before public launch → later.
