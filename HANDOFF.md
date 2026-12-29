@@ -1301,3 +1301,16 @@ Decisions (user, 2026-12-28, all as recommended):
 - Q4 paragraphs built from the figures stay editable as today (replaced on rewrite, with the
   warning); Notes for the lender is the safe place for lasting information.
 - Q5 at most 5 minor points per group, then "Show more".
+
+## Review cost and the Basic verdict — decisions of 2026-12-28/29 (not built)
+
+Design note: `docs/phase10/StartUPlan_Review_Cost_and_Basic_Verdict_Design_Note_v2_2026_12_29.pdf`.
+
+- Cost today per full "Write all" (Plus and up): writing ≈ $0.014, bank review (3 Sonnet 5.6 readers) ≈ $0.09–0.10, fix < $0.005; total ≈ $0.11. Basic (2 readers) ≈ $0.075.
+- **Basic: no bank readers.** Its verdict comes from a code-only numbers check:
+  - Cash check: cumulative cash flow, including the money raised and after interest and loan repayments, positive in every year (ramp-up years included). Fails → "Funding gap identified: the project is not viable."
+  - Return check: project IRR ≥ cost of debt (the loans' weighted average interest rate, used as the hurdle rate; below it is negative leverage). Fails → "Return below the cost of debt: the project is not viable." K1: a plan with no loan compares the IRR with the plan's discount rate.
+  - Both pass → "Potentially bankable" (based on the plan's own figures, not a bank's decision). Upgrade line: "Upgrade to Plus for the financial statements and ratios review and the bank review." All in en/fr/it/uk.
+- **Paid tiers:** the cash check always counts — a funding gap keeps the plan at Draft (changes B5 for the cash test only). K2: the return check is a warning, never blocks Bankable. Both checks shown as one information line.
+- **Cost savings (K3):** build now C1 no new review when the plan's fingerprint is unchanged, C2 one cached copy of the plan for the readers (Claude prompt caching is not used today), C3 Batch API for the golden and planted test scripts. Then test C4 (one reader call with three viewpoints) with the planted-mistake test; C5 (Haiku for two readers) and C6 (shorter answers) after. A change goes live only if the planted test still catches 52/52 with no more false alarms.
+- Expected: Basic write ≈ $0.014; Plus first write ≈ $0.09 (≈ $0.05 if C4 passes); repeat write with no change ≈ $0.015. Estimate about 4 days.
