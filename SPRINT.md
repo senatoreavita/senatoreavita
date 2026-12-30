@@ -1,6 +1,6 @@
 # Sprint — apps code-complete ✓ · now DEPLOY
 
-**Updated:** 30 Dec 2026 · 18:29 UTC
+**Updated:** 30 Dec 2026 · 19:14 UTC
 **Now (wk 8 · 23–27 Nov · deploy):** both apps are **code-complete** — web + engine
 API, the **Export Center** (Excel · PDF · PPT · how-to-read guide) and the **Project
 Assistant** are all built. **Streamlit is fully removed from the engine** (FastAPI-only;
@@ -33,7 +33,7 @@ Item numbers (#) map to the original task list.
 
 ---
 
-## 29 Dec — AI production hardening (H0 ✓ · H1 ✓ on `_30` branches · H2 next)
+## 29 Dec — AI production hardening (H0 ✓ · H1 ✓ · H2 ✓ on `_30` branches · H3 next)
 
 Review: `docs/hardening/StartUPlan_AI_Production_Grade_Review_v2_2026_12_29.pdf` (v2 adds the Advisor and the task sequence).
 Pipeline steps 1–2, the review list, the Basic verdict and the cost work (C1, C4)
@@ -46,7 +46,12 @@ Sequence (v2, section 5): H0 → H1 → H2 → H3 → H4 → wording list → H6
   - Engine: every AI call names its job; `AI_DISABLED_JOBS` (list or `all`) stops jobs without a deploy · 3 failures in 10 min email `OPS_ALERT_EMAIL` via Resend (max one per 30 min; `ai_failure` log line) · `POST /ops/key-check` (service token) · reason `ai_unavailable` in the editor note
   - Web: daily cap `AI_DAILY_TOKEN_CAP` (default 300,000 per user per UTC day, 0 = off; only with the meter on) → 429 `daily_limit`, message in 4 languages
   - At deploy: set `OPS_ALERT_EMAIL` (and `OPS_ALERT_FROM` if `startuplan.ai` is not verified in Resend) · Cloud Scheduler job for `/ops/key-check` once a day · test the alert with a wrong key in a test environment
-- [ ] **H2 · form filling (≈3 d · design note `docs/hardening/StartUPlan_H2_Form_Filling_Design_Note_v1_2026_12_30.pdf`; decided 30 Dec: at most 3 questions, simple size ranges, "estimate" marks in the form plus one review-list line)** A1 extract/interpret models in `models.json` · A3 structured outputs from `inputs.catalog.json` · A4 source of every value (quoted words, "please confirm") · A5 magnitude checks as questions · A6 text protection · A7 rate limit across instances
+- [x] **H2 · form filling** ✓ 30 Dec, pushed on `_30` branches (engine `8f8d3c32`, web `36e2cf0af`), not merged or deployed (≈3 d · design note `docs/hardening/StartUPlan_H2_Form_Filling_Design_Note_v1_2026_12_30.pdf`; decided 30 Dec: at most 3 questions, simple size ranges, "estimate" marks in the form plus one review-list line)** A1 extract/interpret models in `models.json` · A3 structured outputs from `inputs.catalog.json` · A4 source of every value (quoted words, "please confirm") · A5 magnitude checks as questions · A6 text protection · A7 rate limit across instances
+  - Built: engine `core/ai/form_fill.py` — the answer's shape comes from the catalog; every number carries the founder's quoted words, checked in code; month/week → year in code, per-day and unclear periods asked; size `range` per field in `inputs.catalog.json` (scaled by currency) turns implausible values into questions; at most 3 questions by money effect, the rest estimates; text sent as data between tags, instructions ignored and reported. `extract`/`interpret` jobs in `models.json` (gpt-4o-mini, provisional until H4). `/extract` returns `sources`, `summary`, `instructions_ignored`.
+  - Web: review panel summary line ("We filled N values: X from your text, Y sector estimates. Z need your answer."), "You wrote: …" under each question, ignored-instructions note; "Estimate" marks next to row names (Revenue, Cost of sales, Costs, Team) and tax/discount rates, gone once the row is changed or the question answered; shared per-minute AI limit across instances (`overMinuteBudget`). 4 languages, tests (engine 1928+, web 1367).
+  - Web catalog copy re-synced with the engine (horizon max 20, overdraft rate had drifted).
+  - Supabase done 30 Dec: `project_inputs.ai_estimates` column added; nightly `cleanup-minute-usage` cron (job 3, 03:17 UTC) active.
+  - Review-list line: covered by the existing code check for key values still at app defaults.
 - [ ] **H3 · one registry and audit (≈1½ d)** B2 every AI job in the registry, unused paths removed · B4 model + prompt version stored per paragraph · C2 reader protection + planted `instruction_in_text`
 - [ ] **H4 · evaluation (≈2 d)** A2 extraction test set (20 + 8 holdout) · F4 holdout plans + release gate · C3 stability gate · B3 Claude-only test · cost-note C3: Batch API for the golden-set, planted and extraction test scripts (about half the test cost; from the 29 Dec cost note)
 - [ ] **H6 · Advisor = Phase 13 (10–13 d)** Spec v2.4 steps 3–4, tasks 3.0–4.3, built after H1–H4; rules E1–E8 apply (AI never computes a figure; proposes, founder applies with Undo; same checks as form filling; links into the app; record per answer and change; protection, no investment/tax/legal advice; own test set in the release gate; metered with a daily cap)
