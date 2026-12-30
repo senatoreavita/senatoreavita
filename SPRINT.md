@@ -1,6 +1,6 @@
 # Sprint — apps code-complete ✓ · now DEPLOY
 
-**Updated:** 30 Dec 2026 · 19:14 UTC
+**Updated:** 30 Dec 2026 · 19:42 UTC
 **Now (wk 8 · 23–27 Nov · deploy):** both apps are **code-complete** — web + engine
 API, the **Export Center** (Excel · PDF · PPT · how-to-read guide) and the **Project
 Assistant** are all built. **Streamlit is fully removed from the engine** (FastAPI-only;
@@ -33,7 +33,7 @@ Item numbers (#) map to the original task list.
 
 ---
 
-## 29 Dec — AI production hardening (H0 ✓ · H1 ✓ · H2 ✓ on `_30` branches · H3 next)
+## 29 Dec — AI production hardening (H0 ✓ · H1 ✓ · H2 ✓ · H3 ✓ on `_30` branches · H4 next)
 
 Review: `docs/hardening/StartUPlan_AI_Production_Grade_Review_v2_2026_12_29.pdf` (v2 adds the Advisor and the task sequence).
 Pipeline steps 1–2, the review list, the Basic verdict and the cost work (C1, C4)
@@ -52,7 +52,12 @@ Sequence (v2, section 5): H0 → H1 → H2 → H3 → H4 → wording list → H6
   - Web catalog copy re-synced with the engine (horizon max 20, overdraft rate had drifted).
   - Supabase done 30 Dec: `project_inputs.ai_estimates` column added; nightly `cleanup-minute-usage` cron (job 3, 03:17 UTC) active.
   - Review-list line: covered by the existing code check for key values still at app defaults.
-- [ ] **H3 · one registry and audit (≈1½ d)** B2 every AI job in the registry, unused paths removed · B4 model + prompt version stored per paragraph · C2 reader protection + planted `instruction_in_text`
+- [x] **H3 · one registry and audit** ✓ 30 Dec, pushed on `_30` branches (engine `d9012dd6`, web `0533289e2`), not merged or deployed (≈1½ d)** B2 every AI job in the registry, unused paths removed · B4 model + prompt version stored per paragraph · C2 reader protection + planted `instruction_in_text`
+  - B2: every AI job in `data/ai/models.json` (added polish, review, assistant, assistant_strong — provisional until H4); old extraction path and unused risk-register writer removed; guard test fails on a model named in code or an AI call without a registry job.
+  - B4 (general step record, user's choice 30 Dec, reusable by the H6 Advisor): `core/ai/trace.py` — one step per AI call (job, provider, model, instructions version, tokens, time, outcome; fingerprints, no texts), grouped by run, named by chapter/paragraph; each AI chapter keeps who wrote it in its cache entry; stored in Supabase `ai_steps` (server-only, 180-day cleanup).
+  - C2: readers and chapter reviewer get the plan as data between tags; code check flags text addressed to an AI reviewer as serious (4 languages); planted mistake `instruction_in_text` added — rerun `scripts/planted_review.py` locally.
+  - Supabase done 30 Dec: `ai_steps` table and nightly `cleanup-ai-steps` cron (job 4, 03:27 UTC).
+  - Agentic logic (30 Dec): plan writing and review stay a workflow (fixed steps, checkable, known cost); the Advisor (H6) is the agent, built on this registry, step record and protection.
 - [ ] **H4 · evaluation (≈2 d)** A2 extraction test set (20 + 8 holdout) · F4 holdout plans + release gate · C3 stability gate · B3 Claude-only test · cost-note C3: Batch API for the golden-set, planted and extraction test scripts (about half the test cost; from the 29 Dec cost note)
 - [ ] **H6 · Advisor = Phase 13 (10–13 d)** Spec v2.4 steps 3–4, tasks 3.0–4.3, built after H1–H4; rules E1–E8 apply (AI never computes a figure; proposes, founder applies with Undo; same checks as form filling; links into the app; record per answer and change; protection, no investment/tax/legal advice; own test set in the release gate; metered with a daily cap)
 - [x] **Token wallet + VAT (30 Dec · web `9ed120ba`, merged to main, not deployed)** confirm step credits packs · payment in its own tab with a small done page · purchase history (date and time, paid incl. VAT, tokens) · stale-reservation sweep every 15 min (pg_cron) · Partner one-time 365 days (no renewals) · VAT on top: Stripe customer per payment, amount paid and VAT stored per pack (`token_grants.paid_cents/tax_cents/currency`), preview at Irish 23% for all EU buyers until OSS (`NEXT_PUBLIC_VAT_OSS`) · Stripe sandbox: registration "Ireland – Small Seller", prices exclusive
