@@ -1,6 +1,6 @@
 # Sprint — apps code-complete ✓ · now DEPLOY
 
-**Updated:** 30 Dec 2026 · 19:42 UTC
+**Updated:** 30 Dec 2026 · 21:26 UTC
 **Now (wk 8 · 23–27 Nov · deploy):** both apps are **code-complete** — web + engine
 API, the **Export Center** (Excel · PDF · PPT · how-to-read guide) and the **Project
 Assistant** are all built. **Streamlit is fully removed from the engine** (FastAPI-only;
@@ -33,7 +33,7 @@ Item numbers (#) map to the original task list.
 
 ---
 
-## 29 Dec — AI production hardening (H0 ✓ · H1 ✓ · H2 ✓ · H3 ✓ on `_30` branches · H4 next)
+## 29 Dec — AI production hardening (H0 ✓ · H1 ✓ · H2 ✓ · H3 ✓ · H4 ✓ on `_30` branches · wording list next)
 
 Review: `docs/hardening/StartUPlan_AI_Production_Grade_Review_v2_2026_12_29.pdf` (v2 adds the Advisor and the task sequence).
 Pipeline steps 1–2, the review list, the Basic verdict and the cost work (C1, C4)
@@ -58,7 +58,12 @@ Sequence (v2, section 5): H0 → H1 → H2 → H3 → H4 → wording list → H6
   - C2: readers and chapter reviewer get the plan as data between tags; code check flags text addressed to an AI reviewer as serious (4 languages); planted mistake `instruction_in_text` added — rerun `scripts/planted_review.py` locally.
   - Supabase done 30 Dec: `ai_steps` table and nightly `cleanup-ai-steps` cron (job 4, 03:27 UTC).
   - Agentic logic (30 Dec): plan writing and review stay a workflow (fixed steps, checkable, known cost); the Advisor (H6) is the agent, built on this registry, step record and protection.
-- [ ] **H4 · evaluation (≈2 d)** A2 extraction test set (20 + 8 holdout) · F4 holdout plans + release gate · C3 stability gate · B3 Claude-only test · cost-note C3: Batch API for the golden-set, planted and extraction test scripts (about half the test cost; from the 29 Dec cost note)
+- [x] **H4 · evaluation** ✓ 30 Dec, engine pushed on `session_2026_12_30` (`4458407d` … `ecb830eb`), not merged or deployed. A2 extraction test set · F4 holdout plans + release gate · C3 stability gate · B3 Claude-only test · cost-note C3 Batch API
+  - Test set `data/eval/extraction_cases.json`: invented, labelled TEST DATA, en/fr/it/uk (uk in UAH). 28 dev cases + 8 held back; the first 8 held-back cases were moved to dev after they were seen, and the 8 now held back were seen once too (run of 30 Dec 20:46), so the release check needs a fresh held-back set.
+  - `scripts/extraction_eval.py`: values read right, doubts asked, invented, instructions followed/noticed, amounts entered twice, plus precision / recall / F1 per field (all and money fields) and a 95% range. `scripts/release_gate.py` (forms, writing on held-back plans winery/agency/guesthouse, readers, stability; `--batch`, `--claude-only`). `scripts/admit_model.py --job extract`.
+  - Extract admission rule: values ≥ 90% and the low end of the 95% range ≥ 90%, doubts ≥ 80%, 0 invented, 0 followed, 0 entered twice. gpt-4o-mini still provisional: last live dev run (28 cases) 98.6% values / 96.9% doubts / 1 entered twice (fixed since); last fair held-back run 97.8% / 50% / 1 (code gaps fixed since; rescored 100% / 90% / 0).
+  - Form-filling fixes from the real runs: period only when written (else asked; pay with no period is a year only when a month is implausible); fortnight/quarter asked; the model's own arithmetic re-read from its quote; team pay → one person's; amounts entered twice removed (pay in opex, cost or purchase as a product, split purchases, customer growth as price growth); unnamed rows named from their quote; "How many?" when a price is per item and no count was read; more instruction phrasings caught.
+  - Known model slips the founder's review must catch: a blank field now and then (e.g. daily pickers' pay, a quantity).
 - [ ] **H6 · Advisor = Phase 13 (10–13 d)** Spec v2.4 steps 3–4, tasks 3.0–4.3, built after H1–H4; rules E1–E8 apply (AI never computes a figure; proposes, founder applies with Undo; same checks as form filling; links into the app; record per answer and change; protection, no investment/tax/legal advice; own test set in the release gate; metered with a daily cap)
 - [x] **Token wallet + VAT (30 Dec · web `9ed120ba`, merged to main, not deployed)** confirm step credits packs · payment in its own tab with a small done page · purchase history (date and time, paid incl. VAT, tokens) · stale-reservation sweep every 15 min (pg_cron) · Partner one-time 365 days (no renewals) · VAT on top: Stripe customer per payment, amount paid and VAT stored per pack (`token_grants.paid_cents/tax_cents/currency`), preview at Irish 23% for all EU buyers until OSS (`NEXT_PUBLIC_VAT_OSS`) · Stripe sandbox: registration "Ireland – Small Seller", prices exclusive
   - Before go-live: same registration and exclusive prices in **live** Stripe · real pack + Partner price ids in Cloud Run · `_WALLET_UI=true`, then `AI_METERING_ENABLED=true`, `STRIPE_TAX_ENABLED=true` · avoid 5 Jan (Supabase maintenance)
