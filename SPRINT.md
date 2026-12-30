@@ -1,6 +1,6 @@
 # Sprint — apps code-complete ✓ · now DEPLOY
 
-**Updated:** 29 Dec 2026 · 21:11 UTC
+**Updated:** 30 Dec 2026 · 18:29 UTC
 **Now (wk 8 · 23–27 Nov · deploy):** both apps are **code-complete** — web + engine
 API, the **Export Center** (Excel · PDF · PPT · how-to-read guide) and the **Project
 Assistant** are all built. **Streamlit is fully removed from the engine** (FastAPI-only;
@@ -33,7 +33,7 @@ Item numbers (#) map to the original task list.
 
 ---
 
-## 29 Dec — AI production hardening (planned · not started)
+## 29 Dec — AI production hardening (H0 ✓ · H1 ✓ on `_30` branches · H2 next)
 
 Review: `docs/hardening/StartUPlan_AI_Production_Grade_Review_v2_2026_12_29.pdf` (v2 adds the Advisor and the task sequence).
 Pipeline steps 1–2, the review list, the Basic verdict and the cost work (C1, C4)
@@ -41,13 +41,18 @@ are merged and deployed (engine `0813607`, web/pdf `99f3baa6`, 29 Dec). These it
 make the four AI parts (form filling, writing, supervision, Advisor) production-grade.
 Sequence (v2, section 5): H0 → H1 → H2 → H3 → H4 → wording list → H6 Advisor → H5 before public launch → later.
 
-- [ ] **H0 (you, today)** spending limits + alerts in the Anthropic and OpenAI consoles
-- [ ] **H1 · operations (≈2 d)** F1 alerts on AI failures + daily key check · F2 test the token meter, daily cap per user · F5 `AI_DISABLED_JOBS` off switch · B1 editor line when the AI was unavailable
+- [x] **H0 (you, 30 Dec)** spending limits + alerts in the Anthropic and OpenAI consoles · old secret versions disabled (OPENAI 1–4, ANTHROPIC 1–2; both services read `latest`) · old keys removed in both consoles
+- [x] **H1 · operations (30 Dec · engine `44cc594f`, web `56bec72c` on the `_30` branches, CI green, not merged/deployed)** F1 alerts on AI failures + daily key check · F2 test the token meter, daily cap per user · F5 `AI_DISABLED_JOBS` off switch · B1 editor line when the AI was unavailable
+  - Engine: every AI call names its job; `AI_DISABLED_JOBS` (list or `all`) stops jobs without a deploy · 3 failures in 10 min email `OPS_ALERT_EMAIL` via Resend (max one per 30 min; `ai_failure` log line) · `POST /ops/key-check` (service token) · reason `ai_unavailable` in the editor note
+  - Web: daily cap `AI_DAILY_TOKEN_CAP` (default 300,000 per user per UTC day, 0 = off; only with the meter on) → 429 `daily_limit`, message in 4 languages
+  - At deploy: set `OPS_ALERT_EMAIL` (and `OPS_ALERT_FROM` if `startuplan.ai` is not verified in Resend) · Cloud Scheduler job for `/ops/key-check` once a day · test the alert with a wrong key in a test environment
 - [ ] **H2 · form filling (≈3 d)** A1 extract/interpret models in `models.json` · A3 structured outputs from `inputs.catalog.json` · A4 source of every value (quoted words, "please confirm") · A5 magnitude checks as questions · A6 text protection · A7 rate limit across instances
 - [ ] **H3 · one registry and audit (≈1½ d)** B2 every AI job in the registry, unused paths removed · B4 model + prompt version stored per paragraph · C2 reader protection + planted `instruction_in_text`
 - [ ] **H4 · evaluation (≈2 d)** A2 extraction test set (20 + 8 holdout) · F4 holdout plans + release gate · C3 stability gate · B3 Claude-only test · cost-note C3: Batch API for the golden-set, planted and extraction test scripts (about half the test cost; from the 29 Dec cost note)
 - [ ] **H6 · Advisor = Phase 13 (10–13 d)** Spec v2.4 steps 3–4, tasks 3.0–4.3, built after H1–H4; rules E1–E8 apply (AI never computes a figure; proposes, founder applies with Undo; same checks as form filling; links into the app; record per answer and change; protection, no investment/tax/legal advice; own test set in the release gate; metered with a daily cap)
-- [ ] **H5 · before public launch (≈1 d)** F3 privacy text, provider terms, data minimisation (names the Advisor too); invoices for token packs (first set business name, address, VAT number and numbering in Stripe → Settings → Billing → Invoices, then turn on invoice creation for pack checkouts; the purchase history then links each invoice) together with VAT (STRIPE_TAX_ENABLED)
+- [x] **Token wallet + VAT (30 Dec · web `9ed120ba`, merged to main, not deployed)** confirm step credits packs · payment in its own tab with a small done page · purchase history (date and time, paid incl. VAT, tokens) · stale-reservation sweep every 15 min (pg_cron) · Partner one-time 365 days (no renewals) · VAT on top: Stripe customer per payment, amount paid and VAT stored per pack (`token_grants.paid_cents/tax_cents/currency`), preview at Irish 23% for all EU buyers until OSS (`NEXT_PUBLIC_VAT_OSS`) · Stripe sandbox: registration "Ireland – Small Seller", prices exclusive
+  - Before go-live: same registration and exclusive prices in **live** Stripe · real pack + Partner price ids in Cloud Run · `_WALLET_UI=true`, then `AI_METERING_ENABLED=true`, `STRIPE_TAX_ENABLED=true` · avoid 5 Jan (Supabase maintenance)
+- [ ] **H5 · before public launch (≈1 d)** F3 privacy text, provider terms, data minimisation (names the Advisor too); invoices for token packs (first set business name, address, VAT number and numbering in Stripe → Settings → Billing → Invoices, then turn on invoice creation for pack checkouts; the purchase history then links each invoice) · VAT itself is done (see above)
 - [ ] **Later** B5 speed after a week of real use · C4 monthly dismissed-points report
 - [ ] **Wording list** Conclusions names the downside case · summary "first year with revenue" · "The business name is …" opening · "tested against these figures" · spaces before full stops after figures
 
